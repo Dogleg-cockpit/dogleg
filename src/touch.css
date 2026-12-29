@@ -1,0 +1,104 @@
+/* The full version under a finger. Nothing here applies with a mouse. */
+.touch-tip {
+  position: fixed;
+  z-index: 90;
+  max-width: min(340px, calc(100vw - 16px));
+  padding: 9px 12px;
+  border: 1px solid var(--ice);
+  background: #06111a;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+  color: var(--hi);
+  font: 500 14px/1.4 var(--sans);
+}
+@media (pointer: coarse) {
+  [title] {
+    -webkit-touch-callout: none;
+  }
+  /* Not a clickable thing to Safari otherwise, which then sends no tap. */
+  [title],
+  .grip-spot {
+    cursor: pointer;
+  }
+  button[title],
+  a[title] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  main
+    button:not(.dd-key):not(.panel-grip):not(.panel-resize):not(
+      .rates-plot button
+    ),
+  main select,
+  main summary,
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    /* Over every size a page sets for a mouse. */
+    min-height: 44px !important;
+  }
+  main input[type="checkbox"] {
+    min-width: 24px;
+    min-height: 24px;
+  }
+  main button:not(.dd-key):not(.rates-plot button) {
+    min-width: 44px;
+  }
+  /* Bars of a chart are read by sliding over them. */
+  .rates-plot {
+    touch-action: pan-y;
+  }
+}
+/* The ship's keys stay at the bottom of the screen and the instruments scroll
+   behind them. */
+@media (pointer: coarse) and (min-width: 1000px) and (min-height: 560px) {
+  .cockpit.Flight .panel-board.grid:not(.arranging) .p9 {
+    position: sticky;
+    z-index: 5;
+    bottom: 32px;
+    padding: 6px 0 4px;
+    background: var(--bg);
+    box-shadow: 0 -14px 18px var(--bg);
+  }
+}
+/* One line of buttons at the top, down to an 11 inch tablet. The words are
+   still there for a hold and for a screen reader. */
+@media (pointer: coarse) and (max-width: 1320px) {
+  .cockpit > header .ipad-link {
+    display: none;
+  }
+  .cockpit > header .tool.arrange,
+  .cockpit > header .tool.voice {
+    padding: 0 12px;
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+  }
+  .cockpit > header .tool.voice span {
+    display: none;
+  }
+  /* Its icon is all that is left of Customize, so it stays, also at the
+     widths where a laptop drops the icons to make room for the words. */
+  .cockpit > header .tool.arrange .ico {
+    display: block;
+    margin: 0;
+  }
+}
+@media (pointer: coarse) and (min-width: 1000px) and (max-width: 1320px) {
+  .cockpit > header {
+    flex-wrap: nowrap;
+  }
+}
+/* Ten keys in a row on a narrow tablet: a slimmer face keeps words whole. */
+@media (pointer: coarse) and (min-width: 1000px) and (max-width: 1200px) {
+  .cockpit.Flight .dd-laptop .dd-label {
+    font: 600 15px/1.1 var(--cond);
+    letter-spacing: 0;
+  }
+}
+/* Narrower still, the name needs the room of its icon. */
+@media (pointer: coarse) and (min-width: 1000px) and (max-width: 1160px) {
+  .cockpit.Flight .dd-laptop .dd-illustrated:not(.dd-large) .dd-symbol {
+    display: none;
+  }
+  .cockpit.Flight .dd-laptop .dd-key.dd-illustrated:not(.dd-large) {
+    padding: 3px 4px 3px 11px;
+  }
+}

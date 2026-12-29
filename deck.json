@@ -1,0 +1,1133 @@
+{
+  "alerts": [
+    {"id":"personal","name":"Personal health","label":"HEALTH","limit":70,"color":"#b21f39","expand":true},
+    {"id":"hull","name":"Ship hull","label":"HULL","limit":70,"color":"#b21f39","expand":true},
+    {"id":"oxygen","name":"Blood oxygen","label":"O₂","limit":85,"color":"#b21f39","expand":false},
+    {"id":"shield","name":"Overall shields","label":"SHIELD","limit":30,"color":"#744210","expand":false},
+    {"id":"face","name":"Weakest shield face","label":"FRONT","limit":20,"color":"#744210","expand":false},
+    {"id":"critical","name":"Critical shields","label":"SHIELD","limit":15,"color":"#b21f39","expand":false},
+    {"id":"h2","name":"Hydrogen","label":"H₂","limit":10,"color":"#b21f39","expand":false},
+    {"id":"qt","name":"Quantum fuel","label":"QT","limit":10,"color":"#744210","expand":false},
+    {"id":"combat","name":"Under fire","label":"COMBAT","limit":null,"color":"#744210","expand":false},
+    {"id":"missile","name":"Incoming missile","label":"MISSILE","limit":null,"color":"#b21f39","expand":false},
+    {"id":"hit","name":"Projectile hit","label":"HIT","limit":null,"color":"#b21f39","expand":false},
+    {"id":"proximity","name":"Proximity","label":"PROXIMITY","limit":null,"color":"#b21f39","expand":false},
+    {"id":"boost","name":"Boost limit","label":"BOOST LIMIT","limit":null,"color":"#744210","expand":false},
+    {"id":"shields","name":"Shield system","label":"SHIELD SYS","limit":null,"color":"#744210","expand":false},
+    {"id":"power","name":"Power","label":"POWER","limit":null,"color":"#744210","expand":false},
+    {"id":"cooling","name":"Cooling","label":"COOLING","limit":null,"color":"#744210","expand":false},
+    {"id":"thrusters","name":"Thrusters","label":"THRUSTERS","limit":null,"color":"#744210","expand":false},
+    {"id":"weapons","name":"Weapons","label":"WEAPONS","limit":null,"color":"#744210","expand":false},
+    {"id":"radar","name":"Radar","label":"RADAR","limit":null,"color":"#744210","expand":false},
+    {"id":"drive","name":"Quantum drive","label":"DRIVE","limit":null,"color":"#744210","expand":false}
+  ],
+  "catalog": {
+    "v_toggle_landing_system": {
+      "label": "Landing gear",
+      "field": "gear",
+      "group": "ship"
+    },
+    "v_deploy_landing_system": {
+      "label": "Gear down",
+      "group": "ship"
+    },
+    "v_retract_landing_system": {
+      "label": "Gear up",
+      "group": "ship"
+    },
+    "v_vtol_toggle": {
+      "label": "VTOL",
+      "field": "vtol",
+      "group": "ship"
+    },
+    "v_vtol_on": {
+      "label": "VTOL on",
+      "group": "ship"
+    },
+    "v_vtol_off": {
+      "label": "VTOL off",
+      "group": "ship"
+    },
+    "v_lights": {
+      "label": "Lights",
+      "field": "lights",
+      "group": "ship"
+    },
+    "v_lights_on": {
+      "label": "Lights on",
+      "group": "ship"
+    },
+    "v_lights_off": {
+      "label": "Lights off",
+      "group": "ship"
+    },
+    "v_light_amplification_toggle": {
+      "label": "Low light",
+      "field": "lowLight",
+      "group": "ship"
+    },
+    "v_flightready": {
+      "label": "Flight ready",
+      "group": "ship"
+    },
+    "v_atc_request": {
+      "label": "Request ATC",
+      "group": "comms"
+    },
+    "v_atc_loading_area_request": {
+      "label": "Loading area",
+      "group": "comms"
+    },
+    "v_toggle_docking_request": {
+      "label": "Docking",
+      "group": "comms"
+    },
+    "v_toggle_all_doors": {
+      "label": "Doors",
+      "field": "doors",
+      "group": "ship"
+    },
+    "v_open_all_doors": {
+      "label": "Open doors",
+      "group": "ship"
+    },
+    "v_close_all_doors": {
+      "label": "Close doors",
+      "group": "ship"
+    },
+    "v_toggle_all_doorlocks": {
+      "label": "Door locks",
+      "field": "locks",
+      "group": "ship"
+    },
+    "v_lock_all_doors": {
+      "label": "Lock doors",
+      "group": "ship"
+    },
+    "v_unlock_all_doors": {
+      "label": "Unlock doors",
+      "group": "ship"
+    },
+    "v_lock_all_ports": {
+      "label": "Lock ports",
+      "group": "ship"
+    },
+    "v_unlock_all_ports": {
+      "label": "Unlock ports",
+      "group": "ship"
+    },
+    "v_master_mode_set_nav": {
+      "label": "NAV",
+      "field": "nav",
+      "group": "modes"
+    },
+    "v_master_mode_set_scm": {
+      "label": "SCM",
+      "field": "scm",
+      "group": "modes"
+    },
+    "v_master_mode_cycle": {
+      "label": "Master mode",
+      "group": "modes"
+    },
+    "v_set_flight_mode": {
+      "label": "Flight mode",
+      "group": "modes"
+    },
+    "v_set_quantum_mode": {
+      "label": "Quantum mode",
+      "group": "modes"
+    },
+    "v_set_scan_mode": {
+      "label": "Scan mode",
+      "group": "modes"
+    },
+    "v_set_salvage_mode": {
+      "label": "Salvage mode",
+      "group": "modes"
+    },
+    "v_set_mining_mode": {
+      "label": "Mining mode",
+      "group": "modes"
+    },
+    "v_set_refuel_mode": {
+      "label": "Refuel mode",
+      "group": "modes"
+    },
+    "v_operator_mode_cycle_forward": {
+      "label": "Next mode",
+      "group": "modes"
+    },
+    "v_operator_mode_cycle_back": {
+      "label": "Previous mode",
+      "group": "modes"
+    },
+    "v_toggle_qdrive_engagement": {
+      "label": "Quantum drive",
+      "group": "modes"
+    },
+    "v_invoke_ping": {
+      "label": "Ping",
+      "group": "comms"
+    },
+    "v_scanning_trigger_scan": {
+      "label": "Scan",
+      "group": "comms"
+    },
+    "v_inc_scan_focus_level": {
+      "label": "Focus +",
+      "group": "comms"
+    },
+    "v_dec_scan_focus_level": {
+      "label": "Focus −",
+      "group": "comms"
+    },
+    "v_target_hail": {
+      "label": "Hail target",
+      "group": "comms"
+    },
+    "v_ifcs_toggle_gforce_safety": {
+      "label": "G-safe",
+      "field": "safe",
+      "group": "assist"
+    },
+    "v_ifcs_vector_decoupling_toggle": {
+      "label": "Coupling",
+      "field": "coupled",
+      "group": "assist"
+    },
+    "v_ifcs_speed_limiter_toggle": {
+      "label": "Speed limit",
+      "field": "limiter",
+      "group": "assist"
+    },
+    "v_ifcs_speed_limiter_up": {
+      "label": "Limit +",
+      "group": "assist"
+    },
+    "v_ifcs_speed_limiter_down": {
+      "label": "Limit −",
+      "group": "assist"
+    },
+    "v_ifcs_toggle_esp": {
+      "label": "ESP",
+      "field": "esp",
+      "group": "assist"
+    },
+    "v_ifcs_reset_gmeter_max": {
+      "label": "Reset peak G",
+      "group": "assist"
+    },
+    "v_ifcs_proximity_assist_toggle": {
+      "label": "Proximity assist",
+      "field": "proximityAssist",
+      "group": "assist"
+    },
+    "v_ifcs_stability_toggle": {
+      "label": "Stability",
+      "group": "assist"
+    },
+    "v_ifcs_gravity_compensation_toggle": {
+      "label": "Gravity assist",
+      "group": "assist"
+    },
+    "v_ifcs_wind_compensation_toggle": {
+      "label": "Wind assist",
+      "group": "assist"
+    },
+    "v_flight_advanced_hud_toggle": {
+      "label": "Advanced HUD",
+      "field": "advancedHud",
+      "group": "assist"
+    },
+    "v_transform_cycle": {
+      "label": "Transform",
+      "group": "ship"
+    },
+    "v_power_set_on": {
+      "label": "Power on",
+      "field": "powerplants",
+      "group": "power"
+    },
+    "v_power_set_off": {
+      "label": "Power off",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_toggle_thrusters": {
+      "label": "Thrusters",
+      "field": "engines",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_toggle_shields": {
+      "label": "Shield power",
+      "field": "shieldPower",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_toggle_weapons": {
+      "label": "Weapon power",
+      "field": "weaponsPower",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_set_thrusters_on": {
+      "label": "Thrusters on",
+      "field": "engines",
+      "group": "power"
+    },
+    "v_power_set_weapons_on": {
+      "label": "Weapons on",
+      "field": "weaponsPower",
+      "group": "power"
+    },
+    "v_power_set_shields_on": {
+      "label": "Shields on",
+      "field": "shieldPower",
+      "group": "power"
+    },
+    "v_power_set_thrusters_off": {
+      "label": "Thrusters off",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_set_weapons_off": {
+      "label": "Weapons off",
+      "guard": true,
+      "group": "power"
+    },
+    "v_power_set_shields_off": {
+      "label": "Shields off",
+      "guard": true,
+      "group": "power"
+    },
+    "v_eject": {
+      "label": "Eject",
+      "guard": true,
+      "group": "emergency"
+    },
+    "v_self_destruct": {
+      "label": "Self-destruct",
+      "guard": true,
+      "group": "emergency"
+    },
+    "v_emergency_exit": {
+      "label": "Emergency exit",
+      "guard": true,
+      "group": "emergency"
+    },
+    "v_toggle_mining_laser_type": {
+      "label": "Laser type",
+      "group": "industry"
+    },
+    "v_mining_use_consumable1": {
+      "label": "Consumable 1",
+      "group": "industry"
+    },
+    "v_mining_use_consumable2": {
+      "label": "Consumable 2",
+      "group": "industry"
+    },
+    "v_mining_use_consumable3": {
+      "label": "Consumable 3",
+      "group": "industry"
+    },
+    "v_mining_use_permanent_modifier": {
+      "label": "Modifier",
+      "group": "industry"
+    },
+    "v_jettison_volatile_cargo": {
+      "label": "Jettison cargo",
+      "guard": true,
+      "group": "industry"
+    },
+    "v_salvage_toggle_gimbal_mode": {
+      "label": "Gimbal mode",
+      "group": "industry"
+    },
+    "v_salvage_reset_gimbal": {
+      "label": "Reset gimbal",
+      "group": "industry"
+    },
+    "v_salvage_increase_beam_spacing": {
+      "label": "Spacing +",
+      "group": "industry"
+    },
+    "v_salvage_decrease_beam_spacing": {
+      "label": "Spacing −",
+      "group": "industry"
+    },
+    "v_salvage_toggle_beam_spacing_axis": {
+      "label": "Spacing axis",
+      "group": "industry"
+    },
+    "v_salvage_focus_all_heads": {
+      "label": "All heads",
+      "group": "industry"
+    },
+    "v_salvage_focus_left": {
+      "label": "Left head",
+      "group": "industry"
+    },
+    "v_salvage_focus_right": {
+      "label": "Right head",
+      "group": "industry"
+    },
+    "v_salvage_focus_fracture": {
+      "label": "Fracture",
+      "group": "industry"
+    },
+    "v_salvage_focus_disintegrate": {
+      "label": "Disintegrate",
+      "group": "industry"
+    },
+    "v_salvage_cycle_modifiers_focused": {
+      "label": "Next modifier",
+      "group": "industry"
+    },
+    "v_salvage_cycle_modifiers_left": {
+      "label": "Left modifier",
+      "group": "industry"
+    },
+    "v_salvage_cycle_modifiers_right": {
+      "label": "Right modifier",
+      "group": "industry"
+    },
+    "v_salvage_cycle_modifiers_structural": {
+      "label": "Hull modifier",
+      "group": "industry"
+    },
+    "v_weapon_gimbals_state_toggle": {
+      "label": "Gimbals",
+      "field": "gimbals",
+      "group": "weapons"
+    },
+    "v_weapon_pip_toggle_lead_lag": {
+      "label": "Lead / Lag",
+      "field": "pips",
+      "group": "weapons"
+    },
+    "v_weapon_pip_prec_line_toggle": {
+      "label": "Precision lines",
+      "field": "precisionLines",
+      "group": "weapons"
+    },
+    "v_weapon_pip_fade_toggle": {
+      "label": "PIP fade",
+      "field": "fadingPips",
+      "group": "weapons"
+    },
+    "v_weapon_staggered_fire_toggle": {
+      "label": "Stagger mode",
+      "field": "staggered",
+      "group": "weapons"
+    },
+    "v_weapon_ui_scale_toggle": {
+      "label": "Weapon UI",
+      "group": "weapons"
+    },
+    "v_enter_remote_turret_1": {
+      "label": "Remote turret 1",
+      "group": "weapons"
+    },
+    "v_enter_remote_turret_2": {
+      "label": "Remote turret 2",
+      "group": "weapons"
+    },
+    "v_enter_remote_turret_3": {
+      "label": "Remote turret 3",
+      "group": "weapons"
+    },
+    "mobiglas": {
+      "label": "mobiGlas",
+      "foot": true,
+      "group": "tools"
+    },
+    "v_starmap": {
+      "label": "Star map",
+      "foot": true,
+      "group": "tools"
+    },
+    "pc_pit_inventory": {
+      "label": "Inventory",
+      "foot": true,
+      "group": "tools"
+    },
+    "toggle_flashlight": {
+      "label": "Flashlight",
+      "foot": true,
+      "group": "tools"
+    },
+    "visor_wipe": {
+      "label": "Wipe visor",
+      "foot": true,
+      "group": "tools"
+    },
+    "toggleAttachHelmet": {
+      "label": "Helmet",
+      "foot": true,
+      "guard": true,
+      "hold": 1000,
+      "group": "tools",
+      "bridge": "tap",
+      "sdk": "toggleEquipHelmet",
+      "state": "helmet",
+      "tap": ["hip", "hand"],
+      "labels": { "worn": "Helmet off", "hip": "Helmet on", "hand": "Helmet on" }
+    },
+    "emote_agree": {
+      "label": "Agree",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_angry": {
+      "label": "Angry",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_atease": {
+      "label": "At ease",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_attention": {
+      "label": "Attention",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_blah": {
+      "label": "Blah",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_bored": {
+      "label": "Bored",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_bow": {
+      "label": "Bow",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_burp": {
+      "label": "Burp",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_cheer": {
+      "label": "Cheer",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_chicken": {
+      "label": "Chicken",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_clap": {
+      "label": "Clap",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_come": {
+      "label": "Come",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_cry": {
+      "label": "Cry",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_dance": {
+      "label": "Dance",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_disagree": {
+      "label": "Disagree",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_failure": {
+      "label": "Failure",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_flex": {
+      "label": "Flex",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_flirt": {
+      "label": "Flirt",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_gasp": {
+      "label": "Gasp",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_gloat": {
+      "label": "Gloat",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_greet": {
+      "label": "Greet",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_laugh": {
+      "label": "Laugh",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_launch": {
+      "label": "Launch",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_point": {
+      "label": "Point",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_rude": {
+      "label": "Rude",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_salute": {
+      "label": "Salute",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_sit": {
+      "label": "Sit",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_sleep": {
+      "label": "Sleep",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_smell": {
+      "label": "Smell",
+      "foot": true,
+      "group": "reactions"
+    },
+    "emote_taunt": {
+      "label": "Taunt",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_threaten": {
+      "label": "Threaten",
+      "foot": true,
+      "group": "hostile"
+    },
+    "emote_wait": {
+      "label": "Wait",
+      "foot": true,
+      "group": "signals"
+    },
+    "emote_wave": {
+      "label": "Wave",
+      "foot": true,
+      "group": "social"
+    },
+    "emote_whistle": {
+      "label": "Whistle",
+      "foot": true,
+      "group": "social"
+    }
+  },
+  "pages": {
+    "Flight": [
+      "v_flightready",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_toggle_all_doorlocks",
+      "v_atc_request",
+      "v_toggle_docking_request",
+      "v_invoke_ping",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_set_quantum_mode",
+      "v_set_scan_mode",
+      "v_set_mining_mode",
+      "v_set_salvage_mode",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_toggle_gforce_safety"
+    ],
+    "SCM": [
+      "v_weapon_gimbals_state_toggle",
+      "v_weapon_pip_toggle_lead_lag",
+      "v_weapon_pip_prec_line_toggle",
+      "v_weapon_pip_fade_toggle",
+      "v_weapon_staggered_fire_toggle",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_toggle_esp",
+      "v_ifcs_toggle_gforce_safety",
+      "v_ifcs_speed_limiter_toggle",
+      "v_master_mode_set_nav",
+      "v_invoke_ping",
+      "v_atc_request",
+      "v_toggle_landing_system",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_engineering_assignment_weapons_increase",
+      "v_engineering_assignment_engine_increase",
+      "v_engineering_assignment_shields_increase",
+      "v_engineering_assignment_reset",
+      "v_shield_reset_level"
+    ],
+    "Mining": [
+      "v_toggle_mining_laser_type",
+      "v_mining_use_permanent_modifier",
+      "v_mining_use_consumable1",
+      "v_mining_use_consumable2",
+      "v_mining_use_consumable3",
+      "v_set_mining_mode",
+      "v_set_scan_mode",
+      "v_set_flight_mode",
+      "v_master_mode_set_nav",
+      "v_invoke_ping",
+      "v_dec_scan_focus_level",
+      "v_inc_scan_focus_level",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle"
+    ],
+    "Salvage": [
+      "v_salvage_focus_all_heads",
+      "v_salvage_focus_left",
+      "v_salvage_focus_right",
+      "v_salvage_focus_fracture",
+      "v_salvage_focus_disintegrate",
+      "v_salvage_toggle_gimbal_mode",
+      "v_salvage_reset_gimbal",
+      "v_salvage_decrease_beam_spacing",
+      "v_salvage_increase_beam_spacing",
+      "v_salvage_toggle_beam_spacing_axis",
+      "v_salvage_cycle_modifiers_focused",
+      "v_salvage_cycle_modifiers_left",
+      "v_salvage_cycle_modifiers_right",
+      "v_salvage_cycle_modifiers_structural",
+      "v_set_salvage_mode",
+      "v_set_flight_mode",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_lights",
+      "v_light_amplification_toggle"
+    ],
+    "Scan": [
+      "v_scanning_trigger_scan",
+      "v_invoke_ping",
+      "v_dec_scan_focus_level",
+      "v_inc_scan_focus_level",
+      "v_target_hail",
+      "v_set_scan_mode",
+      "v_set_flight_mode",
+      "v_set_quantum_mode",
+      "v_set_mining_mode",
+      "v_set_salvage_mode",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_flight_advanced_hud_toggle",
+      "v_lights",
+      "v_light_amplification_toggle"
+    ],
+    "NAV": [
+      "v_master_mode_set_nav",
+      "v_set_quantum_mode",
+      "v_toggle_qdrive_engagement",
+      "v_set_flight_mode",
+      "v_master_mode_set_scm",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_target_hail",
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_toggle_docking_request",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_toggle_gforce_safety",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle"
+    ],
+    "Hauling": [
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_toggle_docking_request",
+      "v_invoke_ping",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_lock_all_doors",
+      "v_unlock_all_doors",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_flightready",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_set_quantum_mode",
+      "v_set_scan_mode",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_toggle_gforce_safety"
+    ],
+    "Power": [
+      "v_engineering_assignment_weapons_min",
+      "v_engineering_assignment_weapons_decrease",
+      "v_engineering_assignment_weapons_increase",
+      "v_engineering_assignment_weapons_max",
+      "v_power_toggle_weapons",
+      "v_engineering_assignment_engine_min",
+      "v_engineering_assignment_engine_decrease",
+      "v_engineering_assignment_engine_increase",
+      "v_engineering_assignment_engine_max",
+      "v_power_toggle_thrusters",
+      "v_engineering_assignment_shields_min",
+      "v_engineering_assignment_shields_decrease",
+      "v_engineering_assignment_shields_increase",
+      "v_engineering_assignment_shields_max",
+      "v_power_toggle_shields",
+      "v_weapon_countermeasure_decoy_launch",
+      "v_weapon_countermeasure_decoy_burst_decrease",
+      "v_weapon_countermeasure_decoy_burst_increase",
+      "v_weapon_countermeasure_noise_launch",
+      "v_engineering_assignment_reset"
+    ],
+    "Systems": [
+      "v_power_set_on",
+      "v_power_set_thrusters_on",
+      "v_power_set_shields_on",
+      "v_power_set_weapons_on",
+      "v_flightready",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_transform_cycle",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_lock_all_doors",
+      "v_unlock_all_doors",
+      "v_lock_all_ports",
+      "v_unlock_all_ports",
+      "v_toggle_docking_request",
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_flight_advanced_hud_toggle",
+      "v_ifcs_reset_gmeter_max",
+      "v_power_set_off"
+    ],
+    "On foot": [
+      "mobiglas",
+      "v_starmap",
+      "pc_pit_inventory",
+      "toggle_flashlight",
+      "visor_wipe",
+      "emote_point",
+      "emote_come",
+      "emote_wait",
+      "emote_agree",
+      "emote_disagree",
+      "emote_wave",
+      "emote_greet",
+      "emote_salute",
+      "emote_bow",
+      "emote_clap",
+      "emote_cheer",
+      "emote_laugh",
+      "emote_dance",
+      "emote_sit",
+      "toggleAttachHelmet"
+    ],
+    "Emotes": [
+      "emote_attention",
+      "emote_atease",
+      "emote_launch",
+      "emote_failure",
+      "emote_flex",
+      "emote_flirt",
+      "emote_whistle",
+      "emote_gasp",
+      "emote_cry",
+      "emote_blah",
+      "emote_bored",
+      "emote_sleep",
+      "emote_smell",
+      "emote_burp",
+      "emote_angry",
+      "emote_rude",
+      "emote_taunt",
+      "emote_threaten",
+      "emote_gloat",
+      "emote_chicken"
+    ]
+  },
+  "renamed": { "toggleEquipHelmet": "toggleAttachHelmet" },
+  "groups": [
+    {"id":"modes","label":"Modes","color":"violet"},
+    {"id":"assist","label":"Flight assist","color":"cyan"},
+    {"id":"ship","label":"Ship systems","color":"mint"},
+    {"id":"comms","label":"Scan & comms","color":"white"},
+    {"id":"weapons","label":"Weapons","color":"coral"},
+    {"id":"shields","label":"Shields","color":"blue"},
+    {"id":"countermeasures","label":"Countermeasures","color":"mint"},
+    {"id":"power","label":"Power","color":"gold"},
+    {"id":"industry","label":"Mining & salvage","color":"gold"},
+    {"id":"emergency","label":"Emergency","color":"coral"},
+    {"id":"tools","label":"Gear","color":"cyan"},
+    {"id":"signals","label":"Signals","color":"mint"},
+    {"id":"social","label":"Social","color":"violet"},
+    {"id":"reactions","label":"Reactions","color":"gold"},
+    {"id":"hostile","label":"Hostile","color":"coral"}
+  ],
+  "retired": {
+    "Flight": [
+      "v_flightready",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_atc_request",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_set_quantum_mode",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_toggle_gforce_safety",
+      "v_toggle_docking_request",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_toggle_all_doorlocks",
+      "v_set_mining_mode",
+      "v_set_salvage_mode"
+    ],
+    "SCM": [
+      "v_master_mode_set_nav",
+      "v_set_flight_mode",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_target_hail",
+      "v_weapon_gimbals_state_toggle",
+      "v_weapon_pip_toggle_lead_lag",
+      "v_weapon_pip_prec_line_toggle",
+      "v_weapon_pip_fade_toggle",
+      "v_weapon_staggered_fire_toggle",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_toggle_esp",
+      "v_ifcs_toggle_gforce_safety",
+      "v_ifcs_speed_limiter_toggle",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_atc_request",
+      "v_flightready"
+    ],
+    "Mining": [
+      "v_set_mining_mode",
+      "v_toggle_mining_laser_type",
+      "v_mining_use_permanent_modifier",
+      "v_invoke_ping",
+      "v_set_scan_mode",
+      "v_mining_use_consumable1",
+      "v_mining_use_consumable2",
+      "v_mining_use_consumable3",
+      "v_inc_scan_focus_level",
+      "v_dec_scan_focus_level",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_set_flight_mode",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_master_mode_set_nav"
+    ],
+    "Salvage": [
+      "v_set_salvage_mode",
+      "v_salvage_focus_all_heads",
+      "v_salvage_focus_left",
+      "v_salvage_focus_right",
+      "v_salvage_reset_gimbal",
+      "v_salvage_toggle_gimbal_mode",
+      "v_salvage_decrease_beam_spacing",
+      "v_salvage_increase_beam_spacing",
+      "v_salvage_toggle_beam_spacing_axis",
+      "v_salvage_cycle_modifiers_focused",
+      "v_salvage_focus_fracture",
+      "v_salvage_focus_disintegrate",
+      "v_salvage_cycle_modifiers_left",
+      "v_salvage_cycle_modifiers_right",
+      "v_salvage_cycle_modifiers_structural",
+      "v_set_flight_mode",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_lights",
+      "v_light_amplification_toggle"
+    ],
+    "Scan": [
+      "v_set_scan_mode",
+      "v_scanning_trigger_scan",
+      "v_invoke_ping",
+      "v_dec_scan_focus_level",
+      "v_inc_scan_focus_level",
+      "v_set_flight_mode",
+      "v_set_quantum_mode",
+      "v_set_mining_mode",
+      "v_set_salvage_mode",
+      "v_target_hail",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_flight_advanced_hud_toggle",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_atc_request"
+    ],
+    "NAV": [
+      "v_master_mode_set_nav",
+      "v_set_quantum_mode",
+      "v_toggle_qdrive_engagement",
+      "v_set_flight_mode",
+      "v_master_mode_set_scm",
+      "v_set_scan_mode",
+      "v_invoke_ping",
+      "v_target_hail",
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_speed_limiter_down",
+      "v_ifcs_speed_limiter_up",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_toggle_gforce_safety",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_toggle_docking_request"
+    ],
+    "Hauling": [
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_toggle_landing_system",
+      "v_vtol_toggle",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_lock_all_doors",
+      "v_unlock_all_doors",
+      "v_invoke_ping",
+      "v_toggle_docking_request",
+      "v_set_scan_mode",
+      "v_set_quantum_mode",
+      "v_master_mode_set_nav",
+      "v_master_mode_set_scm",
+      "v_ifcs_vector_decoupling_toggle",
+      "v_ifcs_speed_limiter_toggle",
+      "v_ifcs_toggle_gforce_safety",
+      "v_flightready"
+    ],
+    "Systems": [
+      "v_flightready",
+      "v_power_set_on",
+      "v_power_set_thrusters_on",
+      "v_power_set_shields_on",
+      "v_power_set_weapons_on",
+      "v_lights",
+      "v_light_amplification_toggle",
+      "v_flight_advanced_hud_toggle",
+      "v_ifcs_reset_gmeter_max",
+      "v_transform_cycle",
+      "v_open_all_doors",
+      "v_close_all_doors",
+      "v_lock_all_doors",
+      "v_unlock_all_doors",
+      "v_toggle_docking_request",
+      "v_lock_all_ports",
+      "v_unlock_all_ports",
+      "v_atc_request",
+      "v_atc_loading_area_request",
+      "v_power_set_off"
+    ],
+    "On foot": [
+      "mobiglas",
+      "v_starmap",
+      "pc_pit_inventory",
+      "toggle_flashlight",
+      "visor_wipe",
+      "toggleEquipHelmet",
+      "emote_wave",
+      "emote_salute",
+      "emote_greet",
+      "emote_point",
+      "emote_wait",
+      "emote_come",
+      "emote_agree",
+      "emote_disagree",
+      "emote_clap",
+      "emote_cheer",
+      "emote_laugh",
+      "emote_dance",
+      "emote_bow",
+      "emote_sit"
+    ],
+    "Emotes": [
+      "emote_angry",
+      "emote_atease",
+      "emote_attention",
+      "emote_blah",
+      "emote_bored",
+      "emote_burp",
+      "emote_chicken",
+      "emote_cry",
+      "emote_failure",
+      "emote_flex",
+      "emote_flirt",
+      "emote_gasp",
+      "emote_gloat",
+      "emote_launch",
+      "emote_rude",
+      "emote_sleep",
+      "emote_smell",
+      "emote_taunt",
+      "emote_threaten",
+      "emote_whistle"
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+/* Pages that were drawers over the right edge: contracts, blueprints, prices,
+   mining tools, earnings and incidents. Each has the whole screen, so what
+   stood in one long column stands side by side. */
+main.sheet {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  height: calc(100vh - 34px);
+  min-height: 480px;
+  padding: 0 24px;
+}
+.sheet .page-header {
+  flex: none;
+}
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 0 28px;
+  scrollbar-width: thin;
+  scrollbar-color: #396475 transparent;
+}
+.sheet .sheet-body > p,
+.sheet .contracts-source {
+  max-width: 900px;
+}
+.sheet-cols > div > h4:first-child {
+  margin-top: 0;
+}
+.sheet .sheet-body > .sheet-cols {
+  margin-top: 12px;
+}
+.sheet .sheet-body > .sheet-cols:first-child {
+  margin-top: 0;
+}
+.sheet-cols {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.25fr) minmax(0, 1.25fr);
+  gap: 0 36px;
+  align-items: start;
+}
+.sheet-cols[hidden] {
+  display: none;
+}
+.sheet-cols > div {
+  min-width: 0;
+}
+.sheet-cols.two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.sheet-cols.board {
+  grid-template-columns: minmax(0, 2.4fr) minmax(320px, 1fr);
+}
+.incidents .sheet-cols {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+.sheet-cols.two {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.sheet .desk-table {
+  margin-bottom: 14px;
+}
+.sheet .desk-table td small {
+  display: block;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  font: 400 13px var(--sans);
+}
+.sheet .desk-table .mint {
+  color: var(--mint);
+}
+/* The short column stays while the long one scrolls. */
+.sheet-cols.board > div:last-child,
+.incidents .sheet-cols > div:first-child {
+  position: sticky;
+  top: 0;
+}
+.sheet-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.sheet-cards > * {
+  grid-column: auto;
+  min-width: 0;
+  margin: 0;
+}
+.sheet-cards > p,
+.sheet-cards > details,
+.sheet-cards > h4 {
+  grid-column: 1 / -1;
+}
+.sheet-cards > p {
+  max-width: 900px;
+}
+.sheet-cards:empty {
+  display: none;
+}
+.sheet .contracts article {
+  margin-bottom: 0;
+}
+.sheet .sheet-cols > div > article,
+.sheet .sheet-cols > div > .sheet-cards {
+  margin-bottom: 10px;
+}
+@media (max-width: 1120px) {
+  .sheet-cols,
+  .sheet-cols.two,
+  .sheet-cols.board,
+  .incidents .sheet-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet-cols.board > div:last-child,
+  .incidents .sheet-cols > div:first-child {
+    position: static;
+  }
+}
+/* Blueprints and prices come from the script the iPad shares. Here the search
+   and its filters share one line, and the list runs in columns. */
+.sheet .blueprints .bp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.sheet .blueprints .bp-top input,
+.sheet .blueprints .bp-top select {
+  float: none;
+  flex: 0 1 340px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.sheet .blueprints .bp-top .bp-scu {
+  flex: 0 1 120px;
+}
+.sheet .blueprints .bp-top select {
+  flex: 0 1 240px;
+}
+.sheet .blueprints .bp-top .bp-size {
+  flex: 0 1 130px;
+}
+/* Three lists to pick from beside the search, on one line. */
+.sheet .blueprints .shop-top input,
+.sheet .blueprints .shop-top select {
+  flex: 1 1 190px;
+}
+.sheet .blueprints .shop-top .bp-tabs {
+  flex: 1 0 100%;
+}
+.sheet .bp-tabs {
+  clear: none;
+  padding-top: 0;
+}
+.sheet .bp-tabs:empty {
+  display: none;
+}
+.sheet .blueprints .bp-tabs button:last-child {
+  margin-right: 0;
+}
+/* A table with the picked row's details beside it. Each side scrolls by
+   itself, as on Items. */
+.prints-page .sheet-body,
+.prices-page .sheet-body {
+  overflow: hidden;
+  padding: 0;
+}
+.sheet-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 27%);
+  height: 100%;
+}
+.sheet-split > div {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 18px 18px 28px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #396475 transparent;
+}
+.sheet-split > [role="region"] {
+  padding: 18px 0 28px 20px;
+  border-left: 1px solid var(--line);
+  background: #07121bcc;
+  color: #e6f3f9;
+  font: 400 15px/1.4 var(--sans);
+}
+.sheet-split > [role="region"] .bp-detail {
+  padding: 0;
+}
+.sheet-split > [role="region"] h3 {
+  margin: 0 0 12px;
+  color: var(--hi);
+  font: 600 22px/1.15 var(--cond);
+  letter-spacing: 0.4px;
+}
+.sheet-split > [role="region"] p {
+  margin: 10px 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.sheet .dd-table th {
+  position: sticky;
+  z-index: 1;
+  top: -18px;
+}
+.sheet .blueprints > p {
+  max-width: 900px;
+}
+/* Mining tools: the four tools side by side. */
+.sheet .mining {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.sheet .mining > section {
+  grid-column: auto;
+  margin: 0;
+}
+.sheet .mining > .find {
+  grid-row: 1 / span 2;
+}
+.sheet .mining > .over {
+  grid-column: 2;
+}
+.sheet .mining > :not(section) {
+  grid-column: 1 / -1;
+  order: 1;
+  max-width: 900px;
+}
+@media (max-width: 1699px) {
+  .sheet .mining {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet .mining > .find {
+    grid-row: 1 / span 4;
+  }
+}
+@media (max-width: 900px) {
+  .sheet .mining {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet .mining > .find,
+  .sheet .mining > .over {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,136 @@
+/* The frame rate over all play. */
+.rates-older b {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid transparent;
+}
+.rates-older b.rates-new {
+  border-left: 1px dashed var(--muted);
+}
+.rates-older b:hover {
+  background: #0e2b39;
+}
+.rates-older b i {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 -3px -3px;
+  border-radius: 50%;
+  background: var(--ice);
+}
+.rates-sum {
+  display: flex;
+  gap: 38px;
+  margin: 0 0 18px;
+}
+.rates-sum dt {
+  color: var(--muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.rates-sum dd {
+  margin: 4px 0 0;
+  color: var(--hi);
+  font: 600 32px/1 var(--cond);
+}
+.rates-plot {
+  position: relative;
+  height: 150px;
+  margin-left: 34px;
+}
+.rates-plot > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid #14303e;
+  color: var(--muted);
+  font: 500 11px/0 var(--mono);
+  text-indent: -34px;
+}
+.rates-plot > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.desk .rates-plot button {
+  position: relative;
+  flex: 1;
+  max-width: 34px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid transparent;
+  background: none;
+}
+.desk .rates-plot button.rates-new {
+  border-left: 1px dashed var(--muted);
+}
+.desk .rates-plot button:hover,
+.desk .rates-plot button[aria-pressed="true"] {
+  background: #0e2b39;
+}
+.rates-plot button i {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ice);
+}
+.desk .rates-told {
+  min-height: 21px;
+  margin: 10px 0 18px 34px;
+  font-size: 13px;
+}
+.rates-told b {
+  color: var(--hi);
+}
+.rates-line .rates-plot {
+  margin-top: 14px;
+  height: 170px;
+}
+.rates-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rates-band {
+  fill: var(--ice);
+  opacity: 0.22;
+}
+.rates-fps {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2;
+}
+.rates-cross {
+  stroke: var(--muted);
+}
+.rates-read {
+  position: absolute;
+  bottom: -5px;
+  height: 3px;
+  min-width: 1px;
+  background: var(--amber);
+}
+.desk .rates-note {
+  max-width: 860px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.desk-table[aria-label="Sessions"] .desk-pick {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .rates-sum {
+    flex-wrap: wrap;
+    gap: 16px 28px;
+  }
+}

@@ -1,0 +1,145 @@
+/* The pre-flight check: over the top of the panels, and out of the way of
+   every click but its own. */
+.preflight {
+  position: fixed;
+  z-index: 19;
+  top: 128px;
+  left: 50%;
+  width: min(1080px, 94vw);
+  padding: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: #071420f5;
+  border: 1px solid #23695d;
+  border-top: 3px solid var(--mint);
+  box-shadow: 0 18px 50px #000b;
+  animation: calloutIn2 0.3s ease-out;
+}
+.preflight.issues {
+  border-color: #67482c;
+  border-top-color: var(--amber);
+}
+.cockpit .preflight > header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 8px 0 16px;
+  border: 0;
+}
+.preflight header b {
+  flex: 1;
+  font: 600 18px var(--cond);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--hi);
+}
+.preflight header em {
+  font: 600 13px var(--mono);
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.preflight.issues header em {
+  color: var(--amber);
+}
+.preflight header button {
+  pointer-events: auto;
+  width: 40px;
+  min-height: 34px;
+  padding: 0;
+  font-size: 20px;
+}
+.preflight > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+.preflight span {
+  flex: 1 1 145px;
+  padding: 8px 12px 9px;
+  background: #0b1a25;
+  border-left: 3px solid var(--mint);
+}
+.preflight span.warn {
+  border-left-color: var(--amber);
+  background: #1d1710;
+}
+.preflight span.bad {
+  border-left-color: var(--red);
+  background: #2a1210;
+}
+.preflight span.unknown {
+  border-left-color: #2f6b7e;
+}
+.preflight small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.preflight strong {
+  display: block;
+  font: 600 27px/1.15 var(--cond);
+  color: var(--hi);
+}
+.preflight .warn strong {
+  color: var(--amber);
+}
+.preflight .bad strong {
+  color: var(--red);
+}
+.preflight .unknown strong {
+  color: var(--muted);
+}
+.preflight i {
+  font: 500 13px/1.3 var(--sans);
+  color: var(--text);
+}
+@keyframes calloutIn2 {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preflight {
+    animation: none;
+  }
+}
+/* After its moment the check waits in the footer, one press from coming back. */
+.status-bar .preflight-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 22px;
+  height: 22px;
+  margin-right: auto;
+  padding: 0 9px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--mint);
+  background: #0b211f;
+  border: 1px solid #23695d;
+}
+.status-bar .preflight-chip .ico {
+  width: 13px;
+  height: 13px;
+}
+.status-bar .preflight-chip b {
+  font-weight: 600;
+  color: var(--hi);
+}
+.status-bar .preflight-chip.issues {
+  color: var(--amber);
+  background: #1d1710;
+  border-color: #67482c;
+}
+.status-bar .preflight-chip:hover,
+.status-bar .preflight-chip[aria-expanded="true"] {
+  filter: brightness(1.3);
+}

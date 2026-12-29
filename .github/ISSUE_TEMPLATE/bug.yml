@@ -1,0 +1,31 @@
+name: Something does not work
+description: A page, a control, setup or an update
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Leave out your telemetry passphrase, pairing codes and the names of players.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Click the icon beside the clock. The menu shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPad, Safari
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the log
+      description: "Open logs in the menu of the icon, then server.log. Read it before you paste it."
+      render: text

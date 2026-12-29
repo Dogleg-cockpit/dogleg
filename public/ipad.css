@@ -1,0 +1,2261 @@
+/* iOS 9 Safari: no custom properties, no grid, no gap, no inset, and rgba()
+   in place of hex colors with alpha. The palette and typefaces match the
+   laptop: Barlow Condensed for titles and numerals, Barlow for text and IBM
+   Plex Mono for labels. WOFF, because iOS 9 cannot read WOFF2. */
+@font-face {
+  font-family: Barlow;
+  font-weight: 500;
+  src: url(/fonts/barlow-latin-500-normal.woff) format("woff");
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url(/fonts/barlow-latin-600-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 500;
+  src: url(/fonts/barlow-condensed-latin-500-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  src: url(/fonts/barlow-condensed-latin-600-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  src: url(/fonts/barlow-condensed-latin-700-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  src: url(/fonts/ibm-plex-mono-latin-500-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  src: url(/fonts/ibm-plex-mono-latin-600-normal.woff) format("woff");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #040a10;
+  color: #eef9fd;
+  font:
+    500 18px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  margin: 0 auto;
+  padding: 0 1.6%;
+  max-width: 1350px;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+.ico {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #62e4f6;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header,
+.title {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+header {
+  height: 56px;
+  border-bottom: 1px solid #1b3442;
+}
+header strong {
+  font:
+    italic 700 24px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+}
+header strong i {
+  display: inline-block;
+  width: 22px;
+  height: 15px;
+  margin-right: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #62e4f6 0,
+    #62e4f6 5px,
+    transparent 5px,
+    transparent 8px
+  );
+  -webkit-transform: skew(-27deg);
+  transform: skew(-27deg);
+}
+header span,
+h2 b {
+  color: #62e4f6;
+}
+#error {
+  color: #ffb957;
+}
+/* Which game the readings come from: the simulator or LIVE. */
+#source {
+  margin-left: 10px;
+  padding: 4px 8px;
+  border: 1px solid #23695d;
+  background: #0d2b29;
+  color: #5ef0c6;
+  font:
+    600 11px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+#source.sim {
+  border-color: #6d4f2c;
+  background: #2a2016;
+  color: #ffb957;
+}
+form {
+  position: relative;
+  margin: 10% auto;
+  max-width: 540px;
+  background: #0a1722;
+  padding: 28px;
+  border: 1px solid #1f3d4d;
+  border-top: 2px solid #62e4f6;
+}
+form h1 {
+  margin-top: 0;
+}
+form p {
+  color: #a3bac8;
+}
+input,
+button {
+  display: block;
+  font:
+    600 20px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  border: 1px solid #2f5566;
+  padding: 14px;
+  width: 100%;
+  background: #06111a;
+  color: white;
+  border-radius: 2px;
+}
+button {
+  background: #0f3442;
+  margin-top: 14px;
+  color: #8eeefb;
+}
+.title {
+  min-height: 62px;
+}
+h1 {
+  font:
+    600 28px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+#place {
+  color: #86a2b3;
+  font:
+    500 14px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  text-align: right;
+  max-width: 43%;
+}
+.columns {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+/* A panel: bright bracket where the title starts. */
+section {
+  position: relative;
+  width: 32.6%;
+  background: #0a1722;
+  background: linear-gradient(180deg, #0b1924, #08131c);
+  border: 1px solid #1f3d4d;
+  padding: 0 15px 12px;
+}
+section:before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid #62e4f6;
+  border-top: 2px solid #62e4f6;
+}
+h2,
+footer {
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #d5e8f1;
+}
+h2 {
+  margin: 0 0 10px;
+  padding: 13px 0 10px;
+  line-height: 18px;
+  border-bottom: 1px solid #1b3442;
+}
+h2 .ico {
+  float: left;
+  margin: 1px 8px 0 0;
+}
+.row,
+h2 {
+  overflow: hidden;
+}
+.row {
+  border-top: 1px solid #14293a;
+  color: #a3bac8;
+  line-height: 43px;
+}
+.row b,
+h2 b {
+  float: right;
+  font-family: "IBM Plex Mono", Menlo, Courier, monospace;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+h2 b {
+  font-weight: 600;
+  color: #5ef0c6;
+}
+.row b {
+  color: #eef9fd;
+}
+/* A long name is cut off here. A float too wide drops out of the row. */
+#dest {
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.speed,
+#faces {
+  height: 150px;
+  text-align: center;
+  background: #0c1e2b;
+  border: 1px solid #17303e;
+  margin-bottom: 6px;
+}
+.speed {
+  padding-top: 20px;
+  color: #62e4f6;
+  font:
+    500 16px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+}
+.speed small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #86a2b3;
+}
+.speed b {
+  font:
+    700 82px/88px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  color: #f4fcff;
+}
+#faces {
+  position: relative;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(36, 91, 105, 0.3) 0,
+    rgba(36, 91, 105, 0.3) 56%,
+    #3b8093 58%,
+    #0c1e2b 61%,
+    #0c1e2b 100%
+  );
+  background-color: #0c1e2b;
+}
+#faces span {
+  position: absolute;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.2px;
+  width: 33%;
+  text-transform: uppercase;
+  text-align: center;
+}
+#faces b {
+  display: block;
+  color: #5ef0c6;
+  font:
+    700 24px/26px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.front {
+  top: 9px;
+  left: 33%;
+}
+.back {
+  bottom: 9px;
+  left: 33%;
+}
+.left {
+  left: 2%;
+  top: 54px;
+}
+.right {
+  right: 2%;
+  top: 54px;
+}
+.bubble {
+  top: 54px;
+  left: 33%;
+}
+/* Reserve bars under each line: cell cuts, the level, then the track. The
+   script sets the middle layer's width. */
+#meters .row {
+  border: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 9px,
+      #08131c 9px,
+      #08131c 11px
+    ),
+    linear-gradient(90deg, #3fc6e0, #5ef0c6), linear-gradient(#12283a, #12283a);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size:
+    100% 4px,
+    0 4px,
+    100% 4px;
+}
+#systems {
+  overflow: hidden;
+  margin: 0 -3px 6px;
+}
+/* One tile per system, lit by its state. */
+.tile {
+  float: left;
+  width: 48%;
+  margin: 1%;
+  padding: 9px 10px 9px 11px;
+  color: #86a2b3;
+  background: #0c1e2b;
+  border: 1px solid #17303e;
+  border-left: 3px solid #25485a;
+  font:
+    600 11px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tile b {
+  margin-top: 4px;
+  display: block;
+  color: #9db4c2;
+  font:
+    600 21px/23px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: none;
+}
+.tile.on {
+  border-left-color: #5ef0c6;
+}
+.tile.on b {
+  color: #eef9fd;
+}
+.tile.moving {
+  border-left-color: #ffb957;
+}
+.tile.moving b {
+  color: #ffb957;
+}
+footer {
+  margin: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #86a2b3;
+}
+@media (max-height: 680px) {
+  header {
+    height: 46px;
+  }
+  .title {
+    min-height: 48px;
+  }
+  .row {
+    line-height: 37px;
+  }
+  .tile {
+    padding: 6px 10px 6px 11px;
+  }
+  footer {
+    margin: 10px 0;
+  }
+}
+@media (max-width: 840px) {
+  body {
+    font-size: 15px;
+  }
+  section {
+    padding: 0 8px 8px;
+  }
+  h2 {
+    font-size: 13px;
+  }
+  .tile b {
+    font-size: 16px;
+  }
+  .speed b {
+    font-size: 54px;
+    line-height: 80px;
+  }
+}
+@media (max-width: 650px) {
+  .columns,
+  .title {
+    display: block;
+  }
+  section {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  #place {
+    display: block;
+    max-width: 100%;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+}
+#brief {
+  background: #0a1722;
+  border: 1px solid #1f3d4d;
+  border-left: 3px solid #ffb957;
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+#brief h2 {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  height: auto;
+  color: #ffb957;
+}
+#brief strong {
+  font-size: 20px;
+}
+#brief p,
+#where {
+  color: #a3bac8;
+  margin: 8px 0;
+}
+#brief {
+  max-height: 330px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#contracts .contract {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #0d1f2b;
+  border-left: 3px solid #2f6b7e;
+  font-size: 16px;
+}
+#contracts .mine {
+  border-left-color: #ffb957;
+}
+#contracts u {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid #1f5a69;
+  color: #7deaf9;
+  font-size: 12px;
+  text-decoration: none;
+}
+#contracts .step {
+  display: block;
+  margin-top: 4px;
+  color: #c9dde8;
+}
+#contracts small {
+  color: #6ce9c4;
+  font-size: 13px;
+}
+#contracts h3 {
+  margin: 14px 0 4px;
+  color: #7deaf9;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+#contracts .marks {
+  text-align: right;
+}
+#contracts .marks button {
+  display: inline-block;
+  width: auto;
+  min-height: 44px;
+  margin: 6px 0 0 8px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+#contracts .doubt {
+  color: #ffb957;
+}
+#contracts .finished {
+  padding: 5px 0;
+  color: #a3bac8;
+  font-size: 15px;
+}
+#contracts .finished i {
+  float: right;
+  font-style: normal;
+}
+#contracts .done i {
+  color: #6ce9c4;
+}
+#contracts .failed i {
+  color: #ff8a76;
+}
+.title button {
+  width: auto;
+  margin: 0 0 0 5px;
+  padding: 8px 9px;
+  background: #0b1a25;
+  border-color: #23404f;
+  color: #c9dde8;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.title #switch-view {
+  background: #0e3443;
+  border-color: #3b8093;
+  color: #7deaf9;
+}
+#brief-toggle[aria-expanded="true"] {
+  background: #ffb957;
+  border-color: #ffe0ad;
+  color: #241806;
+}
+.link-state {
+  text-align: right;
+  font:
+    600 11px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  min-width: 100px;
+  color: #5ef0c6;
+}
+.link-state span {
+  color: #5ef0c6;
+}
+/* The way out of every page, the mission and the list of pages: always in
+   this corner, and only there. */
+header #close-page {
+  -webkit-flex: none;
+  flex: none;
+  width: auto;
+  min-width: 84px;
+  height: 42px;
+  margin: 0 0 0 12px;
+  padding: 0 16px;
+  background: #0b1a25;
+  border-color: #3b8093;
+  color: #7deaf9;
+  font:
+    600 17px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+header #close-page[hidden] {
+  display: none;
+}
+/* A lower header keeps a little room above and below it, and a finger still
+   has the header's whole height and the corner to land on. */
+.mixed header #close-page {
+  height: 36px;
+}
+@media (max-height: 680px) {
+  header #close-page {
+    height: 38px;
+  }
+  .mixed header #close-page {
+    height: 36px;
+  }
+}
+header #close-page {
+  position: relative;
+}
+header #close-page:after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -16px;
+  bottom: -8px;
+  left: -8px;
+}
+/* With the list of pages up, the header stands over the shade behind it,
+   so that Close is where it always is. Nothing else in it takes a tap then:
+   a tap beside Close lands on the header, which takes the list down. */
+body header.closing.listing {
+  z-index: 27;
+  cursor: pointer;
+}
+body.designer header.listing {
+  position: relative;
+}
+header.listing > * {
+  pointer-events: none;
+}
+header.listing > #close-page {
+  pointer-events: auto;
+}
+#sync {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #86a2b3;
+}
+#warnings {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex: 1;
+  flex: 1;
+  margin: 0 9px;
+  min-width: 0;
+}
+#warnings b {
+  margin: 0 2px;
+  text-align: center;
+  font:
+    700 17px/34px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  border: 1px solid;
+  border-radius: 2px;
+  white-space: nowrap;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-animation: warning-pulse 1.25s ease-in-out infinite;
+  animation: warning-pulse 1.25s ease-in-out infinite;
+}
+#warnings .critical {
+  background: #b21f39;
+  color: #fff3f4;
+  border-color: #ff8b93;
+}
+#warnings .caution {
+  background: #744210;
+  color: #fff4c7;
+  border-color: #ffb85e;
+}
+@-webkit-keyframes warning-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    opacity: 0.58;
+    box-shadow: none;
+  }
+}
+@keyframes warning-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    opacity: 0.58;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #warnings b {
+    animation: none;
+    -webkit-animation: none;
+  }
+}
+@media (max-width: 900px) {
+  #warnings b {
+    font-size: 13px;
+  }
+  header strong {
+    font-size: 17px;
+  }
+  #source {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+}
+@media (max-width: 680px) {
+  header {
+    flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    height: 84px;
+  }
+  /* On a phone the link's state gives its place to Close. */
+  header.closing .link-state {
+    display: none;
+  }
+  /* The right corner here is the end of the header's second line. */
+  header #close-page {
+    margin-left: auto;
+  }
+  #warnings {
+    order: 4;
+    -webkit-order: 4;
+    flex-basis: 100%;
+    -webkit-flex-basis: 100%;
+    margin: 0;
+  }
+}
+.designer {
+  max-width: 1060px;
+}
+.designer .title {
+  display: none;
+}
+.designer #workspace {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+.designer a {
+  color: #84dae9;
+}
+/* The editor's own controls wear the face of the deck's buttons. */
+.designer #workspace a,
+.designer #alert-toggle {
+  padding: 10px 16px;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #8eeefb;
+  background: #0f3442;
+  border: 1px solid #2f5566;
+  border-radius: 2px;
+}
+.designer #workspace a:hover,
+.designer #alert-toggle:hover {
+  border-color: #62e4f6;
+}
+.designer #sync {
+  font-size: 13px;
+  color: #5ef0c6;
+}
+.designer #status {
+  font-size: 11px;
+  color: #86a2b3;
+}
+.designer .dd-tabs button {
+  min-width: 0;
+}
+.designer .dd-tabs {
+  margin-bottom: 10px;
+}
+.designer .dd-key[data-order]:hover {
+  border-color: #7de0ef;
+}
+#profile {
+  color: #cce1eb;
+  background: #0b1a25;
+  border: 1px solid #2f5566;
+  font:
+    500 16px Barlow,
+    Helvetica,
+    Arial,
+    sans-serif;
+  border-radius: 2px;
+  padding: 10px;
+  max-width: 45%;
+}
+#profile:disabled {
+  opacity: 0.45;
+}
+body:not(.designer) header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  background: #040a10;
+  z-index: 10;
+}
+#health-panel {
+  position: fixed;
+  left: 2%;
+  bottom: 1.5%;
+  width: 96%;
+  border-radius: 6px;
+  z-index: 30;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.87),
+    0 0 40px rgba(0, 0, 0, 0.93);
+  -webkit-transition: height 0.22s ease;
+  transition: height 0.22s ease;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+}
+#health-panel strong {
+  display: block;
+  font-family:
+    "Barlow Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: inherit;
+  letter-spacing: 2px;
+  -webkit-animation: health-beat 1.25s ease-in-out infinite;
+  animation: health-beat 1.25s ease-in-out infinite;
+}
+#health-panel small {
+  display: block;
+  font:
+    600 17px Barlow,
+    Helvetica,
+    Arial,
+    sans-serif;
+  margin-top: 6px;
+}
+@-webkit-keyframes health-beat {
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes health-beat {
+  50% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #health-panel strong {
+    animation: none;
+  }
+  #health-panel {
+    transition: none;
+  }
+}
+#alert-toggle,
+#alert-settings button {
+  cursor: pointer;
+  width: auto;
+  padding: 10px 16px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+#alert-settings {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 30px;
+}
+#alert-list {
+  display: grid;
+  gap: 5px;
+  max-height: calc(100vh - 166px);
+  overflow: auto;
+  padding-right: 6px;
+}
+#alert-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0b1a25;
+  border-color: #1d3948;
+  color: #deebf5;
+  min-height: 42px;
+}
+#alert-list button:hover,
+#alert-list button[aria-pressed="true"] {
+  background: #0e3443;
+  border-color: #62e4f6;
+}
+#alert-list small {
+  margin-left: auto;
+  font:
+    500 14px "IBM Plex Mono",
+    Consolas,
+    monospace;
+  color: #b0c9d7;
+}
+#alert-list i {
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+#alert-detail {
+  background: #0a1722;
+  border: 1px solid #1f3d4d;
+  border-top: 2px solid #62e4f6;
+  padding: 20px 24px;
+}
+#alert-detail small {
+  font:
+    600 12px "IBM Plex Mono",
+    Consolas,
+    monospace;
+  letter-spacing: 2px;
+  color: #62e4f6;
+}
+#alert-detail p {
+  font-size: 15px;
+  color: #a3bac8;
+  line-height: 1.4;
+  margin: 8px 0 12px;
+}
+#alert-detail label,
+.test-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  min-height: 46px;
+  border-top: 1px solid #1b3442;
+}
+#alert-detail input {
+  width: 90px;
+  padding: 4px;
+  font-size: 16px;
+  accent-color: #62e4f6;
+  cursor: pointer;
+}
+#alert-detail input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+#alert-detail input[type="color"] {
+  height: 34px;
+}
+#alert-detail input[type="range"] {
+  flex: 1;
+}
+#alert-detail #alert-reset,
+#alert-detail #alert-stop {
+  background: transparent;
+  border-color: #2f5566;
+  color: #bdd2e0;
+}
+#test-area {
+  margin-top: 18px;
+}
+#alert-sample {
+  font:
+    700 20px "Barlow Condensed",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  padding: 12px;
+  text-align: center;
+}
+#alert-detail .test-actions {
+  border: none;
+}
+#alert-detail #alert-send {
+  flex: 1;
+  background: #62e4f6;
+  border-color: #b8f4fc;
+  color: #06202a;
+}
+#alert-detail #test-status {
+  margin: 4px 0;
+  color: #5ef0c6;
+}
+@media (max-width: 720px) {
+  #alert-settings {
+    grid-template-columns: 1fr;
+  }
+  #alert-list {
+    max-height: 240px;
+  }
+}
+.title #incident {
+  border-color: #b5863c;
+  background: #33250f;
+  color: #ffd487;
+}
+.title #ship {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+/* One line for the ship's name in every view. It gets smaller before it is
+   cut (ipad.js), and the place beside it gives way first: the footer names
+   the place too. */
+@media (min-width: 651px) {
+  .title #ship {
+    -webkit-flex: 0 1 auto;
+    flex: 0 1 auto;
+    margin-right: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .title #place {
+    -webkit-flex: 1 1 0px;
+    flex: 1 1 0px;
+    min-width: 0;
+    max-width: none;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+}
+.title button {
+  flex-shrink: 0;
+  -webkit-flex-shrink: 0;
+}
+
+/* Landscape iPad. Keep the same 5-column touch map for existing layouts. */
+#density,
+.title #brief-toggle {
+  min-height: 42px;
+  padding: 6px 7px;
+}
+.title #sound .ico {
+  stroke: currentColor;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  vertical-align: middle;
+}
+.title #sound.wait span {
+  margin-left: 7px;
+}
+#sound .waves,
+#sound.on .cross {
+  display: none;
+}
+#sound.on .waves,
+#sound.wait .waves {
+  display: inline;
+}
+#sound.wait .cross {
+  display: none;
+}
+.title #sound.on {
+  border-color: #2c7a69;
+  background: #0d2b29;
+  color: #5ef0c6;
+}
+/* On, but Safari keeps the page silent until it is tapped. */
+.title #sound.wait {
+  border-color: #ffe0ad;
+  background: #ffb957;
+  color: #241806;
+  -webkit-animation: warning-pulse 1.25s ease-in-out infinite;
+  animation: warning-pulse 1.25s ease-in-out infinite;
+}
+#mining-toggle[aria-expanded="true"],
+#blueprints-toggle[aria-expanded="true"],
+#inventory-toggle[aria-expanded="true"],
+#crafting-toggle[aria-expanded="true"],
+#handins-toggle[aria-expanded="true"],
+#prices-toggle[aria-expanded="true"] {
+  border-color: #62e4f6;
+  color: #7deaf9;
+}
+.mixed header {
+  height: 44px;
+}
+.mixed header strong {
+  font-size: 22px;
+}
+.mixed .title {
+  min-height: 50px;
+}
+.mixed .title button {
+  white-space: nowrap;
+  min-height: 40px;
+  margin-left: 5px;
+  padding: 5px 7px;
+}
+.mixed #ship,
+.mixed #place {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.mixed #ship {
+  font-size: 25px;
+  margin: 0 10px 0 0;
+}
+.mixed #place {
+  font-size: 13px;
+  max-width: none;
+  margin-right: auto;
+  text-align: left;
+  -webkit-flex: 1 1 0px;
+  flex: 1 1 0px;
+}
+/* Nine buttons share this row. The ship's name comes first: it keeps its
+   width, the place takes what is left, and the footer names the place too. */
+.mixed #ship {
+  font-size: 22px;
+  -webkit-flex: 0 1 auto;
+  flex: 0 1 auto;
+}
+.mixed .title button {
+  margin-left: 4px;
+  padding: 5px 6px;
+  font-size: 15px;
+  letter-spacing: 0.7px;
+}
+.mixed .title.calling #ship {
+  display: none;
+}
+.mixed #instruments {
+  margin: 2px 2px 6px;
+}
+.mixed .columns section {
+  padding: 0 10px 7px;
+  width: 32.9%;
+  font-size: 14px;
+}
+.mixed .columns section:nth-child(2) {
+  width: 36%;
+}
+.mixed .columns section:last-child {
+  width: 29.5%;
+}
+.mixed .columns h2 {
+  margin: 0 0 6px;
+  padding: 6px 0 5px;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 1.6px;
+}
+.mixed .columns h2 .ico {
+  width: 14px;
+  height: 14px;
+  margin: 1px 7px 0 0;
+}
+.mixed .columns h2 b {
+  font-size: 15px;
+}
+.mixed .row {
+  line-height: 24px;
+  height: 25px;
+  white-space: nowrap;
+}
+.mixed .row b {
+  font-size: 14px;
+}
+.mixed .speed {
+  height: 125px;
+  margin: 0 10px 0 0;
+  float: left;
+  width: 42%;
+  padding-top: 17px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+}
+.mixed .speed small {
+  font-size: 10px;
+  line-height: 14px;
+}
+.mixed .speed b {
+  display: block;
+  font-size: 56px;
+  line-height: 56px;
+  letter-spacing: 0;
+}
+.mixed #faces {
+  float: left;
+  width: 46%;
+  height: 123px;
+  margin: 0 10px 0 0;
+}
+.mixed #faces span {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.mixed #faces b {
+  font-size: 19px;
+  line-height: 19px;
+}
+.mixed #faces .left,
+.mixed #faces .right,
+.mixed #faces .bubble {
+  top: 46px;
+}
+.mixed .columns section:nth-child(2) .row {
+  height: 30px;
+  line-height: 25px;
+}
+/* Beside the keys the route takes the rows, so the four reserves share one
+   line. The note on the shields stays in the full instruments view. */
+.short,
+.mixed .shields-off .long,
+.mixed .shields-off #quantum .row:last-child {
+  display: none;
+}
+.mixed .shields-off .short {
+  display: inline;
+}
+.mixed .shields-off #meters {
+  display: -webkit-flex;
+  display: flex;
+  margin: 4px -2px 0;
+}
+.mixed .columns .shields-off #meters .row {
+  -webkit-flex: 1;
+  flex: 1;
+  height: 35px;
+  margin: 0 2px;
+  padding-top: 4px;
+  background-color: #0c1e2b;
+  font:
+    600 9px/12px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 0.6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.mixed .columns .shields-off #meters .row b {
+  display: block;
+  float: none;
+  font:
+    700 16px/16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.mixed #systems {
+  margin: 0 0 3px;
+}
+.mixed .tile {
+  width: 32%;
+  height: 34px;
+  margin: 0 0.66% 3px;
+  padding: 3px 0 0 6px;
+  border-left-width: 2px;
+  font-size: 9px;
+  line-height: 11px;
+  letter-spacing: 0.8px;
+}
+.mixed .tile b {
+  font-size: 15px;
+  line-height: 16px;
+  margin: 1px 0 0;
+}
+.mixed .columns section:last-child .row {
+  line-height: 18px;
+  height: 19px;
+  font-size: 13px;
+}
+.mixed .columns section:last-child .row b {
+  font-size: 13px;
+}
+/* One status line in one place on every view, and the same line as on the
+   laptop. It stays put while the page scrolls. */
+#dashboard {
+  padding-bottom: 32px;
+}
+#status-bar {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  height: 27px;
+  padding: 0 1.6%;
+  background: rgba(5, 13, 21, 0.97);
+  border-top: 1px solid #1b3442;
+  color: #86a2b3;
+  font:
+    600 11px/26px "IBM Plex Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#sb-where {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sb-state {
+  color: #62e4f6;
+}
+#sb-state:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #62e4f6;
+}
+#sb-place {
+  font-style: normal;
+}
+#status-bar div {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex: none;
+  flex: none;
+}
+#status-bar div span {
+  padding: 0 9px;
+  border-left: 1px solid #1b3442;
+}
+#status-bar div span:last-child {
+  padding-right: 0;
+}
+#status-bar small {
+  margin-right: 6px;
+  font-size: 10px;
+  color: #56717f;
+}
+#status-bar div b {
+  font-weight: 600;
+  color: #eef9fd;
+}
+/* The counts of players take the room of the link time, or the place goes. */
+@media (max-width: 1250px) {
+  #sb-players-box:not([hidden]) ~ .sb-spare {
+    display: none;
+  }
+}
+.designer #status-bar {
+  display: none;
+}
+@media (max-width: 760px) {
+  #sb-where {
+    display: none;
+  }
+  #status-bar {
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+  }
+  #status-bar div span {
+    padding: 0 5px;
+  }
+}
+
+.mixed footer {
+  display: none;
+}
+.mixed #deck {
+  margin-bottom: 0;
+}
+.mixed #deck .dd-tabs button {
+  min-width: 0;
+  padding: 0 11px;
+}
+.mixed #deck .dd-cell {
+  padding: 3px;
+}
+.mixed #deck .dd-key {
+  padding: 2px 6px;
+}
+.mixed #deck .dd-key.dd-illustrated:not(.dd-large) {
+  padding: 2px 6px 2px 44px;
+}
+.mixed #deck .dd-key:not(.dd-large) .dd-symbol {
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+}
+.mixed #deck .dd-label {
+  font-size: 16px;
+  line-height: 1.05;
+}
+.mixed #deck .dd-sub {
+  font-size: 10px;
+  margin-top: 3px;
+}
+.mixed #deck .dd-note {
+  min-height: 24px;
+  padding: 4px;
+}
+.mixed #deck .dd-legend {
+  height: 24px;
+  padding: 5px 4px;
+}
+/* On foot: one tile per vital sign, with its level underneath. */
+#vitals {
+  display: -webkit-flex;
+  display: flex;
+  margin: 4px -3px 10px;
+}
+#vitals span {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 0 3px;
+  padding: 10px 12px 11px;
+  color: #86a2b3;
+  font:
+    600 11px/16px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  background: #0c1e2b;
+  background: linear-gradient(180deg, #0e212e, #0a1924);
+  border: 1px solid #17303e;
+  border-left: 3px solid #2f8f7a;
+}
+#vitals .ico {
+  float: left;
+  margin-right: 7px;
+}
+#vitals b {
+  display: block;
+  margin-top: 6px;
+  color: #eef9fd;
+  font:
+    700 38px/40px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+#vitals i,
+#vitals u {
+  display: block;
+  height: 5px;
+}
+#vitals i {
+  margin-top: 8px;
+  background: #12283a;
+}
+#vitals u {
+  width: 0;
+  background: #5ef0c6;
+}
+#vitals u.warn {
+  background: #ffb957;
+}
+#vitals u.bad {
+  background: #ff7464;
+}
+#vitals .trace {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: 4px;
+  fill: none;
+  stroke: #5ef0c6;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+@media (max-width: 950px) {
+  .mixed .columns section {
+    padding: 0 6px 6px;
+    font-size: 12px;
+  }
+  .mixed .speed b {
+    font-size: 40px;
+  }
+  .mixed .row b {
+    font-size: 12px;
+  }
+  .mixed #faces b {
+    font-size: 15px;
+  }
+  .mixed #deck .dd-label {
+    font-size: 14px;
+  }
+  .mixed #deck .dd-tabs button {
+    padding: 0 6px;
+  }
+  .mixed .tile b {
+    font-size: 12px;
+  }
+  .mixed .tile {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  #vitals b {
+    font-size: 26px;
+    line-height: 30px;
+  }
+}
+/* NAV mode and quantum travel switch the shields off. */
+.shields-off #faces,
+#quantum {
+  display: none;
+}
+.shields-off #quantum {
+  display: block;
+}
+#shield-note {
+  color: #86a2b3;
+}
+h2 em,
+.speed i {
+  font-style: normal;
+}
+.wallet {
+  margin-left: 14px;
+  padding: 4px 9px;
+  border: 1px solid #1b3442;
+  background: #081621;
+  font:
+    600 15px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  white-space: nowrap;
+}
+.wallet small {
+  margin-left: 6px;
+  color: #ffb957;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+@media (max-width: 900px) {
+  .wallet {
+    margin-left: 8px;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+}
+
+/* ---- The display, alive ---- */
+
+/* The newest flight log line, in place of the location for a few seconds. */
+#place.callout {
+  padding: 5px 10px 5px 9px;
+  border-left: 3px solid #62e4f6;
+  background: #0b2530;
+  color: #e3fbff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  -webkit-animation: callout-in 0.35s ease-out;
+  animation: callout-in 0.35s ease-out;
+}
+#place.callout.good {
+  border-left-color: #5ef0c6;
+  background: #0d2b29;
+  color: #d9fff4;
+}
+#place.callout.warn {
+  border-left-color: #ffb957;
+  background: #251b10;
+  color: #ffe6c2;
+}
+#place.callout.danger {
+  border-left-color: #ff7464;
+  background: #3a1513;
+  color: #ffe9de;
+}
+@-webkit-keyframes callout-in {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(-6px);
+  }
+}
+@keyframes callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* Trouble, at the edge of the screen. */
+#threat {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  border: 2px solid #ff5d47;
+  -webkit-box-shadow: inset 0 0 70px rgba(255, 53, 41, 0.42);
+  box-shadow: inset 0 0 70px rgba(255, 53, 41, 0.42);
+  -webkit-animation: threat-edge 0.8s infinite alternate;
+  animation: threat-edge 0.8s infinite alternate;
+}
+#threat.amber {
+  border-color: rgba(255, 185, 87, 0.6);
+  -webkit-box-shadow: inset 0 0 60px rgba(255, 185, 87, 0.22);
+  box-shadow: inset 0 0 60px rgba(255, 185, 87, 0.22);
+  -webkit-animation-duration: 1.6s;
+  animation-duration: 1.6s;
+}
+@-webkit-keyframes threat-edge {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes threat-edge {
+  to {
+    opacity: 0.35;
+  }
+}
+/* The flight log under the instruments. */
+#log {
+  overflow: hidden;
+  max-height: 91px;
+}
+@media (max-height: 650px) {
+  #log {
+    max-height: 60px;
+  }
+}
+.mixed #log {
+  display: none;
+}
+#log .entry {
+  height: 29px;
+  margin-bottom: 2px;
+  padding: 0 10px 0 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #0b1a25;
+  border-left: 3px solid #3a8ea0;
+  color: #c5d8e2;
+  font-size: 15px;
+  line-height: 29px;
+}
+#log .entry small {
+  margin-right: 12px;
+  color: #56717f;
+  font:
+    500 11px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+}
+#log .entry.good {
+  border-left-color: #5ef0c6;
+  color: #c9f7ea;
+}
+#log .entry.warn {
+  border-left-color: #ffb957;
+  color: #ffdcae;
+}
+#log .entry.danger {
+  border-left-color: #ff7464;
+  color: #ffc9c0;
+}
+#log .entry:first-child {
+  background: #12303e;
+  color: #fff;
+}
+/* On foot: what the game reports about the surroundings. */
+#surroundings {
+  display: -webkit-flex;
+  display: flex;
+  margin: -4px -3px 8px;
+}
+#surroundings span {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 0 3px;
+  padding: 6px 12px 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #86a2b3;
+  font:
+    600 10px/14px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  background: #0a1924;
+  border: 1px solid #17303e;
+  border-left: 3px solid #2f6f86;
+}
+#surroundings b {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #eef9fd;
+  font:
+    600 21px/24px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+#surroundings span.ok {
+  border-left-color: #2f8f7a;
+}
+#surroundings span.ok b {
+  color: #5ef0c6;
+}
+#surroundings span.warn {
+  border-left-color: #ffb957;
+}
+#surroundings span.warn b {
+  color: #ffb957;
+}
+/* Quantum speeds are long numbers. */
+.mixed .speed.long b {
+  font-size: 36px;
+}
+.speed.long b {
+  font-size: 60px;
+}
+/* How far along the jump is, under the distance. */
+#jump-row {
+  position: relative;
+  border-bottom: 3px solid #12283a;
+}
+#jump-fill {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 3px;
+  background: #ffb957;
+  -webkit-box-shadow: 0 0 8px rgba(255, 185, 87, 0.6);
+  box-shadow: 0 0 8px rgba(255, 185, 87, 0.6);
+  -webkit-transition: width 0.4s linear;
+  transition: width 0.4s linear;
+}
+#jump-fill.spool {
+  background: #62e4f6;
+  -webkit-box-shadow: 0 0 8px rgba(98, 228, 246, 0.6);
+  box-shadow: 0 0 8px rgba(98, 228, 246, 0.6);
+}
+
+/* The pre-flight check, over the instruments and clear of the keys. */
+#preflight {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 15;
+  background: #071420;
+  border: 1px solid #23695d;
+  border-top: 3px solid #5ef0c6;
+  -webkit-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+#preflight.issues {
+  border-color: #67482c;
+  border-top-color: #ffb957;
+}
+#preflight[hidden] {
+  display: none;
+}
+.check-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 7px 14px;
+}
+.check-head b {
+  -webkit-flex: 1;
+  flex: 1;
+  font:
+    600 18px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.check-head em {
+  margin: 0 16px;
+  font-style: normal;
+  color: #5ef0c6;
+}
+.issues .check-head em {
+  color: #ffb957;
+}
+.check-head small,
+.check-items small {
+  color: #86a2b3;
+  font:
+    500 12px "IBM Plex Mono",
+    Menlo,
+    Courier,
+    monospace;
+}
+.check-items {
+  display: -webkit-flex;
+  display: flex;
+  padding: 0 7px 10px;
+}
+.check-items span {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 0 4px;
+  padding: 7px 10px;
+  background: #0b1a25;
+  border-left: 3px solid #5ef0c6;
+}
+.check-items span.warn {
+  border-left-color: #ffb957;
+  background: #1d1710;
+}
+.check-items span.bad {
+  border-left-color: #ff7464;
+  background: #2a1210;
+}
+.check-items span.unknown {
+  border-left-color: #2f6b7e;
+}
+.check-items strong {
+  display: block;
+  font:
+    600 24px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.check-items .warn strong {
+  color: #ffb957;
+}
+.check-items .bad strong {
+  color: #ff7464;
+}
+.check-items i {
+  font-style: normal;
+  font-size: 12px;
+  color: #c5d8e2;
+}
+@media (max-width: 700px) {
+  .check-items {
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .check-items span {
+    -webkit-flex: 1 0 40%;
+    flex: 1 0 40%;
+    margin-bottom: 6px;
+  }
+}
+
+/* A death or a memory warning, over everything else. */
+#notice,
+#sound-note {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 40;
+  padding-bottom: 11px;
+  background: #1d1710;
+  border: 1px solid #67482c;
+  border-left: 5px solid #ffb957;
+  -webkit-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+#notice.bad,
+#sound-note.bad {
+  background: #230f0f;
+  border-color: #7d3932;
+  border-left-color: #ff7464;
+}
+#notice[hidden],
+#sound-note[hidden] {
+  display: none;
+}
+#notice .check-head b,
+#sound-note .check-head b {
+  font-size: 23px;
+}
+#notice p,
+#sound-note p {
+  margin: 0 14px 4px;
+  font-size: 17px;
+}
+#notice > small,
+#sound-note > small {
+  margin: 0 14px;
+  color: #a9bfcc;
+}
+#meters .left {
+  float: right;
+  margin-right: 9px;
+  color: #a9bfcc;
+  font-style: normal;
+  font-weight: 500;
+}
+/* Beside the keys the names are short, so the time and the jumps fit. */
+.mixed #meters .long {
+  display: none;
+}
+.mixed #meters .short {
+  display: inline;
+}
+.mixed #meters .left {
+  font:
+    500 14px/25px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+/* Four cells in one line: the name, then the level with its note. */
+.mixed .columns .shields-off #meters .row b {
+  display: inline;
+}
+.mixed .columns .shields-off #meters .row b:before {
+  content: "\A";
+  white-space: pre;
+}
+.mixed .shields-off #meters .left {
+  float: none;
+  margin: 0 0 0 4px;
+  font-size: 11px;
+  line-height: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---- What was this payment for? ---- */
+
+.wallet u,
+#mining-toggle u {
+  margin-left: 8px;
+  padding: 1px 6px;
+  background: #ffb957;
+  color: #10181f;
+  text-decoration: none;
+}
+.wallet u[hidden],
+#asked[hidden] {
+  display: none;
+}
+.wallet.asks,
+.title #mining-toggle.asks {
+  border-color: #ffb957;
+}
+#mining-toggle u {
+  margin-left: 5px;
+  padding: 0 5px;
+  letter-spacing: 0;
+}
+/* iOS sends a tap on a div only when it has this. */
+.wallet {
+  cursor: pointer;
+}
+.wallet i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 9px;
+  border-right: 2px solid #62e4f6;
+  border-bottom: 2px solid #62e4f6;
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+/* The way to the star map and back, while in quantum travel. */
+.title #map-toggle {
+  border-color: #b8f4fc;
+  background: #62e4f6;
+  color: #06202a;
+}
+
+.title #density.spare {
+  display: none;
+}
+
+/* ---- Every page, from the balance ---- */
+
+#menu-back {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(2, 7, 11, 0.7);
+  cursor: pointer;
+}
+/* Above the payment question, below a warning. */
+#menu {
+  position: fixed;
+  z-index: 26;
+  top: 56px;
+  right: 12px;
+  left: 12px;
+  max-height: calc(100% - 92px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+  background: #071420;
+  border: 1px solid #1f5a69;
+  border-top: 3px solid #62e4f6;
+  -webkit-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+#menu[hidden],
+#menu-back[hidden] {
+  display: none;
+}
+.menu-columns {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding: 0 8px;
+}
+.menu-columns > div {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-flex: 1 1 220px;
+  flex: 1 1 220px;
+  padding: 0 6px;
+}
+.menu-columns small {
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Menlo,
+    monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+#menu button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin: 6px 0 0;
+  padding: 6px 12px;
+  border: 1px solid #1f3d4d;
+  background: #0b1a25;
+  text-align: left;
+  text-transform: none;
+}
+#menu button b {
+  display: block;
+  color: #e6f3f9;
+  font:
+    600 19px/22px "Barlow Condensed",
+    "Helvetica Neue",
+    sans-serif;
+  letter-spacing: 0.6px;
+}
+#menu button span {
+  display: block;
+  color: #86a2b3;
+  font:
+    500 13px/17px Barlow,
+    "Helvetica Neue",
+    sans-serif;
+  letter-spacing: 0;
+}
+#menu button[aria-current] {
+  border-color: #62e4f6;
+  background: #0d2733;
+}
+#menu button.menu-full {
+  width: auto;
+  min-height: 44px;
+  margin: 14px 14px 0;
+  color: #8eeefb;
+}
+#menu p.menu-full {
+  margin: 14px 14px 0;
+  color: #86a2b3;
+}
+/* Above the pre-flight card, below a death or memory notice. */
+#asked {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  padding-bottom: 12px;
+  background: #071420;
+  border: 1px solid #67482c;
+  border-top: 3px solid #ffb957;
+  -webkit-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+#asked button,
+#asked select {
+  width: auto;
+  min-height: 48px;
+  margin: 0 8px 0 0;
+  padding: 0 14px;
+  border: 1px solid #2c5365;
+  border-radius: 0;
+  background: #0b2230;
+  color: #e3fbff;
+  font:
+    600 18px "Barlow",
+    "Helvetica Neue",
+    sans-serif;
+}
+#asked button.later {
+  min-height: 44px;
+  margin: 0 0 0 14px;
+}
+#asked button[aria-pressed="true"] {
+  border-color: #ffb957;
+  background: #ffb957;
+  color: #10181f;
+}
+#asked button.save {
+  margin-right: 0;
+  border-color: #5ef0c6;
+  color: #5ef0c6;
+}
+#asked button:disabled {
+  opacity: 0.4;
+}
+.asked-cost,
+.asked-what,
+.asked-other {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 4px 14px 8px;
+}
+.asked-cost strong {
+  margin-right: 8px;
+  color: #ffb957;
+  font:
+    600 34px "Barlow Condensed",
+    "Helvetica Neue",
+    sans-serif;
+}
+.asked-cost small {
+  -webkit-flex: 1;
+  flex: 1;
+  color: #a9bfcc;
+  font-size: 15px;
+}
+#asked .asked-cost select {
+  max-width: 46%;
+  margin-right: 0;
+}
+.asked-what button {
+  -webkit-flex: 1;
+  flex: 1;
+}
+.asked-other {
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}
+.asked-other span {
+  margin-right: 12px;
+  color: #a9bfcc;
+  font-size: 15px;
+}
+#asked p {
+  margin: 8px 14px 0;
+  color: #ff9a8c;
+}

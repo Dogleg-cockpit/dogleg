@@ -1,0 +1,74 @@
+[package]
+name="dogleg"
+version="0.1.0"
+edition="2024"
+license="GPL-3.0-only"
+default-run="dogleg"
+
+# The tray app. It starts the server, watches it and installs updates.
+[[bin]]
+name="dogleg-app"
+path="src/app/main.rs"
+
+# Parts of Dogleg that wait for permission from the game's makers. A part
+# that is not in `default` has no files here, so it cannot be turned on.
+[features]
+default=[]
+# One press of the player's own key binding for a tap on the deck.
+keys=[]
+# Reading the picture of the game's window: storage, refinery and rock numbers.
+screen=["dep:windows"]
+# The tables taken from the game files: recipes, shops, places, names and holds.
+tables=[]
+# Reading the installed game's archive: ship models, item pictures and the
+# default key bindings.
+archive=[]
+# Not one of those parts. With it every device paired with a display code is one
+# of the owner's own screens and reads everything but earnings. A build without
+# it takes such a device for a guest's: it gets the cockpit and nothing of what
+# the player owns or did. The public version is built without it.
+owner=[]
+
+[dependencies]
+windows-sys={version="0.61",features=["Win32_Devices_DeviceAndDriverInstallation","Win32_Devices_HumanInterfaceDevice","Win32_Devices_Properties","Win32_Foundation","Win32_Graphics_Gdi","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Networking_WinSock","Win32_Security","Win32_Security_Cryptography","Win32_Storage_FileSystem","Win32_System_IO","Win32_System_JobObjects","Win32_System_Diagnostics_ToolHelp","Win32_System_LibraryLoader","Win32_System_ProcessStatus","Win32_System_SystemInformation","Win32_System_Threading","Win32_UI_HiDpi","Win32_UI_Input_KeyboardAndMouse","Win32_UI_Shell","Win32_UI_WindowsAndMessaging"]}
+windows={version="0.61",optional=true,features=["Foundation_Collections","Globalization","Graphics_Imaging","Media_Ocr","Storage_Streams"]}
+rpassword="7"
+time="0.3"
+ring='0.17'
+sc-telemetry-proto={git="https://github.com/cig-oss/starcitizen-sdk", rev="6142464dc436238ea2b69ba714de5605272742ea"}
+sc-telemetry-mock={git="https://github.com/cig-oss/starcitizen-sdk", rev="6142464dc436238ea2b69ba714de5605272742ea"}
+tokio={version="1",features=["full"]}
+tonic="0.14"
+axum="0.8"
+axum-server={version="0.8",features=["tls-rustls-no-provider"]}
+rustls={version="0.23",default-features=false,features=["ring","tls12"]}
+# The same one axum-server uses, for src/door.rs.
+tokio-rustls={version="0.26",default-features=false,features=["ring","tls12"]}
+rcgen="0.14"
+tower-http={version="0.6",features=["fs","set-header"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+tokio-stream={version="0.1",features=["sync"]}
+tracing="0.1"
+tracing-subscriber={version="0.3",features=["json"]}
+rand="0.9"
+qrcodegen="1.8"
+anyhow="1"
+rusqlite = { version = "0.41", features = ["bundled"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+# Already here through ureq. The tables go to the displays packed.
+flate2 = "1"
+
+[profile.dev]
+debug=0
+
+# The storage scan compares pictures many times a second, and this is the build
+# that runs. Without this one look takes seconds.
+[profile.dev.package.dogleg]
+opt-level=2
+
+# The same for what it is built on: the encryption of every connection, the
+# web server, JSON, the packing of the tables and SQLite, which is C and
+# follows this number too. Built once, and again only when one of them changes.
+[profile.dev.package."*"]
+opt-level=2

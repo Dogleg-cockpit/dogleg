@@ -1,0 +1,601 @@
+/* Mission runs, shared by the laptop page and iOS 9 Safari: no custom
+   properties, no grid, no gap. */
+#runs {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#runs[hidden] {
+  display: none;
+}
+main.runs-page {
+  padding-bottom: 60px;
+}
+.runs {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.runs.wide {
+  padding-top: 16px;
+}
+.runs h3,
+.runs h4,
+.runs th,
+.runs .rn-tile small {
+  margin: 0 0 8px;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.runs p {
+  margin: 8px 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.runs p:empty {
+  display: none;
+}
+.runs .rn-idle {
+  padding: 10px 0;
+}
+.runs .bad,
+.runs .rn-note.bad {
+  color: #ff9a8d;
+}
+.runs .good,
+.runs .rn-good {
+  color: #5ef0c6;
+}
+/* The clock and the session side by side. */
+.rn-top {
+  overflow: hidden;
+}
+.rn-clocks,
+.rn-session {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 50%;
+  min-height: 132px;
+  padding: 12px 14px;
+  border: 1px solid #17313f;
+  background: #08131c;
+}
+.rn-clocks {
+  border-left: 3px solid #62e4f6;
+}
+.rn-session {
+  border-left: 0;
+}
+.rn-clock {
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+.rn-clock + .rn-clock {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #14303e;
+}
+.rn-name b {
+  margin-right: 8px;
+  font:
+    600 17px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.rn-chip {
+  display: inline-block;
+  margin: 1px 5px 1px 0;
+  padding: 1px 7px;
+  border: 1px solid #23404f;
+  color: #a3bac8;
+  font:
+    500 12px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-style: normal;
+  white-space: nowrap;
+}
+.rn-chip.bp {
+  border-color: #6b5a2c;
+  color: #ffc56e;
+}
+.rn-time {
+  color: #5ef0c6;
+  font:
+    600 54px/1.05 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.rn-clock.new .rn-time {
+  color: #e6f3f9;
+}
+.rn-clock.on .rn-time {
+  color: #ffb957;
+}
+.rn-clock.over .rn-time {
+  color: #ff7464;
+}
+.rn-track {
+  position: relative;
+  height: 10px;
+  margin: 6px 0;
+  background: #0e2330;
+}
+.rn-fill {
+  display: block;
+  height: 10px;
+  background: #5ef0c6;
+}
+.rn-clock.new .rn-fill {
+  background: #62e4f6;
+}
+.rn-clock.on .rn-fill {
+  background: #ffb957;
+}
+.rn-clock.over .rn-fill {
+  background: #ff7464;
+}
+.rn-mark {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 18px;
+  background: #e6f3f9;
+}
+.rn-mark.best {
+  background: #62e4f6;
+}
+.rn-usual {
+  display: block;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.rn-tiles {
+  overflow: hidden;
+}
+.rn-tile {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 20%;
+  min-height: 78px;
+  padding-right: 8px;
+}
+.rn-tile small {
+  display: block;
+  margin-bottom: 2px;
+}
+.rn-tile b {
+  display: block;
+  font:
+    600 30px/1.1 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.rn-tile.got b {
+  color: #ffc56e;
+}
+.rn-tile span {
+  display: block;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.runs .rn-prints {
+  clear: both;
+  margin: 4px 0 0;
+  color: #ffc56e;
+}
+/* The time filter and the order. */
+.rn-bar {
+  clear: both;
+  overflow: hidden;
+  padding: 12px 0 4px;
+}
+.runs .rn-bar button,
+.runs .rn-bar select {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  height: 40px;
+  min-height: 0;
+  margin: 0 6px 0 0;
+  padding: 0 14px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 15px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.runs .rn-bar button[aria-pressed="true"] {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+.runs .rn-bar select {
+  margin-left: 10px;
+  width: auto;
+}
+/* The ways to another page wear the same color here as on Career. */
+.runs .rn-bar .rn-ships,
+.runs .rn-bar .rn-career {
+  float: right;
+  margin: 0 8px 0 0;
+  border-color: #2f6b7e;
+  color: #62e4f6;
+}
+.runs .rn-bar .rn-plan {
+  margin-left: 10px;
+  border-color: #2f6b7e;
+  color: #62e4f6;
+}
+.runs table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.runs th {
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid #23404f;
+  text-align: left;
+  white-space: nowrap;
+}
+.runs td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #10242f;
+  vertical-align: middle;
+}
+.runs th .rn-head {
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 36px;
+  margin: -8px -10px -6px;
+  padding: 8px 10px 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.runs th .rn-head.on {
+  color: #7deaf9;
+}
+.runs th .rn-head i {
+  display: inline-block;
+  width: 12px;
+  font-style: normal;
+  font-size: 9px;
+  text-align: right;
+}
+.runs th.num,
+.runs td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.runs td.num {
+  font:
+    500 19px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.runs td.num small {
+  display: block;
+  color: #86a2b3;
+  font:
+    400 12px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.runs td.num small.bad {
+  color: #ff9a8d;
+}
+.runs td.c2 {
+  color: #7deaf9;
+}
+.runs td.c7 small {
+  display: block;
+  color: #86a2b3;
+  font:
+    400 12px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.runs .none {
+  color: #6f8a9a;
+}
+.runs td.c8 {
+  color: #86a2b3;
+  font-size: 15px;
+}
+.rn-chip b {
+  margin-left: 6px;
+  color: #e6f3f9;
+  font-weight: 600;
+}
+.rn-kind {
+  cursor: pointer;
+}
+.rn-kind:hover td,
+.rn-kind:focus td,
+.rn-kind.open td {
+  background: #0b1a25;
+}
+.rn-kind:focus {
+  outline: none;
+}
+.rn-kind.open td {
+  border-bottom-color: #0b1a25;
+}
+.rn-more td {
+  padding: 0 10px 12px;
+  background: #0b1a25;
+  border-bottom: 1px solid #23404f;
+}
+.rn-detail h4 {
+  margin: 12px 0 6px;
+}
+.rn-bars {
+  height: 44px;
+  white-space: nowrap;
+}
+.rn-bars i {
+  display: inline-block;
+  width: 14px;
+  margin-right: 4px;
+  background: #b5863c;
+  vertical-align: bottom;
+}
+.rn-bars i.fast {
+  background: #3fae93;
+}
+.rn-run {
+  overflow: hidden;
+  padding: 4px 0;
+  border-top: 1px solid #14303e;
+}
+.rn-run span {
+  float: left;
+  width: 130px;
+  color: #86a2b3;
+}
+.rn-run b {
+  float: left;
+  width: 130px;
+  font-weight: 600;
+}
+.rn-run.failed b {
+  color: #ff9a8d;
+}
+.rn-run.left b,
+.rn-run.lost b,
+.rn-run.ended b {
+  color: #86a2b3;
+}
+.rn-run.open b {
+  color: #62e4f6;
+}
+.rn-run small {
+  float: left;
+  width: 330px;
+  padding-right: 10px;
+  color: #a3bac8;
+  font:
+    400 14px/21px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rn-run em {
+  color: #ffc56e;
+  font-style: normal;
+}
+.runs .rn-foot {
+  margin-top: 14px;
+  color: #6f8a9a;
+  font-size: 13px;
+}
+/* Where the time of a mission goes. */
+.rn-part i {
+  clear: both;
+  display: block;
+  height: 4px;
+  background: #0d2430;
+}
+.rn-part u {
+  display: block;
+  height: 100%;
+  background: #62e4f6;
+}
+/* A mission that takes goods from another one. */
+.rn-chip.link {
+  border-color: #1f5a4c;
+  color: #5ef0c6;
+}
+.rn-chip.closed {
+  color: #ffc56e;
+}
+.rn-sum {
+  overflow: hidden;
+  max-width: 640px;
+  padding: 4px 0;
+  border-top: 1px solid #14303e;
+}
+.rn-sum span,
+.rn-sum b,
+.rn-sum em {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  font-style: normal;
+}
+.rn-sum span {
+  width: 55%;
+  padding-right: 10px;
+  color: #a3bac8;
+}
+.rn-sum b {
+  width: 17%;
+  font-weight: 600;
+  text-align: right;
+}
+.rn-sum em {
+  width: 28%;
+  font: inherit;
+  letter-spacing: 0;
+  text-align: right;
+}
+.rn-sum.all {
+  border-top-color: #3b8093;
+}
+.rn-sum.all span,
+.rn-sum.all em {
+  color: #e6f3f9;
+  font-weight: 600;
+}
+.rn-form,
+.rn-acts {
+  overflow: hidden;
+}
+.runs .rn-form {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.runs .rn-form label {
+  float: left;
+  display: block;
+  width: auto;
+  margin: 0 12px 10px 0;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.runs .rn-form select,
+.runs .rn-form input {
+  display: block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 130px;
+  height: 40px;
+  min-height: 0;
+  margin: 4px 0 0;
+  padding: 0 10px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #e6f3f9;
+  font:
+    500 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.runs .rn-form select {
+  width: 320px;
+  max-width: 100%;
+}
+.rn-form .rn-acts,
+.runs .rn-form p {
+  clear: both;
+}
+.runs .rn-acts button {
+  float: left;
+  display: block;
+  width: auto;
+  height: 40px;
+  min-height: 0;
+  margin: 4px 8px 4px 0;
+  padding: 0 14px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 15px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.runs .rn-acts button.on {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+/* A narrow window stacks the two boxes and drops the columns that are sums. */
+@media (max-width: 900px) {
+  .rn-clocks,
+  .rn-session {
+    float: none;
+    width: auto;
+  }
+  .rn-session {
+    border-left: 1px solid #17313f;
+    border-top: 0;
+  }
+  .runs .c3,
+  .runs .c7,
+  .runs .c8 {
+    display: none;
+  }
+}

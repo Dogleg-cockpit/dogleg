@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="/build.js"></script>
+    <script src="/version.js"></script>
+    <title>Dogleg · Tablet</title>
+    <link rel="stylesheet" href="/ipad.css" />
+    <link rel="stylesheet" href="/deck.css" />
+    <link rel="stylesheet" href="/mining.css" />
+    <link rel="stylesheet" href="/blueprints.css" />
+    <link rel="stylesheet" href="/table.css" />
+    <link rel="stylesheet" href="/runs.css" />
+    <link rel="stylesheet" href="/career.css" />
+    <link rel="stylesheet" href="/atlas.css" />
+    <link rel="stylesheet" href="/ships.css" />
+    <link rel="stylesheet" href="/planner.css" />
+    <link rel="stylesheet" href="/earnings.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i></i>DOG<span>LEG</span></strong>
+      <div
+        class="wallet"
+        role="button"
+        aria-haspopup="true"
+        title="aUEC balance, as the game reports it. Tap for every page"
+      >
+        <b id="balance"></b><small>aUEC</small><i></i>
+      </div>
+      <b id="source"></b>
+      <div id="warnings" role="status"></div>
+      <div class="link-state">
+        <span id="status">Connecting</span><small id="sync"></small>
+      </div>
+      <button type="button" id="close-page" hidden>Close</button>
+    </header>
+    <form id="pair" hidden>
+      <h1>Pair this display</h1>
+      <p id="simulated" hidden>
+        Dogleg is running its simulator, which keeps its own pairings. Your
+        saved pairing is for the real game. Start it with
+        <b>Start-Live.cmd</b> on the PC and this page comes back by itself.
+      </p>
+      <p id="typed">
+        Type the 8 digits the PC shows, without spaces: CONTROL for buttons,
+        display only for viewing. On the PC they are under
+        <b>Pair a device</b> in the menu of the Dogleg icon beside the clock, or
+        in the Dogleg window.
+      </p>
+      <p id="scanned" hidden>
+        The code came with the link. Press <b>Pair display</b>.
+      </p>
+      <input
+        id="code"
+        type="tel"
+        aria-label="Pairing code"
+        autocomplete="off"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        required
+      />
+      <div id="remember-box" class="remember">
+        <label
+          ><input type="checkbox" id="remember" checked /> Remember this device
+          for 180 days</label
+        >
+        <input
+          id="device"
+          aria-label="Device name"
+          value="iPad"
+          maxlength="40"
+        />
+      </div>
+      <button type="submit">Pair display</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <main id="dashboard" hidden>
+      <div id="workspace" hidden>
+        <h1>iPad layout editor</h1>
+        <button id="alert-toggle" hidden>Alerts</button>
+        <select id="profile" aria-label="Ship profile">
+          <option value="">Shared pages</option>
+        </select>
+        <a href="/">&larr; Back to cockpit</a>
+      </div>
+      <div id="alert-settings" hidden>
+        <div id="alert-list"></div>
+        <div id="alert-detail">
+          <small>IPAD · ALERT RULE</small>
+          <h1 id="alert-name"></h1>
+          <p id="alert-hint"></p>
+          <label>Enabled<input id="alert-enabled" type="checkbox" /></label>
+          <label id="limit-field"
+            >Threshold (%)<input
+              id="alert-limit"
+              type="number"
+              min="1"
+              max="100"
+              step="1"
+          /></label>
+          <label>Alert color<input id="alert-color" type="color" /></label>
+          <label id="expand-field"
+            >Expand over controls<input id="alert-expand" type="checkbox"
+          /></label>
+          <button id="alert-reset">Restore this alert</button>
+          <div id="test-area">
+            <div id="alert-sample"></div>
+            <label id="test-field"
+              >Test level<input
+                id="test-level"
+                type="range"
+                min="0"
+                max="100"
+                value="35" /><output id="test-percent"></output
+            ></label>
+            <p>
+              Preview on connected iPads and over the game for 15 seconds, even
+              if disabled. Live warnings stay active.
+            </p>
+            <div class="test-actions">
+              <button id="alert-send">Test alert</button
+              ><button id="alert-stop">Stop test</button>
+            </div>
+            <p role="status" id="test-status"></p>
+          </div>
+          <div id="over-game" class="mining"></div>
+        </div>
+      </div>
+      <button type="button" id="health-panel" hidden>
+        <strong></strong><small>Tap to minimize</small>
+      </button>
+      <div class="title">
+        <h1 id="ship"></h1>
+        <span id="place"></span><button id="map-toggle" hidden>Star map</button
+        ><button id="incident" hidden>Mark Incident</button
+        ><button id="brief-toggle" aria-expanded="false">Mission</button
+        ><button
+          id="mining-toggle"
+          aria-label="Mining tools"
+          aria-expanded="false"
+        >
+          Mining</button
+        ><button id="blueprints-toggle" aria-expanded="false">Blueprints</button
+        ><button id="inventory-toggle" aria-expanded="false">Items</button
+        ><button id="crafting-toggle" aria-expanded="false">Craft</button
+        ><button id="handins-toggle" aria-expanded="false">Hand-ins</button
+        ><button id="runs-toggle" aria-expanded="false">Runs</button
+        ><button id="prices-toggle" aria-expanded="false">Prices</button
+        ><button id="density" aria-pressed="true">Combined</button
+        ><button id="switch-view">Instruments</button
+        ><button id="sound" hidden>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9H7L12 4.5V19.5L7 15H3Z" />
+            <path
+              class="waves"
+              d="M15.5 9A4.5 4.5 0 0 1 15.5 15M18.5 6A8.8 8.8 0 0 1 18.5 18"
+            />
+            <path class="cross" d="M16 9.5L21 14.5M21 9.5L16 14.5" /></svg
+          ><span></span>
+        </button>
+      </div>
+      <div id="preflight" role="status" hidden></div>
+      <div id="menu-back" hidden></div>
+      <div id="menu" role="dialog" aria-label="Go to" hidden></div>
+      <div id="asked" role="dialog" aria-label="Payment" hidden></div>
+      <div id="notice" role="alert" hidden></div>
+      <div id="sound-note" role="status" hidden></div>
+      <div id="brief" hidden>
+        <h2 id="contract"></h2>
+        <strong id="objective"></strong>
+        <p id="contract-info"></p>
+        <div id="where"></div>
+        <div id="contracts"></div>
+      </div>
+      <div id="mining" hidden></div>
+      <div id="blueprints" hidden></div>
+      <div id="inventory" hidden></div>
+      <div id="crafting" hidden></div>
+      <div id="handins" hidden></div>
+      <div id="runs" hidden></div>
+      <div id="career" hidden></div>
+      <div id="atlas" hidden></div>
+      <div id="ships" hidden></div>
+      <div id="planner" hidden></div>
+      <div id="prices" hidden></div>
+      <div id="shops" hidden></div>
+      <div id="outfit" hidden></div>
+      <div id="load" hidden></div>
+      <div id="earnings" hidden></div>
+      <div id="vitals" hidden>
+        <span
+          ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 20.5L4.6 13A4.7 4.7 0 0 1 11.2 6.3L12 7.1 12.8 6.3A4.7 4.7 0 0 1 19.4 13Z"
+            /></svg
+          >Health<b id="v-health"></b><i><u id="vb-health"></u></i
+        ></span>
+        <span
+          ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9.5 2.5H14.5V5.5H9.5ZM8 5.5H16A2 2 0 0 1 18 7.5V19.5A2 2 0 0 1 16 21.5H8A2 2 0 0 1 6 19.5V7.5A2 2 0 0 1 8 5.5ZM9.5 10.5H14.5M9.5 14H14.5"
+            /></svg
+          >Oxygen<b id="v-air"></b><i><u id="vb-air"></u></i
+        ></span>
+        <span
+          ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12.5H6L8.5 6 12.5 19 15.5 9.5 17.5 12.5H22" /></svg
+          >Pulse<b id="v-pulse"></b
+          ><svg
+            class="trace"
+            viewBox="0 0 240 30"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 18H34L40 13 46 18H58L62 22 68 2 74 27 79 18H94L102 11 110 18H154L160 13 166 18H178L182 22 188 2 194 27 199 18H214L222 11 230 18H240"
+            /></svg
+        ></span>
+        <span
+          ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3C16 8 18 11 18 14.5A6 6 0 0 1 6 14.5C6 11 8 8 12 3ZM9 15A3 3 0 0 0 12 18"
+            /></svg
+          >Hydration<b id="v-water"></b><i><u id="vb-water"></u></i
+        ></span>
+        <span
+          ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 3V10A2 2 0 0 0 9 12V21M5 3V8M9 3V8M16.5 21V13M16.5 13C14.5 12 13.5 10 13.5 7.5 13.5 5 14.5 3 16.5 3Z"
+            /></svg
+          >Nutrition<b id="v-food"></b><i><u id="vb-food"></u></i
+        ></span>
+      </div>
+      <div id="surroundings" hidden>
+        <span>Atmosphere<b id="e-air"></b></span>
+        <span>Outside<b id="e-temp"></b></span>
+        <span>Pressure<b id="e-pressure"></b></span>
+        <span>Gravity<b id="e-gravity"></b></span>
+        <span>Zone<b id="e-zone"></b></span>
+      </div>
+      <div id="instruments" hidden>
+        <div class="columns">
+          <section>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 18A10 10 0 1 1 21 18ZM12 15L17 8M7 10L8 11M12 6V8"
+                /></svg
+              >Flight instruments
+            </h2>
+            <div class="speed">
+              <small>Velocity</small><b id="speed"></b>
+              <i id="speed-unit">m/s</i>
+            </div>
+            <div class="row">Heading <b id="heading"></b></div>
+            <div class="row">Altitude <b id="altitude"></b></div>
+            <div class="row">Vertical <b id="climb"></b></div>
+            <div class="row">G-force <b id="g"></b></div>
+            <div class="row">Master mode <b id="mode"></b></div>
+          </section>
+          <section>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3L20 6V12C20 17 16.5 20 12 21 7.5 20 4 17 4 12V6Z"
+                /></svg
+              ><em id="shield-title">Shield array</em> <b id="shield"></b>
+            </h2>
+            <div id="faces"></div>
+            <div id="quantum">
+              <div class="row">Destination <b id="dest"></b></div>
+              <div class="row">Arrival in <b id="eta"></b></div>
+              <div class="row" id="jump-row">
+                Distance left <b id="distance"></b><i id="jump-fill"></i>
+              </div>
+              <div class="row">Shields <b id="shield-note"></b></div>
+            </div>
+            <div id="meters">
+              <div class="row">
+                Hull<span class="long"> health</span> <b id="health"></b>
+              </div>
+              <div class="row">Boost <b id="boost"></b></div>
+              <div class="row">
+                Hydrogen <b id="h2"></b><i class="left" id="h2-left"></i>
+              </div>
+              <div class="row">
+                <span class="long">Quantum</span
+                ><span class="short">QT</span> fuel <b id="qt"></b>
+                <i class="left" id="qt-left"></i>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 6H13M17 6H20M4 12H7M11 12H20M4 18H15M19 18H20M15 4V8M9 10V14M17 16V20"
+                /></svg
+              >Flight systems
+            </h2>
+            <div id="systems"></div>
+            <div class="row">Weapons ready <b id="ready"></b></div>
+            <div class="row">Decoys <b id="decoy"></b></div>
+            <div class="row">Noise <b id="noise"></b></div>
+          </section>
+        </div>
+        <footer><span id="mission"></span></footer>
+        <div id="log"></div>
+      </div>
+      <div id="deck"></div>
+      <div id="threat" hidden></div>
+      <div id="status-bar">
+        <span id="sb-where"><b id="sb-state"></b><i id="sb-place"></i></span>
+        <div>
+          <span><small>Shard</small><b id="sb-shard"></b></span>
+          <span id="sb-players-box" hidden
+            ><small>Players</small><b id="sb-players"></b
+          ></span>
+          <span><small>FPS</small><b id="sb-fps"></b></span>
+          <span><small>Server FPS</small><b id="sb-server"></b></span>
+          <span><small>Ping</small><b id="sb-ping"></b></span>
+          <span class="sb-spare"><small>Session</small><b id="sb-session"></b></span>
+          <span><b id="sb-clock"></b></span>
+        </div>
+      </div>
+    </main>
+    <script src="/alert-settings.js"></script>
+    <script src="/alerts.js"></script>
+    <script src="/tablet-sync.js"></script>
+    <script src="/deck.js"></script>
+    <script src="/callouts.js"></script>
+    <script src="/sound.js"></script>
+    <script src="/mining.js"></script>
+    <script src="/exit.js"></script>
+    <script src="/menu.js"></script>
+    <script src="/asked.js"></script>
+    <script src="/overlay.js"></script>
+    <script src="/table.js"></script>
+    <script src="/parts.js"></script>
+    <script src="/fitted.js"></script>
+    <script src="/blueprints.js"></script>
+    <script src="/picker.js"></script>
+    <script src="/details.js"></script>
+    <script src="/inventory.js"></script>
+    <script src="/prices.js"></script>
+    <script src="/shops.js"></script>
+    <script src="/outfit.js"></script>
+    <script src="/load.js"></script>
+    <script src="/crafting.js"></script>
+    <script src="/handins.js"></script>
+    <script src="/runs.js"></script>
+    <script src="/career.js"></script>
+    <script src="/atlas.js"></script>
+    <script src="/ships.js"></script>
+    <script src="/planner.js"></script>
+    <script src="/earnings.js"></script>
+    <script src="/ipad.js"></script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "gear",
+    "label": "Gear",
+    "action": "v_toggle_landing_system",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "vtol",
+    "label": "VTOL",
+    "action": "v_vtol_toggle",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "lights",
+    "label": "Lights",
+    "action": "v_lights",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "flight",
+    "label": "Flight ready",
+    "action": "v_flightready",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "modes",
+    "label": "Master mode",
+    "action": "v_master_mode_cycle",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "quantum",
+    "label": "Quantum mode",
+    "action": "v_toggle_quantum_mode",
+    "sdkId": "v_set_quantum_mode",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "doors",
+    "label": "Doors",
+    "action": "v_toggle_all_doors",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "locks",
+    "label": "Locks",
+    "action": "v_toggle_all_doorlocks",
+    "backend": "SDK candidate",
+    "confirm": false
+  },
+  {
+    "id": "power",
+    "label": "Power off",
+    "action": "v_power_set_off",
+    "backend": "SDK candidate",
+    "confirm": true
+  },
+  {
+    "id": "eject",
+    "label": "Eject",
+    "action": "v_eject",
+    "backend": "SDK candidate",
+    "confirm": true
+  },
+  {
+    "id": "destruct",
+    "label": "Self-destruct",
+    "action": "v_self_destruct",
+    "backend": "SDK candidate",
+    "confirm": true
+  },
+  {
+    "id": "engines",
+    "label": "Engine increase",
+    "action": "v_engineering_assignment_engine_increase",
+    "backend": "blocked",
+    "confirm": false
+  },
+  {
+    "id": "shields",
+    "label": "Shield increase",
+    "action": "v_engineering_assignment_shields_increase",
+    "backend": "blocked",
+    "confirm": false
+  },
+  {
+    "id": "weapons",
+    "label": "Weapon increase",
+    "action": "v_engineering_assignment_weapons_increase",
+    "backend": "blocked",
+    "confirm": false
+  },
+  {
+    "id": "reset",
+    "label": "Reset power",
+    "action": "v_engineering_assignment_reset",
+    "backend": "blocked",
+    "confirm": false
+  },
+  {
+    "id": "shield.front",
+    "label": "Shield raise level front",
+    "action": "v_shield_raise_level_forward",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.back",
+    "label": "Shield raise level back",
+    "action": "v_shield_raise_level_back",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.left",
+    "label": "Shield raise level left",
+    "action": "v_shield_raise_level_left",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.right",
+    "label": "Shield raise level right",
+    "action": "v_shield_raise_level_right",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.top",
+    "label": "Shield raise level top",
+    "action": "v_shield_raise_level_up",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.bottom",
+    "label": "Shield raise level bottom",
+    "action": "v_shield_raise_level_down",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "shield.reset",
+    "label": "Shield reset levels",
+    "action": "v_shield_reset_level",
+    "backend": "physical VKB planned",
+    "confirm": false
+  },
+  {
+    "id": "max.engine",
+    "label": "Max engine allocation",
+    "action": "v_engineering_assignment_engine_max",
+    "backend": "historical candidate",
+    "confirm": false
+  },
+  {
+    "id": "max.shields",
+    "label": "Max shields allocation",
+    "action": "v_engineering_assignment_shields_max",
+    "backend": "historical candidate",
+    "confirm": false
+  },
+  {
+    "id": "max.weapons",
+    "label": "Max weapons allocation",
+    "action": "v_engineering_assignment_weapons_max",
+    "backend": "historical candidate",
+    "confirm": false
+  }
+]

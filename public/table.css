@@ -1,0 +1,220 @@
+/* The table of public/table.js, shared by the laptop and iOS 9 Safari: no
+   custom properties, no grid, no gap. It looks like the laptop's own tables
+   in src/desk.css. */
+.dd-table {
+  width: 100%;
+  margin: 6px 0 0;
+  border-collapse: collapse;
+  color: #e6f3f9;
+  font:
+    400 15px/1.35 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.dd-table th {
+  padding: 0 10px;
+  border-bottom: 1px solid #23404f;
+  background: #061019;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.6px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dd-table th > span {
+  display: block;
+  padding: 10px 0;
+}
+.dd-table th button {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.6px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dd-table th button:hover,
+.dd-table th button.on {
+  background: none;
+  color: #eaf6fb;
+}
+.dd-table th button span,
+.dd-table th button i {
+  display: inline-block;
+  vertical-align: middle;
+}
+.dd-table th button i {
+  width: 10px;
+  margin-left: 5px;
+  color: #7deaf9;
+  font:
+    500 9px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+}
+.dd-table th.num,
+.dd-table th.num button,
+.dd-table td.num {
+  text-align: right;
+}
+.dd-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #12242f;
+  vertical-align: top;
+  color: #c9dbe5;
+}
+.dd-table td.num {
+  white-space: nowrap;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.dd-table td.dim,
+.dd-table td .dim {
+  color: #86a2b3;
+}
+.dd-table td.good {
+  color: #5ef0c6;
+}
+.dd-table td.warn {
+  color: #ffc56e;
+}
+.dd-table td.old {
+  color: #86a2b3;
+}
+.dd-table td.line {
+  white-space: nowrap;
+}
+/* A row: the div it used to be had a box of its own. */
+.dd-table tr.bp-row {
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.dd-table tr.bp-row td:first-child {
+  border-left: 3px solid transparent;
+}
+.dd-table tr.bp-row.mine td:first-child {
+  border-left-color: #5ef0c6;
+}
+.dd-table tr.bp-row:hover td {
+  background: #0a1a26;
+}
+.dd-table tr.bp-row.open td {
+  background: #0e2b39;
+}
+.dd-table tr.bp-row.open td:first-child {
+  border-left-color: #7deaf9;
+}
+.dd-table .bp-row .bp-head,
+.blueprints .dd-table .bp-row .bp-head {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #eaf6fb;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.dd-table .bp-row td b {
+  display: block;
+  font:
+    600 15px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.dd-table .bp-row td small {
+  display: block;
+  color: #86a2b3;
+  font:
+    400 13px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+/* The details, under their row. */
+.dd-table tr.dd-under td {
+  padding: 4px 10px 12px 13px;
+  border-left: 3px solid #7deaf9;
+  border-bottom: 1px solid #23404f;
+  background: #0b1a25;
+}
+.dd-table tr.dd-under .bp-detail {
+  max-width: 760px;
+  padding: 0;
+}
+.bp-detail small {
+  display: block;
+  color: #86a2b3;
+  font:
+    400 13px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.bp-detail b {
+  font:
+    600 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+/* Beside the table the details name their row. Under it the row does. */
+.dd-under .bp-detail > h3 {
+  display: none;
+}
+.dd-hint {
+  color: #86a2b3;
+  font-size: 14px;
+}
+/* On the iPad a finger needs a taller row. */
+#dashboard .dd-table td,
+.ipad .dd-table td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+/* Columns that only fit a wide screen. */
+@media (max-width: 1100px) {
+  .dd-table .wide {
+    display: none;
+  }
+}
+/* The second line of a row is a sentence, not a label. */
+.dd-table .bp-row .bp-head small {
+  letter-spacing: 0;
+  text-transform: none;
+}

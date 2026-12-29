@@ -1,0 +1,85 @@
+.ops-tabs,
+.line-items > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ops-tabs button,
+.manifest button,
+.hangar button {
+  padding: 7px 10px;
+  min-height: 36px;
+}
+.ops p,
+.manifest p,
+.hangar p {
+  color: #9eb4bf;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.manifest .add-load,
+.hangar .ship-edit {
+  width: auto;
+  max-width: none;
+  margin: 12px 0;
+  padding: 0;
+  border: none;
+  background: none;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1.1fr)
+    auto;
+  align-items: end;
+  gap: 6px;
+}
+.manifest input,
+.hangar input:not([type="checkbox"]),
+.hangar select {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  min-height: 36px;
+  background: #061219;
+  border: 1px solid #294754;
+  border-radius: 5px;
+  color: #deeff4;
+  padding: 6px;
+  font: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+.manifest .row input {
+  width: 72px;
+}
+.line-items > div {
+  font-size: 13px;
+  border-bottom: 1px solid #203743;
+  padding: 6px 0;
+}
+.line-items span:first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.hangar .ship-edit {
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  padding: 16px;
+  gap: 12px;
+  background: #112b36;
+  font-size: 13px;
+}
+.hangar .ship-edit label {
+  display: grid;
+  gap: 8px;
+}
+.hangar [role="alert"] {
+  color: #ff9070;
+}
+@media (max-width: 420px) {
+  .manifest .add-load {
+    grid-template-columns: 1fr 1fr;
+  }
+  .identity aside {
+    flex-wrap: wrap;
+  }
+}

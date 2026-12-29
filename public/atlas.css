@@ -1,0 +1,641 @@
+/* Star map, shared by the laptop page and iOS 9 Safari: no custom properties,
+   no grid, no gap. */
+#atlas {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#atlas[hidden] {
+  display: none;
+}
+main.atlas-page {
+  padding-bottom: 40px;
+}
+.atlas {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.atlas.wide {
+  padding-top: 14px;
+}
+.atlas h2,
+.atlas h3,
+.atlas h4,
+.atlas h5,
+.atlas p {
+  margin: 0;
+}
+.atlas h3,
+.atlas h5,
+.atlas .at-tile small,
+.atlas .at-line span {
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.atlas h5 {
+  margin: 14px 0 6px;
+}
+.atlas button {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 15px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.atlas button.on {
+  border-color: #62e4f6;
+  background: #0d2733;
+  color: #e6f3f9;
+}
+.at-bar {
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.at-bar h2 {
+  float: left;
+  padding: 0;
+  border: 0;
+  font:
+    600 24px/40px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.atlas .at-note {
+  color: #a3bac8;
+  font-size: 14px;
+}
+.atlas .at-note:empty {
+  display: none;
+}
+.atlas .at-note.bad {
+  color: #ff9a8d;
+}
+.at-main {
+  overflow: hidden;
+}
+.atlas.wide .at-left {
+  float: left;
+  width: 74%;
+}
+.atlas.wide .at-side {
+  float: right;
+  width: 24.5%;
+}
+/* Systems. */
+.at-tabs {
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.atlas .at-tabs button {
+  float: left;
+  height: 44px;
+  margin-right: 8px;
+  padding: 0 16px;
+  text-align: left;
+}
+.at-tabs button b {
+  display: block;
+  font:
+    600 18px/20px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.2px;
+}
+.at-tabs button span {
+  display: block;
+  color: #86a2b3;
+  font:
+    500 10px/12px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.6px;
+}
+.at-tabs button.on span {
+  color: #5ef0c6;
+}
+/* The map. */
+.at-stage {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border: 1px solid #17313f;
+  background: #040a10;
+  background: -webkit-radial-gradient(
+    50% 50%,
+    ellipse,
+    #0a1b28 0%,
+    #040a10 72%
+  );
+  background: radial-gradient(ellipse at 50% 50%, #0a1b28 0%, #040a10 72%);
+}
+.atlas.wide .at-stage {
+  height: 62vh;
+  min-height: 430px;
+}
+.at-stage canvas {
+  display: block;
+  cursor: -webkit-grab;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -ms-touch-action: none;
+  touch-action: none;
+}
+.at-stage:before,
+.at-stage:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border: 0 solid #62e4f6;
+  pointer-events: none;
+}
+.at-stage:before {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+.at-stage:after {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 1px 1px 0;
+}
+.at-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.atlas .at-tools button {
+  display: block;
+  width: 44px;
+  height: 40px;
+  margin-bottom: 6px;
+  padding: 0;
+  background: rgba(11, 26, 37, 0.85);
+  font-size: 15px;
+}
+.atlas .at-tools .at-paths {
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+.at-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  pointer-events: none;
+}
+.at-caption b {
+  display: block;
+  color: #e6f3f9;
+  font:
+    600 30px/32px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.at-caption span {
+  color: #6c8898;
+  font:
+    500 10px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+/* Time. */
+.at-time {
+  position: relative;
+  height: 48px;
+  margin: 8px 0 8px;
+  padding: 0 64px 0 104px;
+}
+.atlas .at-time .at-play {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 94px;
+  height: 44px;
+  padding: 0;
+  border-color: #7a5a2a;
+  color: #ffb957;
+}
+.atlas .at-time .at-play.on {
+  background: #2a1e0c;
+  border-color: #ffb957;
+}
+.atlas .at-time .at-pace {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 44px;
+  padding: 0;
+}
+.at-slider {
+  accent-color: #62e4f6;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+}
+.at-date {
+  display: block;
+  overflow: hidden;
+  color: #a3bac8;
+  font:
+    500 12px/18px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Beside the map. */
+.at-totals {
+  overflow: hidden;
+}
+.at-tile {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  float: left;
+  width: 49%;
+  min-height: 86px;
+  margin: 0 2% 8px 0;
+  padding: 9px 12px;
+  border: 1px solid #17313f;
+  background: #08131c;
+}
+.at-tile:nth-child(2n) {
+  margin-right: 0;
+}
+.at-tile b {
+  display: block;
+  color: #e6f3f9;
+  font:
+    600 26px/30px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.at-tile span {
+  display: block;
+  color: #86a2b3;
+  font-size: 12px;
+  line-height: 15px;
+}
+.atlas .at-gates {
+  clear: both;
+  padding: 2px 0 10px;
+  color: #a3bac8;
+  font-size: 13px;
+}
+.at-card,
+.at-near,
+.atlas .bp-detail {
+  clear: both;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid #17313f;
+  border-left: 3px solid #62e4f6;
+  background: #08131c;
+}
+.at-near {
+  border-left-color: #23404f;
+}
+.at-kinds {
+  clear: both;
+  margin-bottom: 10px;
+  padding: 12px 14px 8px;
+  border: 1px solid #17313f;
+  background: #08131c;
+}
+.at-kinds h3 {
+  margin-bottom: 6px;
+}
+.at-kind {
+  position: relative;
+  overflow: hidden;
+  padding: 3px 0 9px;
+}
+.at-kind span {
+  float: left;
+  color: #a3bac8;
+  font-size: 13px;
+}
+.at-kind b {
+  float: right;
+  color: #e6f3f9;
+  font:
+    500 12px/20px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+}
+.at-kind i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 3px;
+  background: #12252f;
+}
+.at-kind u {
+  display: block;
+  height: 3px;
+  background: #5ef0c6;
+}
+.at-status {
+  position: absolute;
+  top: 12px;
+  left: 30px;
+  right: 76px;
+  pointer-events: none;
+  font:
+    500 11px/16px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.at-story {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  color: #ffb957;
+  font:
+    600 20px/26px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #040a10;
+  -webkit-transition: opacity 0.5s;
+  transition: opacity 0.5s;
+}
+.at-story.on {
+  opacity: 1;
+  -webkit-transition: opacity 0.15s;
+  transition: opacity 0.15s;
+}
+.at-story.big {
+  top: 56px;
+  color: #e6f3f9;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: 5px;
+}
+.at-tip {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  max-width: 210px;
+  padding: 6px 10px;
+  border: 1px solid #2f6b7e;
+  background: rgba(8, 19, 28, 0.94);
+  pointer-events: none;
+}
+.at-tip.on {
+  display: block;
+}
+.at-tip b {
+  display: block;
+  color: #e6f3f9;
+  font-weight: 500;
+  font-size: 14px;
+}
+.at-tip span {
+  color: #86a2b3;
+  font-size: 12px;
+}
+.at-range {
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+.atlas .at-range button {
+  float: left;
+  height: 34px;
+  margin-right: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.atlas .at-range select {
+  float: right;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 320px;
+  height: 34px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #dcecf4;
+  font:
+    500 14px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.at-rec {
+  overflow: hidden;
+  padding: 5px 0;
+  border-top: 1px solid #12252f;
+}
+.at-rec span {
+  float: left;
+  color: #a3bac8;
+  font-size: 13px;
+  line-height: 22px;
+}
+.at-rec b {
+  float: right;
+  color: #e6f3f9;
+  font:
+    600 18px/22px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.atlas .at-rec small {
+  display: block;
+  clear: both;
+  color: #86a2b3;
+  font:
+    400 12px/16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.at-status b {
+  margin-right: 8px;
+  color: #ffb957;
+  font-weight: 600;
+}
+.at-status span {
+  color: #a3bac8;
+}
+.at-near:empty {
+  display: none;
+}
+.atlas h4 {
+  margin: 4px 0 0;
+  color: #e6f3f9;
+  font:
+    600 26px/28px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.6px;
+}
+.atlas .at-where {
+  margin-bottom: 8px;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.atlas .at-hint {
+  padding: 4px 0;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.at-line {
+  overflow: hidden;
+  padding: 4px 0;
+  border-top: 1px solid #12252f;
+}
+.at-line span {
+  float: left;
+  line-height: 20px;
+}
+.at-line b {
+  float: right;
+  color: #e6f3f9;
+  font-weight: 500;
+}
+.atlas .at-links button {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  color: #dcecf4;
+  font:
+    500 14px/20px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.at-links button span {
+  float: left;
+}
+.at-links button b {
+  float: right;
+  color: #5ef0c6;
+  font:
+    500 12px/20px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+}
+.at-near .at-links button b {
+  color: #86a2b3;
+}
+/* The list. */
+.at-filter {
+  overflow: hidden;
+  clear: both;
+  padding: 4px 0 8px;
+}
+.at-filter h3 {
+  float: left;
+  margin-right: 14px;
+  line-height: 34px;
+}
+.atlas .at-filter button {
+  float: left;
+  height: 34px;
+  margin-right: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.atlas .at-table tr.at-new td {
+  color: #6c8898;
+}
+.atlas .at-table tr.at-seen td:first-child b {
+  color: #5ef0c6;
+}
+.atlas .at-more {
+  display: block;
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 14px;
+}

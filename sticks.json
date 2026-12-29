@@ -1,0 +1,475 @@
+{
+  "about": "How the Bindings view draws each stick. 'sticks' is keyed by the device's vendor:product id, as the game's own binding file names it. Each cluster is one physical control group with the input the game sees for each position. The actions shown beside them always come from the game's binding files. 'modes' sorts the game's action maps into the tabs of the reference. A mode with 'under' shows its own maps first and falls back to that mode.",
+  "modes": [
+    {
+      "id": "flight",
+      "label": "Flight",
+      "maps": [
+        "seat_general",
+        "spaceship_general",
+        "spaceship_view",
+        "spaceship_movement",
+        "spaceship_quantum",
+        "spaceship_docking",
+        "spaceship_targeting",
+        "spaceship_targeting_advanced",
+        "spaceship_target_hailing",
+        "spaceship_radar",
+        "spaceship_scanning",
+        "spaceship_weapons",
+        "spaceship_missiles",
+        "spaceship_defensive",
+        "spaceship_auto_weapons",
+        "spaceship_power",
+        "spaceship_hud",
+        "lights_controller",
+        "vehicle_mfd",
+        "vehicle_mobiglas",
+        "stopwatch",
+        "default",
+        "ui_notification",
+        "player_input_optical_tracking",
+        "view_director_mode"
+      ]
+    },
+    {
+      "id": "mining",
+      "label": "Mining",
+      "maps": [
+        "spaceship_mining"
+      ],
+      "under": "flight"
+    },
+    {
+      "id": "salvage",
+      "label": "Salvage",
+      "maps": [
+        "spaceship_salvage"
+      ],
+      "under": "flight"
+    },
+    {
+      "id": "turret",
+      "label": "Turret",
+      "maps": [
+        "turret_movement",
+        "turret_advanced"
+      ],
+      "under": "flight"
+    },
+    {
+      "id": "ground",
+      "label": "Ground vehicle",
+      "maps": [
+        "vehicle_general",
+        "vehicle_driver"
+      ],
+      "under": "flight"
+    },
+    {
+      "id": "foot",
+      "label": "On foot",
+      "maps": [
+        "player",
+        "prone",
+        "tractor_beam",
+        "mining",
+        "incapacitated",
+        "zero_gravity_eva",
+        "zero_gravity_traversal",
+        "player_emotes",
+        "player_choice",
+        "default",
+        "ui_notification",
+        "player_input_optical_tracking"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Camera",
+      "notes": "camera"
+    }
+  ],
+  "sticks": {
+    "231d:3201": {
+      "title": "Left stick",
+      "grip": "Gladiator EVO Omni L · SCG Premium",
+      "hand": "left",
+      "clusters": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "title": "Ministick / POV",
+          "hat": {
+            "up": "hat1_up",
+            "right": "hat1_right",
+            "down": "hat1_down",
+            "left": "hat1_left",
+            "press": "button37"
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "title": "Red button",
+          "buttons": [
+            [
+              "Press",
+              "button3"
+            ]
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "title": "Center hat",
+          "hat": {
+            "up": "button6",
+            "right": "button7",
+            "down": "button8",
+            "left": "button9",
+            "press": "button10"
+          }
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "title": "Upper hat",
+          "hat": {
+            "up": "button11",
+            "right": "button12",
+            "down": "button13",
+            "left": "button15",
+            "press": "button14"
+          }
+        },
+        {
+          "id": "b1",
+          "name": "B1",
+          "title": "Side button",
+          "buttons": [
+            [
+              "Press",
+              "button4"
+            ]
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "T",
+          "title": "Main trigger",
+          "buttons": [
+            [
+              "Stage 1",
+              "button1"
+            ],
+            [
+              "Stage 2",
+              "button2"
+            ]
+          ]
+        },
+        {
+          "id": "rapid",
+          "name": "R",
+          "title": "Rapid trigger",
+          "buttons": [
+            [
+              "Push",
+              "button21"
+            ],
+            [
+              "Pull",
+              "button22"
+            ]
+          ]
+        },
+        {
+          "id": "c1",
+          "name": "C1",
+          "title": "Thumb hat",
+          "hat": {
+            "up": "button16",
+            "right": "button17",
+            "down": "button18",
+            "left": "button19",
+            "press": "button20"
+          }
+        },
+        {
+          "id": "d1",
+          "name": "D1",
+          "title": "Pinky button",
+          "buttons": [
+            [
+              "Press",
+              "button5"
+            ]
+          ]
+        },
+        {
+          "id": "base",
+          "name": "F",
+          "title": "Base buttons",
+          "buttons": [
+            [
+              "F1",
+              "button27"
+            ],
+            [
+              "F2",
+              "button28"
+            ],
+            [
+              "F3",
+              "button29"
+            ]
+          ]
+        },
+        {
+          "id": "sw1",
+          "name": "SW1",
+          "title": "Base switch",
+          "buttons": [
+            [
+              "Up",
+              "button25"
+            ],
+            [
+              "Down",
+              "button26"
+            ]
+          ]
+        },
+        {
+          "id": "en1",
+          "name": "En1",
+          "title": "Encoder",
+          "buttons": [
+            [
+              "Away",
+              "button23"
+            ],
+            [
+              "Toward",
+              "button24"
+            ]
+          ]
+        },
+        {
+          "id": "axes",
+          "name": "Axes",
+          "title": "Stick and lever",
+          "buttons": [
+            [
+              "X",
+              "x"
+            ],
+            [
+              "Y",
+              "y"
+            ],
+            [
+              "Twist",
+              "rotz"
+            ],
+            [
+              "Lever",
+              "z"
+            ]
+          ]
+        }
+      ]
+    },
+    "231d:0200": {
+      "title": "Right stick",
+      "grip": "Gladiator EVO R · SCG Premium",
+      "hand": "right",
+      "clusters": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "title": "Ministick / POV",
+          "hat": {
+            "up": "hat1_up",
+            "right": "hat1_right",
+            "down": "hat1_down",
+            "left": "hat1_left",
+            "press": "button37"
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "title": "Red button",
+          "buttons": [
+            [
+              "Press",
+              "button3"
+            ]
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "title": "Center hat",
+          "hat": {
+            "up": "button50",
+            "right": "button51",
+            "down": "button52",
+            "left": "button53",
+            "press": "button54"
+          }
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "title": "Upper hat",
+          "hat": {
+            "up": "button55",
+            "right": "button56",
+            "down": "button57",
+            "left": "button58",
+            "press": "button59"
+          }
+        },
+        {
+          "id": "b1",
+          "name": "B1",
+          "title": "Side button",
+          "buttons": [
+            [
+              "Press",
+              "button4"
+            ]
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "T",
+          "title": "Main trigger",
+          "buttons": [
+            [
+              "Stage 1",
+              "button1"
+            ],
+            [
+              "Stage 2",
+              "button2"
+            ]
+          ]
+        },
+        {
+          "id": "rapid",
+          "name": "R",
+          "title": "Rapid trigger",
+          "buttons": [
+            [
+              "Push",
+              "button21"
+            ],
+            [
+              "Pull",
+              "button22"
+            ]
+          ]
+        },
+        {
+          "id": "c1",
+          "name": "C1",
+          "title": "Thumb hat",
+          "hat": {
+            "up": "button16",
+            "right": "button17",
+            "down": "button18",
+            "left": "button19",
+            "press": "button20"
+          }
+        },
+        {
+          "id": "d1",
+          "name": "D1",
+          "title": "Pinky button",
+          "buttons": [
+            [
+              "Press",
+              "button5"
+            ]
+          ]
+        },
+        {
+          "id": "base",
+          "name": "F",
+          "title": "Base buttons",
+          "buttons": [
+            [
+              "F1",
+              "button27"
+            ],
+            [
+              "F2",
+              "button28"
+            ],
+            [
+              "F3",
+              "button29"
+            ]
+          ]
+        },
+        {
+          "id": "sw1",
+          "name": "SW1",
+          "title": "Base switch",
+          "buttons": [
+            [
+              "Up",
+              "button25"
+            ],
+            [
+              "Down",
+              "button26"
+            ]
+          ]
+        },
+        {
+          "id": "en1",
+          "name": "En1",
+          "title": "Encoder",
+          "buttons": [
+            [
+              "Away",
+              "button23"
+            ],
+            [
+              "Toward",
+              "button24"
+            ]
+          ]
+        },
+        {
+          "id": "axes",
+          "name": "Axes",
+          "title": "Stick and lever",
+          "buttons": [
+            [
+              "X",
+              "x"
+            ],
+            [
+              "Y",
+              "y"
+            ],
+            [
+              "Twist",
+              "rotz"
+            ],
+            [
+              "Lever",
+              "z"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

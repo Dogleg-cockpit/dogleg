@@ -1,0 +1,215 @@
+/* Session earnings: the Earnings page with an hourly figure and bars. */
+.earnings select,
+.earnings input {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  min-height: 38px;
+  padding: 4px 9px;
+  background: #0b1a25;
+  border: 1px solid #2f6b7e;
+  color: var(--hi);
+  font: 500 14px var(--body, inherit);
+}
+.brand button.wallet {
+  min-height: 0;
+  border-radius: 0;
+  font-style: normal;
+}
+.brand button.wallet:hover {
+  border-color: var(--amber);
+}
+.earnings .sheet-body > select {
+  width: 100%;
+  max-width: 560px;
+}
+.earn-recap {
+  width: 100%;
+  margin-top: 8px;
+}
+.earn-head {
+  margin: 14px 0 10px;
+}
+.earn-head strong {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 600 44px/1 var(--cond);
+  color: var(--hi);
+}
+.earn-head small {
+  font: 500 12px var(--mono);
+  color: var(--amber);
+}
+.sheet .past-views {
+  display: flex;
+  margin-bottom: 10px;
+}
+.earn-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.earn-tiles div {
+  padding: 8px 12px;
+  background: #0b1a25;
+  border-left: 3px solid #2f6b7e;
+}
+.earn-tiles small,
+.earn-row small {
+  display: block;
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+.earn-tiles b {
+  font: 600 20px var(--cond);
+  color: var(--hi);
+}
+.earn-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.earn-bar small {
+  margin-left: 8px;
+  color: var(--faint);
+}
+.earn-bar b {
+  font: 600 14px var(--mono);
+}
+.earn-bar i {
+  grid-column: 1 / -1;
+  height: 5px;
+  background: #132a36;
+}
+.earn-bar u {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+}
+.earn-bar.out u {
+  background: var(--amber);
+}
+.earn-row b {
+  font-size: 13px;
+  color: var(--amber);
+}
+.earn-row.in b {
+  color: var(--mint);
+}
+.earn-work button {
+  min-height: 26px;
+  padding: 0 8px;
+}
+.earn-form {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  max-width: none;
+}
+.earn-form button {
+  grid-column: 1 / -1;
+}
+.earn-delete {
+  margin-top: 16px;
+}
+/* Jobs: one card for each mining or salvage run. */
+.job {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: #0b1a25;
+  border-left: 3px solid #2f6b7e;
+}
+.job.confirm,
+.job.collect {
+  border-left-color: var(--amber);
+}
+.job.done {
+  border-left-color: var(--mint);
+}
+.job > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  color: var(--hi);
+}
+.job > header em {
+  font: 500 12px var(--mono);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.job.done > header em {
+  color: var(--mint);
+}
+.job > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0;
+  font: 600 32px/1 var(--cond);
+  color: var(--hi);
+}
+.job small {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+.job .contract-row small {
+  display: block;
+}
+/* Wide enough for the whole hint in the amount field. */
+.job-order form {
+  display: flex;
+  gap: 4px;
+  width: 236px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.job-order button {
+  min-height: 38px;
+  padding: 0 8px;
+}
+.earnings .job-sale select {
+  width: 150px;
+}
+.job-parts {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  margin: -3px;
+}
+.job-parts button {
+  flex: 1 0 84px;
+  margin: 3px;
+  min-height: 44px;
+  padding: 0 6px;
+}
+.earnings .job-sale {
+  flex-wrap: wrap;
+}
+.job summary,
+.jobs-done > summary,
+.earn-hand > summary {
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+.job > footer {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.job > footer .primary {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+/* The board of where the goods are takes the whole width. */
+.sheet-cards > .jobs-board {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,139 @@
+/* The recap of a play session: one page, money first. */
+.recap {
+  padding-bottom: 56px;
+}
+/* Under the top line every page has: which session this is. */
+.recap-title {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 16px 0;
+}
+.recap-title small {
+  font: 600 12px var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.recap h1 {
+  margin: 2px 0 0;
+  font: 600 34px/1 var(--cond);
+  letter-spacing: 1px;
+}
+.recap-title p {
+  margin: 0;
+  font: 500 15px var(--mono);
+  color: var(--text);
+}
+.recap-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 12px;
+}
+.recap-grid > section {
+  grid-column: auto;
+  padding: 12px 18px 14px;
+  background: linear-gradient(180deg, #0b1924, #08131c);
+  border: 1px solid var(--edge);
+}
+.recap-grid > section:first-child {
+  grid-row: span 2;
+}
+.recap-grid h2 {
+  height: auto;
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font: 600 17px var(--cond);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--hi);
+}
+.recap-grid h2 .ico {
+  margin: 0;
+  color: var(--ice);
+}
+.recap-grid h2 b {
+  margin-left: auto;
+  font: 600 15px var(--mono);
+  color: var(--amber);
+}
+.recap-grid h2 + div {
+  max-height: 46vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #396475 transparent;
+}
+.recap-grid strong {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0 4px;
+  font: 600 58px/1 var(--cond);
+  color: var(--mint);
+}
+.recap-grid strong.minus,
+.recap .contract-row b.minus {
+  color: var(--amber);
+}
+.recap-grid strong small {
+  font: 500 14px var(--mono);
+  color: var(--muted);
+}
+.recap-grid p {
+  margin: 9px 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.recap .contract-row {
+  font-size: 15px;
+}
+.recap .contract-row small {
+  display: block;
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.recap-grid > section:first-child .contract-row small {
+  display: inline;
+}
+.recap .contract-row b {
+  color: var(--text);
+  font-size: 13px;
+  text-align: right;
+  text-transform: none;
+}
+.recap .contract-row b.plus {
+  color: var(--mint);
+}
+.backup {
+  grid-column: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 9px 14px;
+  background: #0b1a25;
+  border-left: 3px solid var(--mint);
+  font-size: 13px;
+  color: var(--muted);
+}
+.backup.bad {
+  border-left-color: var(--amber);
+}
+.backup span {
+  flex: 1;
+}
+.backup small {
+  display: block;
+  color: var(--amber);
+}
+@media (max-width: 1000px) {
+  .recap-grid {
+    grid-template-columns: 1fr;
+  }
+}

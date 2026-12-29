@@ -1,0 +1,390 @@
+/* Mining tools, shared by the laptop drawer and iOS 9 Safari: no custom
+   properties, no grid, no gap. */
+.mining {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.mining section {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: #0b1a25;
+  border: 0;
+  border-left: 3px solid #ffc56e;
+}
+.mining h3 {
+  margin: 0 0 8px;
+  color: #ffc56e;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.mining h4,
+.mining label {
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.mining h4 {
+  margin: 12px 0 5px;
+}
+.mining label {
+  display: block;
+  margin: 0 0 8px;
+}
+.mining p {
+  margin: 8px 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.mining p:empty {
+  display: none;
+}
+.mining p.warn {
+  color: #ffc56e;
+}
+.mining input,
+.mining select {
+  display: block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  min-height: 0;
+  margin: 4px 0 0;
+  padding: 4px 10px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #06111a;
+  color: #eaf6fb;
+  font:
+    500 17px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.mining input:focus,
+.mining select:focus {
+  border-color: #62e4f6;
+  outline: none;
+}
+.mining .big input {
+  height: 56px;
+  font-size: 30px;
+  font-weight: 600;
+}
+.mining .pair:after,
+.mining .gear:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.mining .pair label,
+.mining .gear label {
+  float: left;
+  width: 49%;
+}
+.mining .pair label:nth-child(even),
+.mining .gear label:nth-child(even) {
+  float: right;
+}
+.mining .gear label:nth-child(odd) {
+  clear: both;
+}
+.mining .hit,
+.mining .ore-at {
+  margin-top: 6px;
+  padding: 7px 12px;
+  background: #102735;
+  border-left: 3px solid #5ef0c6;
+}
+.mining .hit.odd {
+  border-left-color: #2f6b7e;
+  opacity: 0.75;
+}
+.mining .hit b,
+.mining .ore-at b {
+  font-size: 20px;
+  font-weight: 600;
+}
+.mining .hit strong,
+.mining .ore-at strong {
+  float: right;
+  color: #5ef0c6;
+  font-size: 20px;
+}
+.mining .hit small,
+.mining .ore-at small {
+  display: block;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.mining .verdict strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+.mining .yes {
+  color: #5ef0c6;
+}
+.mining .tight {
+  color: #ffc56e;
+}
+.mining .no {
+  color: #ff8f7a;
+}
+.mining .bar {
+  display: block;
+  height: 8px;
+  margin-top: 5px;
+  background: #163240;
+}
+.mining .bar u {
+  display: block;
+  height: 8px;
+  background: currentColor;
+}
+.mining .other {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px;
+  border: 1px solid #23404f;
+  font-size: 13px;
+}
+.mining button {
+  width: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid #3b8093;
+  border-radius: 2px;
+  background: #0e3443;
+  color: #7deaf9;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.mining form {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.mining .order-row {
+  margin-top: 6px;
+  padding: 6px 6px 6px 12px;
+  background: #102735;
+  line-height: 34px;
+}
+.mining .order-row.done {
+  color: #a3bac8;
+}
+.mining .order-row b {
+  margin-left: 12px;
+  color: #7deaf9;
+  font:
+    600 17px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+}
+.mining .order-row b.ready {
+  color: #5ef0c6;
+}
+.mining .order-row button {
+  float: right;
+  min-height: 34px;
+  padding: 0 10px;
+  border-color: #23404f;
+  background: #0b1a25;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.mining .source {
+  clear: both;
+  font-size: 13px;
+}
+/* A timer has run out: the same orange number the iPad shows beside the aUEC
+   balance for an open question. */
+.tool.refined {
+  border-color: #ffb957;
+}
+.tool.refined em {
+  padding: 1px 6px;
+  background: #ffb957;
+  color: #10181f;
+  font-style: normal;
+  letter-spacing: 0;
+}
+/* On the tablet the three tools stand side by side over the cockpit. */
+#mining {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#mining[hidden] {
+  display: none;
+}
+@media (min-width: 760px) {
+  #mining section {
+    float: left;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    width: 32.4%;
+    margin-right: 1.4%;
+  }
+  #mining section:nth-child(4) {
+    margin-right: 0;
+  }
+  #mining section.find {
+    width: 100%;
+    margin-right: 0;
+  }
+  #mining .find .route {
+    float: left;
+    width: 32.6%;
+    margin-right: 0.7%;
+  }
+}
+.mining .tick {
+  color: #e6f3f9;
+  font:
+    500 16px/24px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mining .tick input {
+  float: left;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px 0 0;
+}
+.mining .tick span {
+  display: block;
+  overflow: hidden;
+}
+.mining .halo-jump {
+  clear: both;
+}
+.mining .halo-jump:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.mining p.good {
+  color: #5ef0c6;
+}
+.mining .ore-at.set button {
+  float: right;
+  margin-left: 12px;
+}
+.mining .route {
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 7px 12px;
+  text-align: left;
+  text-transform: none;
+}
+.mining .route b {
+  display: block;
+  font-size: 18px;
+}
+.mining .route small {
+  display: block;
+  color: #a3bac8;
+  font:
+    400 13px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+/* The countdown to leave quantum travel, over either cockpit. */
+.exit-call {
+  position: fixed;
+  z-index: 60;
+  top: 70px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  max-width: 94%;
+  padding: 8px 26px;
+  border: 2px solid #62e4f6;
+  background: #06111a;
+  color: #eaf6fb;
+  font:
+    600 24px/1.25 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-align: center;
+  pointer-events: none;
+}
+.exit-call[hidden] {
+  display: none;
+}
+.exit-call.near,
+.exit-call.go {
+  padding: 12px 44px;
+  font-size: 58px;
+}
+.exit-call.near {
+  border-color: #ffc56e;
+  color: #ffc56e;
+}
+.exit-call.go {
+  border-color: #5ef0c6;
+  background: #5ef0c6;
+  color: #06111a;
+}
+.exit-call.good {
+  border-color: #5ef0c6;
+}
+.exit-call.miss {
+  border-color: #ffc56e;
+}
+.mining .ore-at small,
+.mining .route small {
+  text-transform: none;
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Dogleg</title>
+    <style>
+      body {
+        max-width: 42em;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+        background: #070d14;
+        color: #c9d8e2;
+        font: 17px/1.55 -apple-system, "Segoe UI", sans-serif;
+      }
+      h1,
+      h2 {
+        color: #fff;
+        line-height: 1.2;
+      }
+      h2 {
+        margin-top: 1.8em;
+      }
+      a {
+        color: #5ed6f0;
+      }
+      code {
+        font-family: Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
+      li {
+        margin: 0.4em 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dogleg, an unofficial cockpit for Star Citizen</h1>
+    <p>
+      This project is unofficial and independent. It is neither endorsed nor
+      supported by Roberts Space Industries or Cloud Imperium Games.
+    </p>
+    <h2>Contact</h2>
+    <p>Questions, support and security problems: <a href="mailto:dogleg.luckiness158@aleeas.com">dogleg.luckiness158@aleeas.com</a></p>
+    <h2>Privacy</h2>
+    <p>Dogleg runs on your PC. It has no account, no cloud service, no advertising and no usage statistics, and nobody who works on it can see your data.</p>
+    <h3>What it uses</h3>
+    <ul><li>The readings of the game's telemetry service while you play, such as ship, fuel, shields and speed.</li><li>The game's own log on your PC, for contracts, earnings, deaths, flights and item moves.</li><li>That log can name other players, such as who shot you down. Dogleg says "another player" instead. The name stays in your encrypted incidents, which nobody else gets.</li><li>Your saved key bindings, and the game's name file if you have one.</li><li>The game telemetry passphrase you give it, only to connect to the game on your PC.</li></ul>
+    <h3>Where it goes</h3>
+    <ul><li><b>Your records</b> stay in the <code>.local</code> folder inside Dogleg. The passphrase, earnings, hangar and incidents are encrypted for your Windows account. The rest is readable by anyone who can use your PC.</li><li><b>A daily copy</b> of the records, and copies of your key bindings when they change, go to a backups folder in your Windows user folder. Records are kept for the last 30 days.</li><li><b>Devices you paired</b> receive the pages over your home network. Nothing is sent to them until you pair them with a code from the PC.</li><li><b>Prices</b> come from the community site UEX. Dogleg downloads its public lists. That site sees your internet address, as every website does, and nothing about you or your play. Set <code>"prices": {"enabled": false}</code> in <code>config.local.json</code> to turn it off.</li><li><b>Updates</b> come from GitHub. Dogleg looks there when it starts and every six hours, and GitHub sees your internet address and which version asks. Untick <b>Update by itself</b> in the menu of its icon to turn that off.</li><li><b>Links</b> to other sites, such as sc-trade.tools, open only when you press them. That one passes on the name of the item you looked at.</li></ul>
+    <p>Dogleg sends nothing else over the internet.</p>
+    <h3>Deleting it</h3>
+    <p>Untick <b>Start with Windows</b> in the menu of the icon and quit Dogleg. Then delete its folder, the <b>Dogleg backups</b> folder in your Windows user folder and the <b>Dogleg</b> entry in the Start menu. Nothing is left elsewhere.</p>
+    <h2>License</h2>
+    <p>
+      Dogleg is free software under the
+      <a href="/licenses/gpl-3.0.txt">GNU General Public License, version 3</a>,
+      and comes without any warranty. It has
+      <a href="/licenses/sdk-exception.txt">one addition</a> for the Star Citizen
+      SDK, which keeps <a href="/licenses/star-citizen-sdk.txt">its own terms</a>:
+      free of charge and only for Star Citizen.
+    </p>
+    <p>
+      <a href="/licenses/third-party.txt">Libraries and their licenses</a>.
+      <a href="/licenses/voice.txt">The voice</a>.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,573 @@
+/* Shared by the laptop and iOS 9 Safari: no custom properties, no grid, no
+   gap, and rgba() in place of hex colors with alpha. */
+.dd {
+  position: relative;
+  margin: 0 0 14px;
+  font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #e6f3f9;
+}
+.dd-bar,
+.dd-tools,
+.dd-tabs {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+.dd-bar {
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  border-bottom: 1px solid #1b3442;
+  padding-bottom: 3px;
+}
+.dd button,
+.dd select,
+.dd input {
+  display: inline-block;
+  width: auto;
+  margin: 2px;
+  border: 1px solid #23404f;
+  background: #0b1a25;
+  color: #c9dde8;
+  border-radius: 2px;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1.2px;
+  padding: 0 13px;
+  min-height: 44px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dd-bar button {
+  text-transform: uppercase;
+}
+.dd-bar button:hover {
+  border-color: #62e4f6;
+}
+.dd button.selected,
+.dd button.automatic {
+  background: #0e3443;
+  border-color: #3b8093;
+  color: #7deaf9;
+}
+.dd-tabs button.selected {
+  box-shadow: inset 0 -2px #62e4f6;
+}
+.dd button.automatic {
+  border-style: dashed;
+}
+.dd-note {
+  font:
+    500 12px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.3px;
+  color: #86a2b3;
+  min-height: 26px;
+  padding: 6px 4px;
+}
+/* Names the groups on the page, on the line of the note. */
+.dd-legend {
+  float: right;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  max-width: 62%;
+  height: 26px;
+  padding: 6px 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  font:
+    600 10px/14px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #62e4f6;
+}
+.dd-legend span {
+  margin-left: 14px;
+}
+.dd-legend span:before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+}
+.dd-legend .mint {
+  color: #5ef0c6;
+}
+.dd-legend .violet {
+  color: #b0a4ff;
+}
+.dd-legend .gold {
+  color: #ffc56e;
+}
+.dd-legend .white {
+  color: #e4eff5;
+}
+.dd-legend .coral,
+.dd-legend .warning {
+  color: #ff8f7a;
+}
+.dd-legend .blue {
+  color: #7fb2ff;
+}
+.dd-legend .warning:before {
+  width: 10px;
+  background: #5a2a26;
+  border: 1px solid #ff9480;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .dd-legend {
+    display: none;
+  }
+}
+.dd-grid {
+  position: relative;
+}
+.dd-cell {
+  position: absolute;
+  padding: 4px;
+}
+/* A key carries its accent as its text color: the bar on the left, the icon
+   and the state line all take it. */
+.dd button.dd-key {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  position: relative;
+  padding: 6px 10px;
+  background: #0b1a25;
+  background: linear-gradient(180deg, #0e202d, #0a1822);
+  border-color: #1d3948;
+  border-radius: 2px;
+  color: #62e4f6;
+  overflow: hidden;
+  white-space: normal;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.dd button.dd-key:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.dd button.dd-key.active {
+  background: #0f3140;
+  background: linear-gradient(180deg, #123b4b, #0d2a37);
+  border-color: #3b8093;
+}
+.dd .dd-key.active:after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.dd button.dd-key.mint {
+  color: #5ef0c6;
+}
+.dd button.dd-key.violet {
+  color: #b0a4ff;
+}
+.dd button.dd-key.gold {
+  color: #ffc56e;
+}
+.dd button.dd-key.white {
+  color: #e4eff5;
+}
+.dd button.dd-key.coral {
+  color: #ff8f7a;
+}
+.dd button.dd-key.blue {
+  color: #7fb2ff;
+}
+/* Each group also lights its keys from the left in its own color, so a run
+   of keys from one group reads as a band. */
+.dd-key {
+  box-shadow: inset 44px 0 34px -34px rgba(98, 228, 246, 0.2);
+}
+.dd-key.mint {
+  box-shadow: inset 44px 0 34px -34px rgba(94, 240, 198, 0.2);
+}
+.dd-key.violet {
+  box-shadow: inset 44px 0 34px -34px rgba(176, 164, 255, 0.24);
+}
+.dd-key.gold {
+  box-shadow: inset 44px 0 34px -34px rgba(255, 197, 110, 0.2);
+}
+.dd-key.white {
+  box-shadow: inset 44px 0 34px -34px rgba(228, 239, 245, 0.16);
+}
+.dd-key.coral {
+  box-shadow: inset 44px 0 34px -34px rgba(255, 143, 122, 0.24);
+}
+.dd-key.blue {
+  box-shadow: inset 44px 0 34px -34px rgba(127, 178, 255, 0.24);
+}
+.dd-key.warning,
+.dd-key.dd-add {
+  box-shadow: none;
+}
+.dd button.dd-key.warning {
+  color: #ff9480;
+  border-color: #6b3a33;
+  background: #2a191b;
+}
+.dd button.dd-key.dd-add {
+  border-style: dashed;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.dd button.dd-key:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.dd button.dd-key.holding {
+  background: #21586a;
+  border-color: currentColor;
+}
+.dd button.warning.holding {
+  background-image: linear-gradient(#a53223, #a53223);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+}
+.dd-label,
+.dd-sub {
+  display: block;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.dd-label {
+  font:
+    600 15px/1.08 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #eaf6fb;
+}
+.dd-sub {
+  margin-top: 4px;
+  font:
+    600 10px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.dd-tablet .dd-label {
+  font-size: 20px;
+}
+.dd-tablet .dd-sub {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.dd-tablet button.dd-key {
+  padding: 9px 14px;
+}
+.dd-editor {
+  position: fixed;
+  z-index: 20;
+  top: 10%;
+  left: 50%;
+  width: 610px;
+  max-width: 94%;
+  max-height: 82%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  padding: 18px;
+  background: #0a1722;
+  border: 1px solid #3b8093;
+  border-top: 2px solid #62e4f6;
+  box-shadow: 0 0 0 1500px rgba(0, 7, 13, 0.83);
+  border-radius: 2px;
+}
+.dd-editor label {
+  display: inline-block;
+  width: 50%;
+  padding: 8px;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #86a2b3;
+}
+.dd-editor select,
+.dd-editor input {
+  display: block;
+  padding: 6px 8px;
+  width: 100%;
+  margin: 6px 0 0;
+  background: #06111a;
+  font:
+    500 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dd-editor button {
+  text-transform: uppercase;
+}
+.dd-editor p {
+  color: #ffb793;
+  font-size: 14px;
+  margin: 12px 8px 0;
+}
+.dd-modal-tools {
+  margin: 10px 6px 0;
+}
+.dd-tablet .dd-tabs button {
+  min-width: 78px;
+}
+#switch-view {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 15px;
+  font-size: 16px;
+}
+@media (max-width: 930px) {
+  .dd button {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  .dd-tablet .dd-tabs button {
+    min-width: 0;
+  }
+  .dd-tablet .dd-label {
+    font-size: 16px;
+  }
+  .dd-tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 640px) {
+  .dd button.dd-key {
+    padding: 6px 8px;
+  }
+  .dd .dd-label {
+    font-size: 13px;
+  }
+  .dd .dd-sub {
+    font-size: 10px;
+  }
+  .dd-editor label {
+    width: 100%;
+  }
+}
+.remember {
+  margin: 12px 0;
+}
+.remember label {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.remember input[type="checkbox"] {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  vertical-align: middle;
+  margin: 0 5px 0 0;
+  padding: 0;
+}
+.remember input:not([type="checkbox"]) {
+  width: 100%;
+}
+.dd button.dd-unlock {
+  background: #ffc56e;
+  border-color: #ffe0ad;
+  color: #241806;
+  font-weight: 700;
+}
+.dd-bar button.dd-unlock:hover {
+  background: #ffd898;
+  border-color: #fff;
+}
+.dd .dd-note.dd-notice {
+  color: #ffc56e;
+}
+.dd .dd-upgrade label {
+  width: 100%;
+  padding: 4px 0;
+  color: #cee7ef;
+  font:
+    500 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dd .dd-upgrade p {
+  margin: 12px 0;
+  line-height: 1.4;
+}
+.dd .dd-upgrade input[type="password"] {
+  height: 48px;
+}
+.dd .dd-upgrade input[type="checkbox"] {
+  width: 22px;
+  display: inline-block;
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+  min-height: 22px;
+}
+.dd button.dd-key.accepted {
+  background: #12564d;
+  border-color: #65ecbc;
+}
+.dd button.dd-key.rejected {
+  background: #632e29;
+  border-color: #ff9269;
+}
+.dd button.dd-key.holding {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.dd-symbol {
+  display: block;
+  pointer-events: none;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dd-key .dd-symbol {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  margin-top: -10px;
+  width: 19px;
+  height: 20px;
+}
+.dd .dd-key.dd-illustrated {
+  padding: 3px 4px 3px 36px;
+}
+.dd-tablet .dd-key.dd-illustrated {
+  padding: 5px 10px 5px 56px;
+}
+.dd-tablet .dd-key .dd-symbol {
+  left: 15px;
+  width: 31px;
+  height: 32px;
+  margin-top: -16px;
+}
+.dd .dd-key.dd-large {
+  padding: 3px;
+  text-align: center;
+}
+.dd .dd-large .dd-symbol {
+  position: static;
+  margin: 0 auto;
+  height: 58%;
+  width: 75%;
+}
+.dd .dd-key[data-order] {
+  cursor: grab;
+  touch-action: none;
+}
+.dd .dd-key.dd-moving {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+.dd-preview {
+  display: inline-block;
+  vertical-align: middle;
+  width: 48%;
+  color: #8de5f5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.dd-preview svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
+@media (max-width: 760px) {
+  .dd .dd-illustrated:not(.dd-large) .dd-symbol {
+    display: none;
+  }
+  .dd .dd-key.dd-illustrated {
+    padding: 4px 4px 4px 9px;
+  }
+}
+.dd-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  border: 1px solid #84ffe4;
+  background: #123a45;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.53);
+  font:
+    600 15px Barlow,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.dd-laptop .dd-key[data-order]:hover,
+.dd-laptop button.dd-key:hover:not(:disabled) {
+  border-color: #7ee9f5;
+}
+.dd .dd-key.dd-target {
+  box-shadow: inset 0 0 0 2px #99ffe3;
+  background: #195363;
+  border-color: #99ffe3;
+}
+.dd-sync {
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}

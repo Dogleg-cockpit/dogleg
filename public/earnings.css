@@ -1,0 +1,181 @@
+/* Earnings on the iPad, on top of the look of Career and the Hangar. iOS 9
+   Safari: no custom properties, no grid, no gap. */
+#earnings {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#earnings[hidden] {
+  display: none;
+}
+.career .cr-bar .er-tab {
+  float: left;
+  margin-right: 6px;
+}
+.career .cr-bar .er-tab[aria-pressed="true"],
+.career .er-row button[aria-pressed="true"] {
+  border-color: #62e4f6;
+  background: #0d2733;
+  color: #e6f3f9;
+}
+.earn .in {
+  color: #5ef0c6;
+}
+.earn .out {
+  color: #ffb957;
+}
+.career .er-row button,
+.career .er-ask button,
+.earn .sh-list button {
+  display: inline-block;
+  width: auto;
+  height: 40px;
+  min-height: 0;
+  margin: 0 8px 0 0;
+  padding: 0 14px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 15px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.er-row {
+  margin: 4px 0 10px;
+}
+/* 16px or more, or Safari zooms in on the field. */
+.earn select,
+.earn input {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid #2f6b7e;
+  border-radius: 0;
+  background: #0b1a25;
+  color: #e6f3f9;
+  font:
+    500 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.er-act {
+  float: right;
+  white-space: nowrap;
+}
+.earn .er-act select,
+.earn .er-act button,
+.earn .er-act input {
+  max-width: 260px;
+  margin: 0 0 0 8px;
+  vertical-align: top;
+}
+.earn .er-act input {
+  display: inline-block;
+  width: 150px;
+}
+.earn .er-act + span {
+  line-height: 20px;
+}
+.earn .sh-list b {
+  min-width: 96px;
+  text-align: right;
+}
+/* What a change did or why it failed, also with the page scrolled down. */
+.earn .cr-note {
+  position: -webkit-sticky;
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 0;
+  background: #050d14;
+}
+.earn .sh-list {
+  margin-bottom: 14px;
+}
+.career.earn h3 {
+  margin-top: 14px;
+}
+.earn .sh-list small {
+  display: block;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.career.earn .bp-detail h3 {
+  display: block;
+}
+.dd-table.er-table tr.dd-under .bp-detail {
+  overflow: hidden;
+  max-width: none;
+}
+.er-ask {
+  margin: 4px 0 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid #67482c;
+  border-left: 3px solid #ffb957;
+  background: #1d1710;
+}
+.er-ask span {
+  margin-right: 14px;
+}
+.er-tiles .cr-tile {
+  width: 16.66%;
+  min-height: 74px;
+}
+.er-tiles .cr-tile b {
+  font-size: 27px;
+}
+.career .er-clear {
+  clear: both;
+  padding-top: 8px;
+}
+.career .er-foot {
+  clear: both;
+  margin-top: 16px;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.er-track {
+  height: 10px;
+  margin: 10px 0;
+  background: #12303d;
+}
+.er-track i {
+  display: block;
+  height: 100%;
+  background: #5ef0c6;
+}
+.er-form {
+  overflow: visible;
+  max-width: 460px;
+}
+.earn .er-form input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+@media (max-width: 760px) {
+  .er-tiles .cr-tile {
+    width: 33.33%;
+  }
+}

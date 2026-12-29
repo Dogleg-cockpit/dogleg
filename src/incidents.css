@@ -1,0 +1,178 @@
+/* Pop-ups that must be seen: above everything, clear of the footer. */
+.notices {
+  position: fixed;
+  z-index: 60;
+  top: 74px;
+  left: 50%;
+  width: min(620px, 94vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.notices section {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 8px;
+  padding: 14px 10px 14px 18px;
+  pointer-events: auto;
+  background: #1d1710f7;
+  border: 1px solid #67482c;
+  border-left: 5px solid var(--amber);
+  box-shadow: 0 18px 50px #000b;
+}
+.notices section.bad {
+  background: #230f0ff7;
+  border-color: #7d3932;
+  border-left-color: var(--red);
+}
+.notices section > div {
+  flex: 1;
+}
+.notices b {
+  font: 600 25px/1.15 var(--cond);
+  letter-spacing: 0.6px;
+  color: var(--hi);
+}
+.notices p {
+  margin: 4px 0;
+  font-size: 17px;
+  color: var(--hi);
+}
+.notices small {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.notices button {
+  width: 44px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 22px;
+}
+.incidents article strong {
+  display: block;
+  margin-top: 4px;
+  font: 600 19px/1.2 var(--cond);
+  color: var(--hi);
+}
+.incidents article p {
+  color: var(--text);
+}
+.incidents article p.basis {
+  font-size: 13px;
+  color: var(--muted);
+}
+.incidents article small span {
+  text-transform: none;
+}
+/* Only the button under the list. A table's headings are buttons too, and
+   this pushed them down from the ones that are not. */
+.incidents .sheet-cols > div > button {
+  margin-top: 10px;
+}
+.memory.warn .earn-tiles div:first-child {
+  border-left-color: var(--amber);
+}
+.memory.bad .earn-tiles div:first-child {
+  border-left-color: var(--red);
+}
+.memory-trace {
+  position: relative;
+  height: 46px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: #0b1a25;
+}
+/* The savings goal and the notes on fuel. */
+.goal {
+  padding: 14px 16px;
+  background: #0b1a25;
+  border-left: 3px solid var(--amber);
+}
+.goal > small {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.goal h3 {
+  margin: 2px 0 8px;
+  font: 600 20px var(--cond);
+  color: var(--hi);
+}
+.goal > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 600 40px/1 var(--cond);
+  color: var(--hi);
+}
+.goal > strong.enough {
+  color: var(--mint);
+}
+.goal > strong small {
+  font: 500 12px var(--mono);
+  color: var(--amber);
+}
+.goal p b {
+  color: var(--hi);
+}
+.goal-bar {
+  height: 8px;
+  margin: 12px 0 8px;
+  background: #14303e;
+}
+.goal-bar i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+.goal-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.goal-buttons button {
+  flex: 1;
+}
+.goal-form input {
+  margin-bottom: 6px;
+}
+.rental small {
+  display: block;
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+.rental.soon b {
+  color: var(--amber);
+}
+.rental.over b {
+  color: var(--red);
+}
+.brand .wallet .wallet-goal {
+  display: block;
+  height: 3px;
+  margin-top: 3px;
+  background: #14303e;
+}
+.brand .wallet .wallet-goal i {
+  display: block;
+  width: 0;
+  height: 100%;
+  margin: 0;
+  background: var(--amber);
+}
+/* Beside the reading it explains, so the bars keep their height. */
+.cockpit .row .fuel-note {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 500 14px var(--cond);
+  letter-spacing: 0.7px;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.cockpit .row .fuel-note.short {
+  color: var(--amber);
+}

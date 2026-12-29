@@ -1,0 +1,39 @@
+[{"status":"ok","data":[
+  {"id":1,"name":"Levski","displayname":"Levski","star_system_name":"Nyx","is_available_live":1},
+  {"id":2,"name":"Admin - ARC-L4","displayname":"ARC-L4 Faint Glen Station","star_system_name":"Stanton","is_available_live":1},
+  {"id":3,"name":"TDD - Trade and Development Division - Orison","displayname":"Orison","star_system_name":"Stanton","is_available_live":1},
+  {"id":4,"name":"Admin - Checkmate","displayname":"Checkmate","star_system_name":"Pyro","is_available_live":1},
+  {"id":5,"name":"Seer's Canyon","displayname":"Seer's Canyon","star_system_name":"Pyro","is_available_live":1},
+  {"id":6,"name":"Admin - Port Olisar","displayname":"Port Olisar","star_system_name":"Stanton","is_available_live":0}
+]},
+{"status":"ok","data":[
+  {"id":11,"name":"Refinery Ore Sales - Levski","displayname":"Levski","star_system_name":"Nyx","is_available_live":1},
+  {"id":12,"name":"Refinery Ore Sales - ARC-L1","displayname":"ARC-L1 Wide Forest Station","star_system_name":"Stanton","is_available_live":1}
+]},
+{"status":"ok","data":[
+  {"id_terminal":1,"commodity_name":"Recycled Material Composite","price_sell":6000,"status_sell":3,"scu_sell":1596,"date_modified":172800},
+  {"id_terminal":3,"commodity_name":"Recycled Material Composite","price_sell":7100,"status_sell":3,"scu_sell":1248,"date_modified":34560},
+  {"id_terminal":5,"commodity_name":"Recycled Material Composite","price_sell":8500,"status_sell":1,"scu_sell":20,"date_modified":86400},
+  {"id_terminal":4,"commodity_name":"Recycled Material Composite","price_sell":9900,"status_sell":1,"scu_sell":0,"date_modified":3456000},
+  {"id_terminal":2,"commodity_name":"Construction Materials","price_sell":12000,"status_sell":7,"scu_sell":0,"date_modified":86400},
+  {"id_terminal":4,"commodity_name":"Construction Materials","price_sell":11000,"status_sell":1,"scu_sell":413,"date_modified":259200},
+  {"id_terminal":3,"commodity_name":"Construction Materials","price_sell":12000,"status_sell":1,"scu_sell":0,"date_modified":172800},
+  {"id_terminal":6,"commodity_name":"Construction Materials","price_sell":20000,"status_sell":1,"scu_sell":0,"date_modified":86400},
+  {"id_terminal":1,"commodity_name":"Gold","price_sell":26000,"status_sell":3,"scu_sell":772,"date_modified":172800},
+  {"id_terminal":3,"commodity_name":"Gold","price_sell":27500,"status_sell":2,"scu_sell":310,"date_modified":17280},
+  {"id_terminal":1,"commodity_name":"Taranite","price_sell":28000,"status_sell":2,"scu_sell":228,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Torite","price_sell":8000,"status_sell":2,"scu_sell":100,"date_modified":172800},
+  {"id_terminal":3,"commodity_name":"Torite","price_sell":8500,"status_sell":2,"scu_sell":100,"date_modified":86400},
+  {"id_terminal":1,"commodity_name":"Hephaestanite","price_sell":2000,"status_sell":2,"scu_sell":100,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Iron","price_sell":3800,"status_sell":2,"scu_sell":100,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Agricium","price_sell":10000,"status_sell":2,"scu_sell":100,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Hadanite","price_sell":410000,"status_sell":1,"scu_sell":0,"date_modified":172800},
+  {"id_terminal":3,"commodity_name":"Tungsten","price_sell":0,"price_buy":3150,"status_buy":5,"scu_buy":40,"date_modified":172800},
+  {"id_terminal":4,"commodity_name":"Tungsten","price_sell":0,"price_buy":2900,"status_buy":5,"scu_buy":40,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Golden Medmon","price_sell":54000,"status_sell":1,"scu_sell":0,"date_modified":172800},
+  {"id_terminal":1,"commodity_name":"Bought Only","price_sell":0,"status_sell":0,"scu_sell":0,"price_buy":120,"date_modified":172800}
+]},
+{"status":"ok","data":[
+  {"id_terminal":11,"commodity_name":"Gold (Ore)","price_sell":1932,"date_modified":5616000},
+  {"id_terminal":12,"commodity_name":"Gold (Ore)","price_sell":2100,"date_modified":6048000}
+]}]

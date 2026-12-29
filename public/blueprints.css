@@ -1,0 +1,989 @@
+/* The blueprint list, shared by the laptop drawer and iOS 9 Safari: no custom
+   properties, no grid, no gap. */
+.blueprints {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.blueprints input,
+.blueprints select {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  float: left;
+  width: 58%;
+  height: 42px;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #06111a;
+  color: #eaf6fb;
+  font:
+    500 16px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.blueprints .bp-detail input,
+.blueprints .bp-count input {
+  width: 110px;
+  margin-right: 8px;
+}
+.blueprints .bp-count {
+  padding: 7px 12px;
+  overflow: hidden;
+}
+.blueprints .bp-count input {
+  margin-top: 6px;
+}
+.blueprints .bp-count select {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 8px 0 0;
+}
+.blueprints .bp-count select ~ button {
+  margin: 8px 8px 0 0;
+}
+.blueprints .bp-count input + button {
+  margin: 6px 0 0;
+}
+.blueprints .bp-detail input + button,
+.blueprints .bp-detail input + button + button {
+  margin: 0 8px 0 0;
+}
+.blueprints select {
+  float: right;
+  width: 40%;
+}
+/* Search, kind and size on one line. */
+.blueprints .bp-top.sized input {
+  width: 44%;
+}
+.blueprints .bp-top.sized select {
+  float: left;
+  width: 31%;
+}
+.blueprints .bp-top.sized .bp-size {
+  float: right;
+  width: 21%;
+  margin-right: 0;
+}
+.blueprints .bp-detail .bp-least {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 4px 0 8px;
+}
+.blueprints .bp-detail .bp-least ~ button {
+  margin-right: 8px;
+}
+.blueprints input:focus,
+.blueprints select:focus {
+  border-color: #62e4f6;
+  outline: none;
+}
+.blueprints button {
+  display: inline-block;
+  width: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.bp-tabs {
+  clear: both;
+  padding-top: 8px;
+}
+.blueprints .bp-tabs button {
+  margin-right: 6px;
+}
+.blueprints .bp-tabs button[aria-pressed="true"],
+.blueprints .bp-detail button {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+/* The time filter narrows the tab above it, so its buttons are smaller. */
+.blueprints .bp-times button {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 14px;
+}
+.blueprints p {
+  margin: 10px 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.blueprints p:empty {
+  display: none;
+}
+.blueprints .bp-problem {
+  color: #ffc56e;
+}
+.bp-row {
+  margin-top: 6px;
+  padding: 0;
+  background: #0b1a25;
+  border-left: 3px solid #2f6b7e;
+}
+.bp-row.mine {
+  border-left-color: #5ef0c6;
+}
+.blueprints .bp-row .bp-head {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  background: none;
+  color: #e6f3f9;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+div.bp-row > b {
+  display: block;
+  padding: 7px 12px 0;
+}
+div.bp-row > small {
+  padding: 0 12px 7px;
+}
+.bp-rank {
+  overflow: hidden;
+}
+.blueprints .bp-rank select {
+  float: right;
+  width: 280px;
+  margin: 6px 12px;
+}
+.bp-row b {
+  display: block;
+  font:
+    600 17px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.bp-row small {
+  display: block;
+  color: #86a2b3;
+  font:
+    400 13px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.bp-detail {
+  padding: 0 12px 12px;
+}
+.bp-detail h4 {
+  margin: 10px 0 5px;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.bp-need {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px;
+  border: 1px solid #23404f;
+  color: #ffc56e;
+  font-size: 14px;
+}
+.bp-from {
+  padding: 4px 0;
+  border-top: 1px solid #14303e;
+}
+.blueprints .bp-detail button {
+  margin-top: 10px;
+}
+/* The price list: an amount beside the search, and a row for each buyer. */
+.blueprints .bp-top .bp-scu {
+  float: left;
+  width: 22%;
+  margin-left: 2%;
+}
+.blueprints .bp-top.priced .bp-search {
+  width: 40%;
+}
+.blueprints .bp-top.priced select {
+  width: 34%;
+}
+/* Two lists to pick from beside the search. */
+.blueprints .bp-sorted .bp-search {
+  width: 38%;
+}
+.blueprints .bp-sorted select {
+  width: 30%;
+  margin-left: 1%;
+}
+.bp-buyer {
+  overflow: hidden;
+  padding: 6px 0;
+  border-top: 1px solid #14303e;
+}
+.bp-buyer em {
+  float: right;
+  margin-left: 10px;
+  color: #5ef0c6;
+  font:
+    600 17px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.bp-buyer.old em,
+.bp-buyer.old b,
+.bp-row .bp-head em.old {
+  color: #86a2b3;
+}
+.bp-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #7deaf9;
+  font-size: 15px;
+}
+/* A contract in a blueprint's details opens its own list. */
+.blueprints .bp-detail .bp-from {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  border-top: 1px solid #14303e;
+  background: none;
+  color: #7deaf9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.blueprints .bp-old,
+.bp-mission .bp-old {
+  color: #ffc56e;
+}
+.bp-head em {
+  float: right;
+  margin: 2px 0 0 10px;
+  color: #ffc56e;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.bp-row.mine .bp-head em {
+  color: #5ef0c6;
+}
+.bp-line {
+  overflow: hidden;
+  padding: 5px 0;
+  border-top: 1px solid #14303e;
+  font-size: 15px;
+}
+.bp-line i {
+  float: left;
+  width: 66px;
+  color: #ffc56e;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 21px;
+}
+.bp-line span {
+  display: block;
+  margin-left: 66px;
+  color: #e6f3f9;
+}
+.bp-line.mine i {
+  color: #5ef0c6;
+}
+.bp-line.mine span {
+  color: #86a2b3;
+}
+/* The same lines inside an accepted mission, on both displays. */
+.bp-mission {
+  margin-top: 8px;
+}
+.bp-mission p {
+  margin: 4px 0;
+  color: #86a2b3;
+  font-size: 14px;
+}
+.bp-mission button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #ffc56e;
+  font:
+    600 15px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.bp-mission button.full {
+  color: #5ef0c6;
+}
+.blueprints .bp-more {
+  width: 100%;
+  margin-top: 8px;
+}
+/* On the tablet the list covers the cockpit, in two columns of controls. */
+#blueprints,
+#inventory,
+#crafting,
+#handins,
+#prices,
+#shops,
+#outfit,
+#load {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#blueprints[hidden],
+#inventory[hidden],
+#crafting[hidden],
+#handins[hidden],
+#prices[hidden],
+#shops[hidden],
+#outfit[hidden],
+#load[hidden] {
+  display: none;
+}
+/* The storage scan. */
+.blueprints .bp-sections button {
+  margin: 0 6px 6px 0;
+}
+.blueprints .bp-sections button.on {
+  border-color: #61eebd;
+  color: #61eebd;
+}
+.blueprints .bp-sections button.stop {
+  border-color: #b5863c;
+  color: #ffd487;
+}
+.blueprints .bp-page {
+  overflow: hidden;
+}
+.blueprints .bp-grid {
+  float: left;
+  width: 150px;
+  margin: 0 16px 10px 0;
+}
+.blueprints .bp-grid div {
+  height: 20px;
+}
+.blueprints .bp-grid i {
+  float: left;
+  width: 33px;
+  height: 16px;
+  margin: 0 4px 4px 0;
+  background: #12222d;
+}
+.blueprints .bp-grid i.read {
+  background: #61eebd;
+}
+.blueprints .bp-grid i.ask {
+  background: #f2c14e;
+}
+.blueprints .bp-recent {
+  overflow: hidden;
+}
+
+/* One quality of a material, entered by hand. */
+.blueprints .bp-grade {
+  margin: 0 0 8px;
+}
+.blueprints .bp-grade input,
+.blueprints .bp-grade .bp-few {
+  float: none;
+  display: inline-block;
+  width: 96px;
+  margin: 0;
+}
+.blueprints .bp-grade span {
+  display: inline;
+  margin: 0 8px;
+}
+.blueprints .bp-grade ~ button,
+.blueprints div + .bp-problem ~ button {
+  margin: 0 8px 8px 0;
+}
+
+/* The list under a field that takes a name. */
+.pick {
+  position: relative;
+  display: block;
+}
+.pick > input {
+  width: 100%;
+}
+.picker {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 290px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #2f6b7e;
+  background: #06111a;
+  text-align: left;
+}
+.pick .picker button {
+  display: block;
+  float: none;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid #12303d;
+  border-radius: 0;
+  background: none;
+  color: #eaf6fb;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font:
+    500 15px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.pick .picker button:hover,
+.pick .picker button.on {
+  background: #12303d;
+}
+.pick .picker small {
+  display: inline;
+  margin-left: 8px;
+  color: #5ef0c6;
+}
+.pick .picker p {
+  margin: 0;
+  padding: 8px 10px;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.blueprints .bp-dock {
+  overflow: hidden;
+}
+.blueprints .bp-dock select,
+.blueprints .bp-dock .pick,
+.blueprints .bp-dock .pick input {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 8px;
+}
+.blueprints .bp-dock .pick input {
+  margin: 0;
+}
+/* In the flow here, so the rows below do not hide it. */
+.blueprints .bp-dock .picker {
+  position: static;
+}
+.blueprints .bp-dock .bp-few {
+  float: none;
+  width: 110px;
+  margin: 0 8px 8px 0;
+}
+.blueprints .bp-dock .bp-off span {
+  display: inline;
+}
+.blueprints .bp-dock > button {
+  margin: 0 8px 8px 0;
+}
+/* While you're here: a search and three lists to pick from. */
+.blueprints .shop-top .bp-search {
+  width: 22%;
+}
+.blueprints .shop-top select {
+  float: left;
+  width: 25%;
+  margin-left: 1%;
+}
+.shops .shop-place {
+  margin: 14px 0 0;
+  color: #eaf6fb;
+  font:
+    600 22px/1.15 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.shops .shop-place:empty {
+  display: none;
+}
+.shops .shop-place + p {
+  margin-top: 4px;
+}
+.blueprints .bp-detail .shop-good {
+  color: #5ef0c6;
+}
+/* What an item is and does: the name of a figure needs more room. */
+.bp-line.dd-fact i {
+  width: 170px;
+  color: #86a2b3;
+}
+.bp-line.dd-fact span,
+.bp-line.dd-fact.mine span {
+  margin-left: 178px;
+  color: #e6f3f9;
+}
+.bp-line.dd-fact.mine i {
+  color: #5ef0c6;
+}
+/* A picture of an item: 16 views of one turn under each other. */
+.dd-picture {
+  position: relative;
+  max-width: 480px;
+  margin: 10px 0;
+  border: 1px solid #14303e;
+  background-color: #0b1924;
+  background-repeat: no-repeat;
+  background-size: 100% 1600%;
+  cursor: ew-resize;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dd-picture::before {
+  display: block;
+  padding-top: 62.5%;
+  content: "";
+}
+.dd-picture:focus {
+  outline: 1px solid #62e4f6;
+}
+.dd-picture span {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  color: #86a2b3;
+  font-size: 13px;
+  pointer-events: none;
+}
+/* Under a row on the iPad there is room beside the figures. */
+.bp-detail .dd-picture {
+  float: right;
+  width: 42%;
+  margin: 0 0 10px 14px;
+}
+.bp-detail .dd-facts {
+  overflow: hidden;
+}
+/* The shopping list: ships to pick, and a line for each thing a ship needs. */
+.outfit .of-ships {
+  padding-top: 8px;
+}
+.outfit .of-ships button {
+  margin: 0 6px 6px 0;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+.blueprints.outfit .of-ships button[aria-pressed="true"] {
+  border-color: #61eebd;
+  background: #0c2f2b;
+  color: #61eebd;
+}
+.blueprints.outfit .of-shop {
+  float: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 2px 0 8px;
+}
+.blueprints.outfit .of-sum {
+  margin: 10px 0 2px;
+  color: #eaf6fb;
+  font:
+    600 22px/1.2 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.outfit .of-ship {
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 4px 12px 12px;
+  border-left: 3px solid #2f6b7e;
+  background: #0b1a25;
+}
+.outfit .of-ship h3 {
+  margin: 8px 0;
+  color: #eaf6fb;
+  font:
+    600 20px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.outfit .of-ship h3 button {
+  float: right;
+  min-height: 36px;
+  margin: -4px 0 0 6px;
+  font-size: 14px;
+}
+.outfit .of-line {
+  overflow: hidden;
+  padding: 7px 0;
+  border-top: 1px solid #14303e;
+}
+.outfit .of-line > span {
+  float: left;
+  width: 150px;
+  color: #a3bac8;
+  line-height: 42px;
+}
+.blueprints.outfit .of-line select {
+  float: left;
+  width: 44%;
+  max-width: 460px;
+}
+.outfit .of-line .of-count {
+  float: right;
+}
+.outfit .of-count .of-off {
+  margin-left: 12px;
+}
+.outfit .of-count button {
+  float: left;
+  width: 44px;
+  padding: 0;
+  text-align: center;
+}
+.blueprints.outfit .of-count input {
+  width: 62px;
+  margin: 0 5px;
+  padding: 4px;
+  text-align: center;
+}
+.outfit .of-line small {
+  clear: both;
+  display: block;
+  padding: 2px 0 0 150px;
+  color: #86a2b3;
+  font-size: 13px;
+}
+.blueprints.outfit .of-line small.done {
+  color: #5ef0c6;
+}
+.blueprints.outfit .of-add {
+  float: none;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 8px;
+}
+.blueprints.outfit .bp-detail select {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: 340px;
+}
+.outfit .of-check {
+  display: inline-block;
+  margin: 8px 0 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.blueprints.outfit > .bp-note,
+.blueprints.outfit > p:last-child {
+  padding-top: 8px;
+}
+.outfit .of-check span {
+  display: inline;
+}
+.blueprints.outfit .of-check input {
+  float: none;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+}
+/* Part, type and grade, beside each other as far as they fit. */
+.blueprints .bp-parts {
+  clear: both;
+  margin: 8px 0 0;
+}
+.blueprints .bp-parts select {
+  display: inline-block;
+  float: none;
+  width: 30%;
+  max-width: 220px;
+  margin: 0 8px 0 0;
+}
+/* Goods by where they are: three columns, or one below the other. */
+.load .ld-board {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 0 -6px;
+}
+.load .ld-col {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-flex: 1 1 290px;
+  flex: 1 1 290px;
+  min-width: 0;
+  margin: 0 6px 12px;
+  padding: 12px 14px;
+  background: #0b1a25;
+  border: 0;
+  border-top: 3px solid #2f6b7e;
+}
+.load .ld-col h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #e6f3f9;
+}
+.load .ld-col h3 b {
+  float: right;
+  color: #7deaf9;
+}
+.load .ld-top {
+  overflow: hidden;
+}
+.load .ld-top span {
+  display: inline-block;
+  margin: 0 12px 10px 0;
+  color: #a3bac8;
+}
+.blueprints.load .ld-col select {
+  display: block;
+  float: none;
+  width: 100%;
+  margin: 8px 0;
+}
+.load .ld-sum {
+  display: block;
+  margin: 6px 0;
+  font:
+    600 26px/1.1 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #eaf6fb;
+}
+.load .ld-lot {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #0e2230;
+  border-left: 3px solid #62e4f6;
+}
+.load .ld-lot.ready {
+  border-left-color: #ffb454;
+}
+.load .ld-lot.waits,
+.load .ld-lot.raw {
+  border-left-color: #2f6b7e;
+}
+.load .ld-lot > strong {
+  margin-right: 8px;
+  font-size: 18px;
+  color: #eaf6fb;
+}
+.load .ld-lot small,
+.load .ld-from {
+  display: block;
+  margin-top: 3px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a3bac8;
+}
+.blueprints.load .ld-link {
+  display: inline;
+  float: none;
+  width: auto;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  color: #7deaf9;
+}
+.load .ld-acts {
+  overflow: hidden;
+  margin: 8px -3px -3px;
+}
+.blueprints.load .ld-act {
+  float: left;
+  width: auto;
+  margin: 3px;
+  min-height: 40px;
+  padding: 0 12px;
+}
+.blueprints.load .ld-act.main {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+.blueprints.load .ld-top .ld-act {
+  float: none;
+}
+.blueprints.load .ld-more {
+  float: none;
+  margin: 10px 0 0;
+}
+.load .ld-field {
+  display: block;
+  margin: 6px 0;
+  font-size: 13px;
+  color: #a3bac8;
+}
+.load .ld-field.small {
+  display: inline-block;
+  width: 46%;
+  margin-right: 3%;
+}
+.blueprints.load .ld-field input {
+  display: block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  float: none;
+  width: 100%;
+  margin: 3px 0 0;
+}
+.blueprints.load .ld-form {
+  display: block;
+  overflow: hidden;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.load .ld-wrong {
+  color: #ffc56e;
+}
+.load .ld-none {
+  color: #a3bac8;
+}
+.load .ld-bar {
+  height: 10px;
+  overflow: hidden;
+  background: #06111a;
+  border: 1px solid #23404f;
+}
+.load .ld-bar i {
+  float: left;
+  height: 10px;
+  background: #62e4f6;
+}
+.load .ld-bar i.next {
+  background: #3b8fa3;
+}
+.load .ld-bar i.waits {
+  background: #234f5f;
+}
+.blueprints.load .ld-col p {
+  margin: 6px 0;
+}
+.load .ld-row {
+  overflow: hidden;
+  padding: 7px 0;
+  border-top: 1px solid #14303d;
+}
+.load .ld-row span {
+  float: left;
+  max-width: 72%;
+}
+.load .ld-row small {
+  display: block;
+  font-size: 13px;
+  color: #a3bac8;
+}
+.load .ld-row b {
+  float: right;
+  font-weight: 600;
+}
+.blueprints.load .ld-worth {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #7deaf9;
+}
+/* A part on sale against the one that is fitted. */
+.shop-versus b {
+  font-weight: 600;
+  color: #86a2b3;
+}
+.shop-versus b.better {
+  color: #5ef0c6;
+}
+.shop-versus b.worse {
+  color: #ffc56e;
+}

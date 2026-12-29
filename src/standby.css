@@ -1,0 +1,193 @@
+/* The laptop while the game is away: one calm screen in place of a board of
+   empty readings. */
+.cockpit .standby {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 190px);
+  justify-content: center;
+  margin: 0;
+  padding: 30px 20px 40px;
+  text-align: center;
+  background: none;
+  border: 0;
+}
+.standby-scope {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-bottom: 26px;
+}
+.standby-scope i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 1px solid #62e4f640;
+  border-radius: 50%;
+}
+.standby-scope i:nth-child(2) {
+  margin: 25px;
+  border-color: #62e4f62e;
+}
+.standby-scope i:nth-child(3) {
+  margin: 50px;
+  border-color: #62e4f61f;
+}
+.standby-scope b {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #62e4f600 0 300deg, #62e4f655 360deg);
+  animation: standbySweep 4s linear infinite;
+}
+.standby-scope:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 14px var(--ice);
+}
+.standby.trouble .standby-scope i {
+  border-color: #ffb95740;
+}
+.standby.trouble .standby-scope b {
+  background: conic-gradient(from 0deg, #ffb95700 0 300deg, #ffb95755 360deg);
+}
+.standby.trouble .standby-scope:after {
+  background: var(--amber);
+  box-shadow: 0 0 14px var(--amber);
+}
+@keyframes standbySweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.standby > small {
+  font: 600 12px var(--mono);
+  letter-spacing: 2px;
+  color: var(--ice);
+}
+.standby.trouble > small {
+  color: var(--amber);
+}
+.standby h2 {
+  display: block;
+  height: auto;
+  margin: 8px 0 6px;
+  padding: 0;
+  border: 0;
+  font: 700 clamp(30px, 3vw, 46px) / 1.1 var(--cond);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--hi);
+}
+.standby > p {
+  max-width: 620px;
+  margin: 0 0 30px;
+  font: 500 16px/1.5 var(--sans);
+  color: var(--text);
+}
+/* The same three groups as the menu on every page. */
+.standby-tiles {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  width: 100%;
+  max-width: 1480px;
+}
+.standby-group {
+  flex: 1;
+  min-width: 0;
+}
+.cockpit .standby-group > small {
+  display: block;
+  margin: 0 0 8px 2px;
+  text-align: left;
+  color: var(--faint);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.standby-group > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cockpit .standby-tiles button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 88px;
+  padding: 11px 14px 10px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  background: linear-gradient(180deg, #0b1924, #08131c);
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--ice);
+}
+.cockpit .standby-tiles button:hover {
+  background: #10303d;
+  border-color: #2f6b7e;
+  border-left-color: var(--mint);
+}
+.standby-tiles .ico {
+  width: 20px;
+  height: 20px;
+  color: var(--ice);
+}
+.standby-tiles b {
+  font: 600 19px var(--cond);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--hi);
+}
+.standby-tiles span {
+  font: 500 13px/1.3 var(--sans);
+  color: var(--muted);
+  white-space: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  .standby-scope b {
+    animation: none;
+  }
+}
+/* A short screen keeps all three groups above the footer. */
+@media (max-height: 820px) {
+  .cockpit .standby {
+    padding-top: 10px;
+  }
+  .standby-scope {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 14px;
+  }
+  .standby-scope i:nth-child(2) {
+    margin: 16px;
+  }
+  .standby-scope i:nth-child(3) {
+    margin: 32px;
+  }
+  .standby > p {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 1120px) {
+  .standby-tiles {
+    flex-direction: column;
+  }
+  .standby-group {
+    width: 100%;
+  }
+}

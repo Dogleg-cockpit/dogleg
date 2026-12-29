@@ -1,0 +1,269 @@
+/* Session plan, shared by the laptop page and iOS 9 Safari: no custom
+   properties, no grid, no gap. */
+#planner {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#planner[hidden] {
+  display: none;
+}
+main.planner-page {
+  padding-bottom: 60px;
+}
+.planner {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.planner.wide {
+  max-width: 1280px;
+  padding-top: 16px;
+}
+.planner h3 {
+  margin: 0 0 8px;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.planner p {
+  margin: 4px 0 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.planner p:empty {
+  display: none;
+}
+.planner .pl-idle {
+  padding: 14px 0;
+  font-size: 16px;
+}
+.planner .pl-note {
+  color: #ffb957;
+}
+.planner .pl-note.bad {
+  color: #ff9a8d;
+}
+.pl-bar,
+.pl-set {
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+.pl-left {
+  float: left;
+}
+.pl-aims {
+  float: right;
+}
+.planner .pl-aims button:last-child {
+  margin-right: 0;
+}
+.pl-row {
+  overflow: hidden;
+}
+.planner button {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  height: 44px;
+  min-height: 0;
+  margin: 0 6px 0 0;
+  padding: 0 16px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 16px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.planner button[aria-pressed="true"] {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+.pl-left b,
+.pl-left span {
+  float: left;
+  height: 44px;
+  margin-right: 12px;
+  line-height: 44px;
+}
+.pl-left b {
+  color: #5ef0c6;
+  font:
+    600 34px/44px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.pl-left span {
+  color: #a3bac8;
+  font-size: 16px;
+}
+/* A step: when, what, and the two buttons. */
+.pl-step,
+.pl-other {
+  overflow: hidden;
+  padding: 10px 14px;
+  border: 1px solid #17313f;
+  border-left: 3px solid #62e4f6;
+  background: #08131c;
+}
+.pl-step + .pl-step {
+  border-top: 0;
+}
+.pl-step.held {
+  border-left-color: #5ef0c6;
+}
+.pl-step.hand {
+  border-left-color: #ffb957;
+}
+.pl-step.goods {
+  border-left-color: #a99bf0;
+}
+.pl-time {
+  float: left;
+  width: 104px;
+}
+.pl-time b {
+  display: block;
+  font:
+    600 28px/1.1 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.pl-time small,
+.pl-name small {
+  color: #86a2b3;
+  font:
+    400 13px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pl-acts {
+  float: right;
+  margin-left: 12px;
+}
+.planner .pl-acts button {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.planner .pl-acts button:last-child {
+  margin-right: 0;
+}
+.pl-body {
+  overflow: hidden;
+}
+.pl-name b {
+  margin-right: 8px;
+  font:
+    600 18px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.pl-chip {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 7px;
+  border: 1px solid #23404f;
+  color: #a3bac8;
+  font-size: 12px;
+  font-style: normal;
+}
+.pl-sum b {
+  margin-right: 14px;
+  color: #5ef0c6;
+  font:
+    600 18px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.pl-sum b.rep {
+  color: #7deaf9;
+}
+.pl-sum b.none {
+  color: #86a2b3;
+}
+.pl-sum .guess {
+  display: inline-block;
+  margin-right: 10px;
+  color: #ffc56e;
+  font-size: 13px;
+  font-style: normal;
+}
+.pl-total {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid #1f5a4c;
+  border-top: 0;
+  background: #07171a;
+  color: #a3bac8;
+  font-size: 16px;
+}
+.pl-total b {
+  margin-right: 12px;
+  color: #e6f3f9;
+}
+.pl-other {
+  border-width: 0 0 1px;
+  background: none;
+  padding: 8px 0;
+}
+.pl-other .pl-name b {
+  font-size: 16px;
+}
+.planner .pl-foot {
+  margin-top: 14px;
+  color: #86a2b3;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .pl-acts {
+    float: none;
+    overflow: hidden;
+    margin: 0 0 6px;
+    clear: both;
+  }
+  .pl-time {
+    float: none;
+    width: auto;
+  }
+}

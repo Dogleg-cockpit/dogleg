@@ -1,0 +1,634 @@
+/* Career, shared by the laptop page and iOS 9 Safari: no custom properties,
+   no grid, no gap. */
+#career {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px;
+  background: #050d14;
+  border-top: 1px solid #2f6b7e;
+}
+#career[hidden] {
+  display: none;
+}
+main.career-page {
+  padding-bottom: 60px;
+}
+.career {
+  color: #e6f3f9;
+  font:
+    400 15px/1.4 Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.career.wide {
+  padding-top: 16px;
+}
+.career h3,
+.career th,
+.career .cr-tile small {
+  margin: 0 0 8px;
+  color: #86a2b3;
+  font:
+    600 11px "IBM Plex Mono",
+    Consolas,
+    Menlo,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.career p {
+  margin: 8px 0;
+  color: #a3bac8;
+  font-size: 14px;
+}
+.career p:empty {
+  display: none;
+}
+.career .cr-note.bad {
+  color: #ff9a8d;
+}
+.career .cr-idle {
+  padding: 10px 0;
+}
+.cr-bar {
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.cr-bar b {
+  float: left;
+  font:
+    600 24px/40px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.career .cr-bar button,
+.career .cr-more {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #23404f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #a3bac8;
+  font:
+    600 15px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.career .cr-bar .cr-close {
+  float: right;
+}
+.career .cr-bar .cr-map {
+  float: right;
+  margin-right: 8px;
+  border-color: #2f6b7e;
+  color: #62e4f6;
+}
+.career .cr-more {
+  height: 34px;
+  margin-top: 8px;
+}
+/* The three days around Christmas. */
+.cr-hello {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid #1f5a4c;
+  border-left: 3px solid #5ef0c6;
+  background: #07171a;
+  color: #a3bac8;
+  font-size: 16px;
+}
+.cr-hello b {
+  color: #5ef0c6;
+  font:
+    600 22px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.6px;
+}
+.cr-tree {
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  vertical-align: -6px;
+  fill: none;
+  stroke: #5ef0c6;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.career .cr-since {
+  margin: 0 0 10px;
+  color: #86a2b3;
+}
+/* The sums across the top. */
+.cr-tiles {
+  overflow: hidden;
+  border: 1px solid #17313f;
+  border-left: 3px solid #62e4f6;
+  background: #08131c;
+}
+.cr-tile {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 12.5%;
+  min-height: 92px;
+  padding: 12px 8px 10px 14px;
+}
+.cr-tile small {
+  display: block;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.cr-tile b {
+  display: block;
+  font:
+    600 38px/1.05 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.cr-tile:first-child b {
+  color: #5ef0c6;
+}
+.cr-tile span {
+  display: block;
+  min-height: 18px;
+  color: #86a2b3;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cr-row {
+  overflow: hidden;
+  margin-top: 12px;
+}
+.cr-col {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #17313f;
+  background: #08131c;
+}
+.cr-col + .cr-col {
+  border-left: 0;
+}
+.cr-wide {
+  width: 56%;
+}
+.cr-slim {
+  width: 44%;
+}
+.cr-third {
+  width: 33.333%;
+}
+.cr-third:first-child {
+  width: 33.334%;
+}
+.cr-col h3 + * {
+  margin-top: 0;
+}
+.cr-col * + h3 {
+  margin-top: 18px;
+}
+/* A square for each day, a column for each week. */
+.cr-heat {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.career .cr-heat th {
+  position: relative;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  text-align: left;
+  white-space: nowrap;
+}
+.career .cr-heat th:first-child {
+  width: 30px;
+}
+.cr-heat tr:first-child th span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.cr-heat td {
+  height: 15px;
+  padding: 0;
+}
+.cr-heat td i {
+  display: block;
+  height: 15px;
+  background: #0e2330;
+  cursor: pointer;
+}
+.cr-heat td i.l1 {
+  background: #14514d;
+}
+.cr-heat td i.l2 {
+  background: #1f8573;
+}
+.cr-heat td i.l3 {
+  background: #37bf9f;
+}
+.cr-heat td i.l4 {
+  background: #7df7d3;
+}
+.cr-heat td i.on {
+  outline: 2px solid #e6f3f9;
+}
+.career .cr-day {
+  min-height: 20px;
+  margin: 6px 0 0;
+}
+.cr-day b {
+  color: #e6f3f9;
+  font-weight: 600;
+}
+.cr-track {
+  height: 8px;
+  background: #0e2330;
+}
+.cr-track i {
+  display: block;
+  height: 8px;
+  background: #3b8093;
+}
+.cr-month {
+  position: relative;
+  height: 26px;
+  padding: 0 250px 0 84px;
+  line-height: 26px;
+}
+.cr-month span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #a3bac8;
+}
+.cr-month .cr-track {
+  margin-top: 9px;
+}
+.cr-month .cr-track i {
+  background: #37bf9f;
+}
+.cr-month em {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 238px;
+  overflow: hidden;
+  color: #a3bac8;
+  font:
+    400 14px/26px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+/* A ribbon is a row of round numbers, lit once they are passed. */
+/* Two beside each other. */
+.cr-ribbons {
+  overflow: hidden;
+  margin: 0 -8px;
+}
+.cr-ribbon {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 50%;
+  height: 92px;
+  padding: 8px 8px 0;
+  border-top: 1px solid #14303e;
+}
+.cr-ribbon:nth-child(odd) {
+  clear: left;
+}
+.cr-ribbon:nth-child(1),
+.cr-ribbon:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+  height: 84px;
+}
+.cr-rname {
+  overflow: hidden;
+}
+.cr-rname span {
+  float: left;
+  font-weight: 500;
+}
+.cr-rname b {
+  float: right;
+  font:
+    600 22px/1 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.cr-steps {
+  margin: 4px 0 6px;
+  white-space: nowrap;
+}
+.cr-steps i {
+  display: inline-block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-width: 28px;
+  margin-right: 3px;
+  padding: 1px 4px;
+  border: 1px solid #23404f;
+  border-bottom-width: 3px;
+  color: #577486;
+  font:
+    600 13px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-style: normal;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+.cr-steps i.got {
+  border-color: #62e4f6;
+  background: #0e3443;
+  color: #e6f3f9;
+}
+.k-hours .cr-steps i.got,
+.k-days .cr-steps i.got,
+.k-streak .cr-steps i.got {
+  border-color: #5ef0c6;
+  background: #0d3a33;
+}
+.k-contracts .cr-steps i.got,
+.k-blueprints .cr-steps i.got {
+  border-color: #ffc56e;
+  background: #3a2c10;
+}
+.k-ships .cr-steps i.got,
+.k-places .cr-steps i.got {
+  border-color: #b79cff;
+  background: #261f45;
+}
+.k-deaths .cr-steps i.got {
+  border-color: #ff7464;
+  background: #3d1a17;
+}
+.cr-ribbon .cr-track {
+  height: 4px;
+}
+.cr-ribbon .cr-track i {
+  height: 4px;
+}
+.cr-ribbon small {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: #86a2b3;
+  font:
+    400 13px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+.career table.cr-ships {
+  width: 100%;
+  border-collapse: collapse;
+}
+.career .cr-ships th {
+  padding: 0 6px 6px;
+  border-bottom: 1px solid #23404f;
+  text-align: left;
+  white-space: nowrap;
+}
+.career .cr-ships td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #10242f;
+}
+.career .cr-ships th.num,
+.career .cr-ships td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.career .cr-ships td.num {
+  font:
+    500 17px "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.career .cr-ships td.c1 {
+  color: #7deaf9;
+}
+.career .cr-ships td.c3,
+.career .cr-ships td.c4 {
+  color: #86a2b3;
+  font-size: 15px;
+}
+.cr-records div,
+.cr-tops div,
+.cr-line div {
+  overflow: hidden;
+  padding: 5px 0;
+  border-top: 1px solid #14303e;
+}
+.cr-records div:first-child,
+.cr-tops div:first-child,
+.cr-line div:first-child {
+  border-top: 0;
+}
+.cr-records span {
+  float: left;
+  width: 46%;
+  color: #a3bac8;
+}
+.cr-records b {
+  float: left;
+  width: 27%;
+  font:
+    600 18px/1.2 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.cr-records em {
+  float: right;
+  width: 27%;
+  color: #86a2b3;
+  font:
+    400 13px/22px Barlow,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  white-space: nowrap;
+}
+/* An upright bar for each hour of the day. */
+.cr-hours {
+  height: 64px;
+  white-space: nowrap;
+  font-size: 0;
+  border-bottom: 1px solid #23404f;
+}
+.cr-hours i {
+  display: inline-block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 4.166%;
+  border-left: 1px solid #08131c;
+  border-right: 1px solid #08131c;
+  background: #3b8093;
+  vertical-align: bottom;
+}
+.cr-axis {
+  overflow: hidden;
+}
+.cr-axis span {
+  float: left;
+  width: 25%;
+  color: #6f8a9a;
+  font-size: 12px;
+}
+.career .cr-habit {
+  color: #e6f3f9;
+}
+.cr-tops b {
+  float: left;
+  width: 52px;
+  color: #7deaf9;
+  font:
+    600 17px/1.25 "Barlow Condensed",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+.cr-tops span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cr-line {
+  max-height: 660px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cr-line span {
+  float: left;
+  width: 92px;
+  color: #86a2b3;
+  white-space: nowrap;
+}
+.cr-line b {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+}
+.cr-line .ribbon b {
+  color: #ffc56e;
+}
+.cr-line .first b {
+  color: #7deaf9;
+}
+.cr-line .system b {
+  color: #b79cff;
+}
+.career .cr-foot {
+  margin-top: 14px;
+  color: #6f8a9a;
+  font-size: 13px;
+}
+/* The tablet in landscape: four sums a row, and the long lists below. */
+@media (max-width: 1100px) {
+  .cr-tile {
+    width: 25%;
+    min-height: 84px;
+  }
+  .cr-tile b {
+    font-size: 32px;
+  }
+  .cr-wide,
+  .cr-slim {
+    float: none;
+    width: auto;
+  }
+  .cr-wide + .cr-slim {
+    border-left: 1px solid #17313f;
+    border-top: 0;
+  }
+  .cr-third,
+  .cr-third:first-child {
+    width: 50%;
+  }
+  .cr-third:last-child {
+    clear: both;
+    width: 100%;
+    border-left: 1px solid #17313f;
+    border-top: 0;
+  }
+  .cr-line {
+    max-height: none;
+  }
+}
+/* A narrow window stacks everything. */
+@media (max-width: 720px) {
+  .cr-col,
+  .cr-third,
+  .cr-third:first-child {
+    float: none;
+    width: auto;
+  }
+  .cr-col + .cr-col {
+    border-left: 1px solid #17313f;
+    border-top: 0;
+  }
+}

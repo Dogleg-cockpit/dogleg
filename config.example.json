@@ -1,0 +1,6 @@
+{
+  "bind": "127.0.0.1",
+  "port": 4183,
+  "recorder": { "hours": 24, "mib": 256 },
+  "manifest": "../StarCitizen/LIVE/build_manifest.id"
+}

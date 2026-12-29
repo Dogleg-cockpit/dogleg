@@ -1,0 +1,740 @@
+/* The full pages of the laptop: Items, Crafting and Hand-ins. Each column scrolls by
+   itself, so the filters and the details stay in view. */
+main.desk {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  height: calc(100vh - 34px);
+  min-height: 480px;
+  padding: 0 24px;
+}
+.desk .page-header {
+  flex: none;
+}
+.desk .page-header > small {
+  flex: none;
+  margin-right: 14px;
+}
+.desk-tabs {
+  flex: 1;
+  gap: 4px;
+  align-self: stretch;
+}
+.page-header .desk-tabs button {
+  align-self: stretch;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+.page-header .desk-tabs button:hover {
+  color: var(--hi);
+}
+.page-header .desk-tabs button[aria-pressed="true"],
+.page-header .desk-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--ice);
+  color: var(--ice);
+}
+/* The views stand in the top line while they fit there on one line. The
+   page measures that (PageHeader): "fit" is the moment of measuring, with
+   nothing squeezed, and "under" gives the views the line below to
+   themselves, with Back still in its corner. */
+.page-header.page-header[data-tabs="fit"] {
+  flex-wrap: nowrap;
+}
+.page-header.page-header[data-tabs="fit"] > * {
+  flex: none;
+  order: 0;
+}
+.page-header[data-tabs="fit"] .desk-tabs button {
+  white-space: nowrap;
+}
+.page-header[data-tabs="under"] {
+  flex-wrap: wrap;
+}
+.page-header[data-tabs="under"] .desk-tabs {
+  order: 3;
+  flex: 1 0 100%;
+  min-height: 44px;
+}
+/* On a screen as narrow as a tablet held upright they always do. Each is
+   as wide as its name needs and they share what is left, so that seven fit
+   with no name broken in two. */
+@media (max-width: 840px) {
+  .page-header .desk-tabs {
+    flex: 1 0 100%;
+  }
+  .page-header .desk-tabs button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+}
+.desk-tabs i {
+  margin-left: 8px;
+  color: var(--faint);
+  font: 500 12px var(--mono);
+}
+.desk-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.desk-body.railed {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+.desk-body.railed.sided {
+  grid-template-columns: 236px minmax(0, 1fr) minmax(340px, 27%);
+}
+.desk-body.sided:not(.railed) {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 32%);
+}
+.desk-rail,
+.desk-main,
+.desk-side {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 0 24px;
+}
+.desk-rail {
+  padding-right: 18px;
+}
+.desk-main {
+  padding: 16px 18px 24px;
+}
+.desk-body:not(.railed) .desk-main {
+  padding-left: 0;
+}
+.desk-side {
+  padding: 18px 20px 24px;
+  border-left: 1px solid var(--line);
+  background: #07121bcc;
+}
+.desk-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+.desk-filter {
+  margin-top: 20px;
+}
+.desk h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.desk-filter button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.desk-filter button:hover {
+  background: var(--well);
+}
+.desk-filter button[aria-pressed="true"] {
+  border-left-color: var(--ice);
+  background: var(--well);
+  color: var(--ice);
+}
+.desk-filter i {
+  margin-left: 10px;
+  color: var(--muted);
+  font: 500 12px var(--mono);
+}
+.desk p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.desk p[role="alert"] {
+  color: var(--amber);
+}
+.desk p[role="alert"]:empty {
+  display: none;
+}
+.desk .desk-empty {
+  padding: 40px 0;
+  text-align: center;
+}
+.desk .desk-empty p {
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+.desk .desk-empty button {
+  min-height: 36px;
+  padding: 0 16px;
+  color: var(--ice);
+  font: 600 15px var(--cond);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.desk-dim {
+  color: var(--muted);
+}
+.desk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.desk-table th {
+  position: sticky;
+  z-index: 1;
+  top: -16px;
+  padding: 0;
+  background: #061019;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.6px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.desk-table th:not(:has(button)) {
+  padding: 0 12px;
+}
+.desk-table th button {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+}
+.desk-table th button:hover {
+  color: var(--hi);
+}
+.desk-table th i {
+  display: inline-block;
+  width: 10px;
+  margin-left: 5px;
+  color: var(--ice);
+  font: 500 9px var(--mono);
+}
+.desk-table .line {
+  white-space: nowrap;
+}
+.desk-table .number {
+  text-align: right;
+}
+.desk-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #12242f;
+  color: var(--text);
+}
+.desk-table td.number {
+  font: 600 16px var(--cond);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.desk-table tbody tr[class] {
+  cursor: pointer;
+}
+.desk-table tbody tr:hover td {
+  background: #0a1a26;
+}
+.desk-table tbody tr.picked td {
+  background: #0e2b39;
+}
+.desk-table tbody tr.picked td:first-child {
+  box-shadow: inset 3px 0 var(--ice);
+}
+.desk-table .desk-pick {
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hi);
+  font: 600 15px var(--sans);
+  text-align: left;
+}
+.desk-table .desk-pick small {
+  display: block;
+  color: var(--muted);
+  font: 500 13px var(--sans);
+}
+.desk .mint {
+  color: var(--mint);
+}
+.desk .amber {
+  color: var(--amber);
+}
+.desk-more {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 10px;
+}
+.desk-quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+}
+.desk-quality b {
+  min-width: 34px;
+  font: 600 16px var(--cond);
+  text-align: right;
+}
+.desk-quality i {
+  position: relative;
+  width: 64px;
+  height: 5px;
+  background: #16303d;
+}
+.desk-quality i:after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 1px;
+  height: 9px;
+  background: var(--muted);
+}
+.desk-quality u {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+}
+.desk-quality.good b {
+  color: var(--mint);
+}
+.desk-quality.good u {
+  background: var(--mint);
+}
+.desk-quality.poor b {
+  color: var(--amber);
+}
+.desk-quality.poor u {
+  background: var(--amber);
+}
+.desk small {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--sans);
+}
+.desk .page-header > small {
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.desk .desk-side h2,
+.desk .desk-card h2 {
+  height: auto;
+  min-height: 0;
+  line-height: 1.15;
+  border: 0;
+  padding: 0;
+  letter-spacing: 0.4px;
+  text-transform: none;
+}
+.desk-side h2 {
+  display: block;
+  margin: 0 0 4px;
+  font: 600 24px/1.15 var(--cond);
+  letter-spacing: 0.4px;
+}
+.desk-side h3 {
+  margin-top: 22px;
+}
+.desk-side form,
+.desk-side .desk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.desk-side form input {
+  width: 130px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 10px;
+}
+.desk-side form button,
+.desk-side .desk-actions button {
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 14px;
+}
+.desk-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.desk-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #14303e;
+  color: var(--text);
+  font-size: 15px;
+}
+.desk-lines li > :last-child {
+  flex: none;
+  text-align: right;
+}
+.desk-lines li > :only-child {
+  flex: 1;
+  text-align: left;
+}
+.desk-big {
+  margin: 10px 0 0;
+  color: var(--mint);
+  font: 600 38px/1 var(--cond);
+}
+.desk-big small {
+  margin-left: 8px;
+  color: var(--muted);
+  font: 500 14px var(--sans);
+}
+/* Storage boxes, each with what is in it. */
+.desk-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.desk-card {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-top: 2px solid #2f6b7e;
+  background: var(--panel);
+}
+.desk-card.full {
+  border-top-color: var(--mint);
+}
+.desk-card h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 2px;
+  font: 600 20px var(--cond);
+}
+.desk-card h2 em {
+  color: var(--mint);
+  font: 600 15px var(--cond);
+}
+.desk-card form,
+.desk-card .desk-actions {
+  display: flex;
+  gap: 8px;
+  max-width: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.desk-card form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 10px;
+}
+.desk-card form button,
+.desk-card .desk-actions button {
+  width: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 12px;
+}
+/* The storage scan is the script the iPad has too, laid out wide. */
+.desk .bp-scanner {
+  display: grid;
+  grid-template-columns: minmax(380px, 34%) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 30px;
+}
+.desk .bp-scanner > * {
+  grid-column: 1;
+}
+.desk .bp-scanner > .bp-list {
+  grid-column: 2;
+  grid-row: 1/5;
+  column-width: 330px;
+  column-gap: 14px;
+}
+.desk .bp-scanner .bp-list > h4 {
+  margin: 14px 0 0;
+}
+.desk .bp-scanner .bp-row {
+  break-inside: avoid;
+}
+.desk .bp-scanner .bp-list > h4,
+.desk .bp-scanner .bp-list > p {
+  column-span: all;
+}
+.desk .desk-ask {
+  margin-bottom: 14px;
+}
+.desk button.desk-link,
+.sheet button.desk-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ice);
+  font: 500 15px var(--sans);
+  text-align: left;
+}
+@media (max-width: 1099px) {
+  main.desk {
+    height: auto;
+  }
+  .desk .page-header {
+    flex-wrap: wrap;
+  }
+  .desk-body,
+  .desk-body.railed,
+  .desk-body.railed.sided,
+  .desk-body.sided:not(.railed) {
+    display: block;
+  }
+  .desk-rail {
+    padding-right: 0;
+  }
+  .desk-main {
+    padding: 16px 0;
+  }
+  .desk-table th {
+    position: static;
+  }
+  .desk .bp-scanner {
+    display: block;
+  }
+  /* With no room for a column of them, the filters lie in rows, so the list
+     starts on the first screen. */
+  .desk-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .desk-filter h3 {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+  }
+  .desk-filter button {
+    width: auto;
+    padding: 3px 12px;
+    border: 1px solid #23404f;
+    background: #0b1a25;
+  }
+  .desk-filter button[aria-pressed="true"] {
+    border-color: #3b8093;
+    background: #0e3443;
+  }
+  .desk-filter .desk-steps {
+    flex: 0 0 100%;
+  }
+}
+/* Hand-ins: how much of it is there. */
+.desk-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.desk-part b {
+  min-width: 42px;
+  font: 600 16px var(--cond);
+  text-align: right;
+}
+.desk-part i {
+  width: 84px;
+  height: 5px;
+  background: #16303d;
+}
+.desk-part u {
+  display: block;
+  height: 100%;
+  background: var(--ice);
+}
+.desk-part.good b {
+  color: var(--mint);
+}
+.desk-part.good u {
+  background: var(--mint);
+}
+.desk-table[aria-label="Missions"] td small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.desk-table[aria-label="Missions"] th.wide {
+  width: 27%;
+}
+.desk .desk-lines small.mint {
+  color: var(--mint);
+}
+.desk .desk-lines small.amber {
+  color: var(--amber);
+}
+.desk-ways {
+  padding: 8px 0;
+  border-top: 1px solid #14303e;
+}
+.desk .desk-ways h4 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font: 600 16px/1.2 var(--sans);
+}
+.desk .desk-ways p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.desk-ways p > * {
+  display: block;
+}
+.desk-ways small {
+  color: var(--muted);
+  font-size: 12px;
+}
+/* Crafting. */
+.desk-filter .desk-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.desk-filter .desk-steps button {
+  justify-content: center;
+  width: auto;
+  flex: 1 0 28%;
+  border: 1px solid #25414f;
+}
+.desk-filter .desk-steps button[aria-pressed="true"] {
+  border-color: var(--ice);
+}
+.desk .desk-lines small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.desk-parts .desk-quality {
+  align-self: center;
+}
+.desk-stats span:last-child {
+  font: 600 17px var(--cond);
+}
+.desk-stats + p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.desk .mint small,
+.desk .amber small {
+  color: var(--muted);
+}
+.desk form .few {
+  width: 58px;
+}
+.desk select {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid #25414f;
+  border-radius: 2px;
+  background: #0b1a25;
+  color: #cfe2ec;
+  font: 600 14px var(--sans);
+}
+.desk-card .desk-actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.desk-card .desk-actions b {
+  min-width: 20px;
+  font: 600 18px var(--cond);
+  text-align: center;
+}
+.desk-card h2 em.amber {
+  color: var(--amber);
+}
+.desk-source {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.desk-side > .desk-source:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.desk .desk-source h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.desk .desk-source h2 .amber {
+  color: var(--amber);
+  font: 600 16px var(--cond);
+}
+.desk .desk-source h3 {
+  margin-top: 14px;
+}
+.desk-side .desk-lines + p {
+  margin-top: 10px;
+}
+.desk .desk-source .desk-lines + p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.desk-card.just {
+  outline: 2px solid var(--mint);
+}
+.desk-card .desk-x {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+.desk-card .desk-fill {
+  flex-wrap: wrap;
+}
+.desk-card .desk-fill input {
+  flex: 1 0 70px;
+}
+.desk-card .desk-fill .pick,
+.desk-card .desk-fill input[name="name"],
+.desk-card .desk-fill .pick > input {
+  flex: 1 0 100%;
+}
+.desk-card .desk-fill select {
+  width: 84px;
+  min-height: 36px;
+  margin: 0;
+}
+.desk-card .desk-fill select[aria-label="Loaded at"],
+.desk-card .desk-fill select[aria-label="Unloaded at"] {
+  flex: 1 0 110px;
+}
+.desk-card .desk-fill label {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 8px;
+}
+.desk-card .desk-fill label input {
+  flex: 0 0 84px;
+}

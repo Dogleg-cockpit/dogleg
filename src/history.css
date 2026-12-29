@@ -1,0 +1,574 @@
+.rec-tools,
+.rec-strip,
+.review-head,
+.trace-head,
+.log-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rec-tools button {
+  padding: 0 12px;
+}
+.rec-on,
+.arm-log {
+  background: #512333;
+  color: #ffbdc5;
+  border-color: #d36d80;
+}
+button.mark {
+  color: #ffda89;
+  border-color: #b08440;
+  background: #362b1e;
+}
+.history {
+  padding-bottom: 24px;
+}
+.history p {
+  color: #aec2d0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.history button,
+.history select {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 6px 12px;
+}
+.history select {
+  background: #102230;
+  border: 1px solid #39637a;
+  border-radius: 6px;
+  color: #a9f3ff;
+}
+.history h1 {
+  font-size: 24px;
+}
+.rec-strip {
+  padding: 16px 0;
+}
+.rec-strip > div {
+  flex: 1;
+  min-width: 220px;
+}
+.rec-strip p {
+  margin: 4px 0;
+  max-width: 780px;
+}
+.rec-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.history section {
+  grid-column: auto;
+  padding: 0 14px 14px;
+}
+.history .log-list {
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+}
+.log-list input {
+  width: 100%;
+  margin-bottom: 8px;
+  min-height: 36px;
+}
+.log-item {
+  flex-wrap: nowrap;
+  margin: 8px 0;
+  gap: 4px;
+}
+.log-item button:first-child {
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.log-item small,
+.log-item span {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+  letter-spacing: 0;
+  color: #a1bbcd;
+}
+.log-item button:disabled {
+  cursor: default;
+  color: #ffaca9;
+}
+.log-item button + button {
+  padding: 0 9px;
+  font-size: 21px;
+  color: #b7c7d2;
+}
+.review-head {
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+.review-flag {
+  color: #8ce8f7;
+  letter-spacing: 3px;
+  font: 600 15px var(--mono);
+  border: 1px solid #418a9c;
+  padding: 7px 12px;
+  border-radius: 4px;
+}
+.rec-charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.rec-charts .shield {
+  height: 205px;
+}
+.rec-charts .speed {
+  margin: 10px 0;
+}
+.rec-charts .speed div {
+  font-size: 48px;
+}
+.rec-charts .stat div {
+  font-size: 18px;
+}
+.rec-charts .row {
+  min-height: 28px;
+}
+.history .trace {
+  margin: 12px 0;
+  padding-top: 12px;
+}
+.trace-head strong {
+  font: 600 16px var(--mono);
+  color: #a8f6ff;
+  margin-right: auto;
+}
+.trace-plot {
+  height: 108px;
+  margin-top: 10px;
+  position: relative;
+  cursor: crosshair;
+  background:
+    repeating-linear-gradient(0deg, #1e3848 0 1px, transparent 1px 27px),
+    repeating-linear-gradient(90deg, #183041 0 1px, transparent 1px 10%),
+    #08131c;
+}
+.trace-plot svg {
+  width: 100%;
+  height: 100%;
+  color: #77eafb;
+}
+.trace-plot em,
+.trace-plot b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #fbbe5c;
+}
+.trace-plot b {
+  background: white;
+  width: 2px;
+}
+.trace input {
+  width: 100%;
+  margin: 0;
+  min-height: 30px;
+  padding: 0;
+  accent-color: #7ee8ef;
+}
+.point-list {
+  display: flex;
+  gap: 6px;
+  max-height: 160px;
+  overflow: auto;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #90adbf;
+}
+.history .rec-info {
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+.history .empty-recording {
+  padding: 56px 7%;
+  min-height: 260px;
+  background: linear-gradient(120deg, #142a38, #09121b);
+}
+.empty-recording h1 {
+  margin: 12px 0;
+  color: var(--ice);
+}
+@media (max-width: 1200px) {
+  .rec-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rec-charts section:last-child {
+    grid-column: span 2;
+  }
+  .rec-tools button {
+    font-size: 13px;
+    padding: 0 7px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 850px) {
+  .rec-layout {
+    grid-template-columns: 1fr;
+  }
+  .history .log-list {
+    max-height: 255px;
+  }
+  .history header {
+    gap: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .rec-charts {
+    display: block;
+  }
+  .rec-charts section {
+    margin-bottom: 8px;
+  }
+  .rec-tools {
+    gap: 4px;
+  }
+  .rec-tools button {
+    min-height: 38px;
+  }
+  .history .review {
+    min-width: 0;
+  }
+}
+.report-strip,
+.approach-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+  align-items: center;
+}
+.report-strip button {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+.report-strip strong,
+.approach-row span {
+  display: block;
+  font: 600 16px var(--mono);
+  color: var(--ice);
+}
+.report-strip small,
+.approach-row small {
+  display: block;
+  margin: 3px 0;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+.approach-row span {
+  flex: 1;
+  min-width: 110px;
+}
+.approach-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.approach {
+  margin-bottom: 12px;
+}
+.trace-head.overlay {
+  margin-top: 6px;
+  font: 13px var(--mono);
+  color: #81e4ee;
+}
+.trace-head.overlay select,
+.trace-head.overlay strong,
+.trace-head.overlay span:first-of-type:not(:last-of-type) {
+  color: #ffaf66;
+}
+
+.trace-plot .qt-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #8e87ff26;
+  border-inline: 1px solid #aaa4ff70;
+  pointer-events: none;
+}
+.trace-plot svg {
+  position: relative;
+}
+.qt-review h2 {
+  color: #b7afff;
+}
+.qt-review > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #b2cbd5;
+  padding: 6px 0;
+  border-top: 1px solid #203841;
+}
+.qt-review button:last-child {
+  margin-left: auto;
+  color: #cac2ff;
+}
+.qt-review p {
+  font-size: 13px;
+  color: #a7bdc9;
+}
+.debrief {
+  margin: 12px 0;
+}
+.review-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.review-meters button {
+  text-align: left;
+  display: grid;
+  gap: 5px;
+  background: #0b1c2a;
+  border-color: #234151;
+}
+.review-meters button[aria-pressed="true"] {
+  border-color: #4ce3f7;
+  background: #113441;
+}
+.review-meters strong {
+  font: 600 21px var(--mono);
+  color: #d7faff;
+}
+.review-meters span,
+.debrief-settings {
+  color: #a6c4d2;
+  font-size: 13px;
+}
+.review-meters i {
+  display: block;
+  background: #1f4558;
+  height: 4px;
+}
+.review-meters b {
+  display: block;
+  height: 100%;
+  background: #ffb768;
+}
+.debrief-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+.history .review-run {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1.2fr 1fr 1.6fr;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.review-run strong {
+  color: #ffc580;
+}
+.review-run span:last-child {
+  color: #7de6ef;
+  text-align: right;
+}
+@media (max-width: 1040px) {
+  .history .review-run {
+    grid-template-columns: 1fr 1fr;
+  }
+  .review-run span:last-child {
+    text-align: left;
+  }
+}
+@media (max-width: 660px) {
+  .review-meters {
+    grid-template-columns: 1fr;
+  }
+}
+/* Two flights side by side. */
+.compare {
+  margin: 12px 0;
+}
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.compare th,
+.compare td {
+  padding: 6px 10px 6px 0;
+  text-align: left;
+  font-weight: 500;
+  color: #c6dbe5;
+  border-top: 1px solid #1b3442;
+}
+.compare td {
+  font: 500 14px var(--mono);
+}
+.compare small {
+  display: block;
+  font: 500 11px var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8ba9b8;
+}
+.compare thead th {
+  border: 0;
+  font-weight: 600;
+}
+.compare thead .a,
+.cmp-key.a {
+  color: #77eafb;
+}
+.compare thead .b,
+.cmp-key.b {
+  color: #ffaf66;
+}
+.compare .cmp-group th {
+  padding-top: 14px;
+  font: 600 15px var(--cond);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+.compare .cmp-group td {
+  vertical-align: bottom;
+}
+.compare .moved {
+  color: #fff;
+  font-weight: 600;
+}
+.compare h3 {
+  margin: 18px 0 8px;
+  font: 600 15px var(--cond);
+}
+.compare path.a {
+  stroke: #77eafb;
+}
+.compare path.b {
+  stroke: #ffaf66;
+}
+.cmp-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font: 500 11px var(--mono);
+  color: #8ba9b8;
+}
+/* Performance over a flight and over all saved flights. */
+.performance {
+  margin: 12px 0;
+}
+.history .perf-headline {
+  color: #e6f6fb;
+  font-size: 16px;
+}
+.perf-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+.perf-row > div:first-child {
+  display: grid;
+  align-content: center;
+  color: #a6c4d2;
+  font: 500 12px var(--mono);
+}
+.perf-row strong {
+  font: 600 24px var(--cond);
+  color: #d7faff;
+}
+.perf-row .trace-plot {
+  position: relative;
+  height: 76px;
+  margin: 0;
+}
+.trace-plot .spell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: #8ba9b855;
+}
+.trace-plot .spell.pc {
+  background: #ffaf6655;
+}
+.trace-plot .spell.server {
+  background: #a79bff55;
+}
+.trace-plot .spell.connection {
+  background: #ffe27855;
+}
+.trace-plot .spell.both {
+  background: #ff856155;
+}
+.perf-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.perf-totals span {
+  padding: 4px 10px;
+  border-left: 3px solid #8ba9b8;
+  background: #0b1c2a;
+  color: #c6dbe5;
+  font-size: 13px;
+}
+.perf-totals .pc,
+.history .perf-spell.pc {
+  border-left: 3px solid #ffaf66;
+}
+.perf-totals .server,
+.history .perf-spell.server {
+  border-left: 3px solid #a79bff;
+}
+.perf-totals .connection,
+.history .perf-spell.connection {
+  border-left: 3px solid #ffe278;
+}
+.perf-totals .both,
+.history .perf-spell.both {
+  border-left: 3px solid #ff8561;
+}
+.perf-history {
+  /* Under the replay: the last column, beside or below the flight list. */
+  grid-column: -2 / -1;
+  min-width: 0;
+}
+.perf-history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.perf-history th,
+.perf-history td {
+  padding: 6px 10px 6px 0;
+  text-align: left;
+  font-weight: 500;
+  color: #c6dbe5;
+  border-top: 1px solid #1b3442;
+}
+.perf-history th button {
+  text-align: left;
+}
+.perf-history th small {
+  display: block;
+  font: 500 11px var(--mono);
+  color: #8ba9b8;
+}

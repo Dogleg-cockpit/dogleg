@@ -1,0 +1,247 @@
+/* One look for what every page has: the buttons that act, the rows of
+   choices, the drop-downs and the fields. The lists the iPad shares are drawn
+   for a finger in their own files. Here, with a mouse, they match the rest.
+   touch.css comes after this and makes all of it finger-sized again on a
+   touch screen. Laptop and modern tablets only, so anything goes. */
+
+/* Buttons that act wear the condensed capitals of the cockpit, at one height.
+   A row that opens something keeps the face of its text. */
+.bindings .bind-find,
+.net-bar button,
+.ship-tools button,
+.ship-name .ship-actions button,
+.goal-buttons button,
+.job footer button,
+.sheet-cols > div > button,
+.backup > button,
+.desk-card.full > button,
+.desk-main > p > button,
+.desk-actions button,
+.desk-card form button,
+.desk-side form button,
+.contracts .contract-row form > button {
+  min-height: 36px;
+  font: 600 15px var(--cond);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+/* The small ones inside a line of a list: the same face, a size down. */
+.contracts .contract-marks button,
+.contracts .contract-row > button,
+.contracts .job-parts button,
+.dash-row button[role="switch"] {
+  font: 600 13px var(--cond);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Rows of choices: one is picked, the others wait. */
+.bind-tools [role="group"]:not(.bind-devices) button,
+.stick-tools [role="group"] button,
+.stick-tools [aria-label="Mode"] button,
+.sheet .past-views button,
+main .blueprints .bp-tabs button,
+main .blueprints .bp-detail button,
+main .blueprints .ld-act,
+main .runs .rn-bar button,
+main .atlas .at-tabs button,
+main .atlas .at-range button,
+main .atlas .at-filter button,
+main .planner button,
+main .planner .pl-acts button,
+main .mining form > button {
+  height: auto;
+  min-height: 36px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.bind-tools [role="group"]:not(.bind-devices) button,
+.stick-tools [role="group"] button,
+.sheet .past-views button {
+  padding: 0 13px;
+  font: 600 15px var(--cond);
+  text-transform: uppercase;
+}
+.sheet .past-views {
+  gap: 6px;
+}
+.sheet .past-views button {
+  border: 1px solid #23404f;
+  background: #0b1a25;
+  color: #a3bac8;
+}
+.sheet .past-views button[aria-pressed="true"] {
+  border-color: #3b8093;
+  background: #0e3443;
+  color: #7deaf9;
+}
+
+/* Fields and drop-downs: a darker well than a button, one height, one face.
+   Every drop-down shows the same mark, whatever the browser draws by itself. */
+main:not(.cockpit) select,
+main .runs .rn-bar select,
+main .runs .rn-form select,
+main .atlas .at-range select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  min-height: 0;
+  padding: 0 30px 0 10px;
+  border: 1px solid #25414f;
+  border-radius: 2px;
+  /* Drawn with two gradients: the page may load pictures from nowhere but
+     this PC, and that rules out one written into the style sheet. */
+  background:
+    linear-gradient(45deg, transparent 50%, #86a2b3 50%) right 15px center / 5px
+      5px no-repeat,
+    linear-gradient(135deg, #86a2b3 50%, transparent 50%) right 10px center /
+      5px 5px no-repeat,
+    #06111a;
+  color: #eaf6fb;
+  font: 500 15px var(--sans);
+  letter-spacing: 0;
+  line-height: normal;
+  text-transform: none;
+  text-overflow: ellipsis;
+}
+main:not(.cockpit) select:hover,
+main .runs .rn-bar select:hover,
+main .runs .rn-form select:hover,
+main .atlas .at-range select:hover {
+  border-color: #39637a;
+}
+main:not(.cockpit) select:focus,
+main .runs .rn-bar select:focus,
+main .runs .rn-form select:focus,
+main .atlas .at-range select:focus {
+  border-color: var(--ice);
+  outline: none;
+}
+main
+  .blueprints
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main
+  .mining
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main
+  .runs
+  .rn-form
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main.earnings
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main.history
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.desk-search,
+.desk-side form input,
+.desk-card form input,
+.bind-tools input,
+.goal-form input {
+  height: 36px;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 1px solid #25414f;
+  border-radius: 2px;
+  background-color: #06111a;
+  color: #eaf6fb;
+  font: 500 15px var(--sans);
+}
+main
+  .mining
+  .big
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  height: 56px;
+  font-size: 30px;
+  font-weight: 600;
+}
+main .blueprints input:focus,
+main .mining input:focus,
+main .runs .rn-form input:focus,
+main.earnings input:focus,
+main.history input:focus,
+.desk-search:focus,
+.desk-side form input:focus,
+.desk-card form input:focus,
+.bind-tools input:focus,
+.goal-form input:focus {
+  border-color: var(--ice);
+  outline: none;
+}
+
+/* Things answer the pointer softly instead of snapping. */
+main button:not(.dd-key),
+main select,
+main input,
+main summary,
+main a {
+  transition:
+    color 0.12s ease-out,
+    background-color 0.12s ease-out,
+    border-color 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+/* A page arrives instead of blinking in. The cockpit never does: it is the
+   one that has to be there at once. */
+main:not(.cockpit) {
+  animation: page-in 0.16s ease-out;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main:not(.cockpit) {
+    animation: none;
+  }
+  main button:not(.dd-key),
+  main select,
+  main input,
+  main summary,
+  main a {
+    transition: none;
+  }
+}
+
+/* The top line is the same on every page, to the pixel, so that Back to
+   cockpit never moves: its ends 24 px from the window's sides at any window
+   height (a short window narrows the cockpit's margins, and the pages must
+   not follow it), its first line as high when the views wrap under it as
+   when they don't, and its own buttons one size whatever a page makes of
+   its other buttons. */
+@media (min-width: 1121px) and (max-height: 1089px) {
+  main.atlas-page,
+  main.bindings,
+  main.career-page,
+  main.history,
+  main.planner-page,
+  main.recap,
+  main.runs-page {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+.page-header > .brand {
+  min-height: 55px;
+}
+.page-header.page-header > .back,
+.page-header.page-header > .up {
+  min-height: 36px;
+  padding: 0 14px;
+  font: 600 15px var(--cond);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.page-header.page-header > .up {
+  padding: 0 12px;
+}
+/* Where the top line is too narrow for both, the step back takes a line of
+   its own under it, and Back to cockpit stays where it is on other pages. */
+@media (max-width: 780px) {
+  .page-header.page-header > .up {
+    flex: 1 0 100%;
+    order: 4;
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+}

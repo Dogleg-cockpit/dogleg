@@ -1,0 +1,5 @@
+The spoken alerts in public/voice were made with Kokoro-82M, voice af_heart,
+by hexgrad and contributors, licensed under the Apache License, Version 2.0.
+
+Model:   https://huggingface.co/hexgrad/Kokoro-82M
+License: https://www.apache.org/licenses/LICENSE-2.0

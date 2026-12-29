@@ -1,0 +1,10 @@
+.tools/
+target/
+node_modules/
+dist/
+.local/
+*.log
+*.pem
+.env*
+config.local.json
+Dogleg.*

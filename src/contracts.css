@@ -1,0 +1,200 @@
+/* Contracts: the cards and rows of the pages in sheet.css, and short lines in
+   the briefing. */
+.contracts p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.contracts article {
+  margin-bottom: 10px;
+  padding: 11px 14px;
+  background: #0b1a25;
+  border-left: 3px solid #2f6b7e;
+}
+.contracts article.mine {
+  border-left-color: var(--amber);
+  background: #14202a;
+}
+.contracts article small {
+  display: flex;
+  gap: 12px;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contracts article small b {
+  color: var(--amber);
+}
+.contracts article small span {
+  margin-left: auto;
+}
+.contracts h3 {
+  margin: 5px 0 6px;
+  font: 600 20px/1.2 var(--cond);
+  letter-spacing: 0.4px;
+  color: var(--hi);
+  overflow-wrap: anywhere;
+}
+.contracts .contract-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 7px;
+}
+.contracts mark {
+  padding: 1px 7px;
+  font: 600 11px var(--mono);
+  color: var(--ice);
+  background: #0d2733;
+  border: 1px solid #1f5a69;
+}
+.contracts mark.bp {
+  color: #d3c2ff;
+  background: #1c1933;
+  border-color: #4d4380;
+}
+.contracts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contracts li {
+  position: relative;
+  padding: 4px 0 4px 22px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.contracts li:before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ice);
+}
+.contracts li.done {
+  color: var(--faint);
+}
+.contracts li.done:before {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.contracts li.failed:before {
+  background: var(--red);
+  border-color: var(--red);
+}
+.contracts li.withdrawn,
+.contracts li.expired {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+.contracts .contract-doubt,
+.contracts .contracts-problem {
+  color: var(--amber);
+}
+.contract-marks {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+.contracts .contract-marks button,
+.contracts .contract-row button {
+  min-height: 28px;
+  padding: 2px 10px;
+  font: 600 12px var(--mono);
+}
+.contracts h4 {
+  margin: 18px 0 6px;
+  font: 600 12px var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+.contract-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #132a36;
+  font-size: 14px;
+}
+.contract-row time {
+  font: 500 11px var(--mono);
+  color: var(--faint);
+}
+.contract-row span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contracts .contract-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.contract-row b {
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contract-row.done b {
+  color: var(--mint);
+}
+.contract-row.failed b {
+  color: #ff8a76;
+}
+.contracts .contracts-source {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--faint);
+}
+/* The tracked mission keeps to three lines in a ship, so the panel row holds
+   its height. The Contracts page has the full text. */
+.mission .mission-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mission .mission-head button {
+  margin-left: auto;
+  min-height: 20px;
+  padding: 0 8px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.4px;
+}
+.mission.brief > strong,
+.mission.brief > p {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mission.brief > p {
+  margin: 2px 0 0;
+}
+.contract-lines > div {
+  padding: 6px 11px;
+  border-left: 2px solid #2f6b7e;
+  background: #0b1a25;
+  margin-top: 4px;
+}
+.contract-lines strong,
+.contract-lines span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.contract-lines strong {
+  color: var(--hi);
+}
+.contract-lines span {
+  color: var(--muted);
+}
